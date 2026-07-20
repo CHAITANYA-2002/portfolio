@@ -1,0 +1,86 @@
+/* ─────────────────────────────────────────────────────────────
+   INSTRUMENT — design tokens
+   Graphite substrate, single brass accent, hairline structure.
+   ───────────────────────────────────────────────────────────── */
+
+@theme {
+  /* ── Substrate ──────────────────────────────────────────── */
+  --color-ink-0: #08080b; /* page floor */
+  --color-ink-1: #0b0b0f; /* brand base */
+  --color-ink-2: #101015; /* raised */
+  --color-ink-3: #16161c; /* card */
+  --color-ink-4: #1e1e26; /* card hover */
+
+  /* ── Hairlines ──────────────────────────────────────────── */
+  --color-line-1: rgba(255, 255, 255, 0.06);
+  --color-line-2: rgba(255, 255, 255, 0.1);
+  --color-line-3: rgba(255, 255, 255, 0.16);
+
+  /* ── Text — warm whites. Pure #fff on near-black vibrates. ─ */
+  --color-text-1: #f4f3f0;
+  --color-text-2: #a8a6a0;
+  --color-text-3: #6e6c67;
+
+  /* ── Accent — one accent, no exceptions. ────────────────── */
+  --color-brass: #c7b27a;
+  --color-brass-lit: #e3d3a4;
+
+  /* ── Type ───────────────────────────────────────────────── */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+:root {
+  /* ── Fluid type scale — 1.25 ratio, clamped 360px → 1440px ─ */
+  --step--1: clamp(0.79rem, 0.77rem + 0.09vw, 0.84rem);
+  --step-0: clamp(0.94rem, 0.91rem + 0.14vw, 1rem);
+  --step-1: clamp(1.13rem, 1.07rem + 0.27vw, 1.27rem);
+  --step-2: clamp(1.35rem, 1.25rem + 0.47vw, 1.6rem);
+  --step-3: clamp(1.62rem, 1.46rem + 0.76vw, 2.03rem);
+  --step-4: clamp(1.94rem, 1.7rem + 1.19vw, 2.57rem);
+  --step-5: clamp(2.33rem, 1.96rem + 1.81vw, 3.26rem);
+  --step-6: clamp(2.8rem, 2.26rem + 2.7vw, 4.13rem);
+  --step-7: clamp(3.36rem, 2.58rem + 3.91vw, 5.24rem);
+
+  /* ── Rhythm ─────────────────────────────────────────────── */
+  --shell: 1240px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section-y: clamp(5rem, 11vh, 9.5rem);
+
+  /* ── Radii — tight and measured, not blobby ─────────────── */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-pill: 999px;
+
+  /* ── Motion ─────────────────────────────────────────────── */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 160ms;
+  --dur-2: 280ms;
+  --dur-3: 520ms;
+
+  /* ── Elevation — light comes from above, never a drop blob ─ */
+  --lift-1: 0 1px 0 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px -12px rgba(0, 0, 0, 0.8);
+  --lift-2: 0 1px 0 0 rgba(255, 255, 255, 0.06) inset, 0 24px 60px -24px rgba(0, 0, 0, 0.9);
+  --glow-brass: 0 0 0 1px rgba(199, 178, 122, 0.24), 0 12px 48px -16px rgba(199, 178, 122, 0.28);
+}
+
+/* Respect the OS setting globally. Every animation below defers to this. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 1ms;
+    --dur-2: 1ms;
+    --dur-3: 1ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

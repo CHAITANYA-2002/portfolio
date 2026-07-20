@@ -2,92 +2,133 @@ import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import { portfolioData } from '../data/portfolio';
 
-const pageMeta = {
+const SITE = 'https://ckpr.netlify.app';
+const OG_IMAGE = `${SITE}/og.svg`;
+
+const PAGES = {
   '/': {
-    title: 'Chaitanya Khurana | Technical Product Manager for AI, FinTech & Data Products',
-    description: 'Chaitanya Khurana is a Technical Product Manager and AI builder creating fintech systems, healthcare BI dashboards, RAG products, and data-driven automation.',
+    title: 'Chaitanya Khurana — Technical Product Manager & AI Builder',
+    description:
+      'Technical Product Manager and builder. Fintech decisioning, RAG systems, healthcare BI and edge AI — shipped with measurable outcomes.',
+  },
+  '/work': {
+    title: 'Case Studies — Chaitanya Khurana',
+    description:
+      'Eleven engineering case studies across fintech, LLM orchestration, healthcare operations and edge AI. Problem, approach, and what actually shipped.',
   },
   '/contact': {
     title: 'Contact — Chaitanya Khurana',
-    description: 'Get in touch with Chaitanya Khurana for PM engagements, AI product partnerships, or consulting.',
+    description:
+      'Get in touch about product engagements, AI build partnerships, or consulting across product, data and automation.',
   },
   '/experiments': {
-    title: 'Experiments & Technical Lab — Chaitanya Khurana',
-    description: 'A real-time showcase of GitHub repositories, technical experiments, and continuous learning by Chaitanya Khurana.',
+    title: 'Lab — Chaitanya Khurana',
+    description:
+      'Live GitHub repositories, prototypes and technical experiments from Chaitanya Khurana.',
   },
 };
 
-const SEO = () => {
-  const location = useLocation();
-  const meta = pageMeta[location.pathname] || pageMeta['/'];
-  const baseUrl = 'https://chaitanyak.com';
-  const canonicalUrl = `${baseUrl}${location.pathname === '/' ? '' : location.pathname}`;
-  const keywords = [
-    'Chaitanya Khurana',
-    'Technical Product Manager',
-    'AI Product Manager',
-    'FinTech Product Manager',
-    'RAG AI Developer',
-    'Healthcare BI Dashboard',
-    'Product Portfolio',
-    'Data Scientist',
-    'React Portfolio',
-  ].join(', ');
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: portfolioData.name,
-    email: portfolioData.email,
-    telephone: portfolioData.phone,
-    address: portfolioData.location,
-    jobTitle: 'Technical Product Manager',
-    description: meta.description,
-    url: baseUrl,
-    sameAs: [
-      'https://linkedin.com/in/chaitanya-khurana',
-      'https://github.com/CHAITANYA-2002',
-    ],
-    knowsAbout: [
-      'Artificial Intelligence',
-      'FinTech',
-      'Healthcare Business Intelligence',
-      'Product Management',
-      'Data Science',
-      'Cloud Engineering',
-    ],
-    hasPart: portfolioData.projects.map((project) => ({
+const PERSON = {
+  '@type': 'Person',
+  '@id': `${SITE}/#person`,
+  name: portfolioData.name,
+  email: portfolioData.email,
+  telephone: portfolioData.phone,
+  jobTitle: 'Technical Product Manager',
+  url: SITE,
+  address: { '@type': 'PostalAddress', addressLocality: 'Jaipur', addressCountry: 'IN' },
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: portfolioData.education[0].university,
+  },
+  sameAs: [
+    'https://linkedin.com/in/chaitanya-khurana',
+    'https://github.com/CHAITANYA-2002',
+  ],
+  knowsAbout: [
+    'Artificial Intelligence',
+    'Retrieval-Augmented Generation',
+    'FinTech',
+    'Business Intelligence',
+    'Product Management',
+    'Cloud Architecture',
+  ],
+};
+
+export default function SEO() {
+  const { pathname } = useLocation();
+
+  // SEO renders above <Routes>, so useParams() is empty here — read the id off
+  // the path instead.
+  const id = pathname.startsWith('/work/') ? pathname.slice('/work/'.length) : null;
+  const project = id ? portfolioData.projects.find((p) => p.id === id) : null;
+
+  const meta = project
+    ? {
+        title: `${project.title} — Case Study | Chaitanya Khurana`,
+        description: project.impact,
+      }
+    : PAGES[pathname] ?? PAGES['/'];
+
+  const canonical = `${SITE}${pathname === '/' ? '/' : pathname}`;
+
+  const graph = [PERSON];
+
+  if (project) {
+    graph.push({
       '@type': 'CreativeWork',
       name: project.title,
+      headline: project.title,
       description: project.impact,
-      keywords: [...(project.techStack || []), ...(project.hardSkills || [])].join(', '),
-    })),
-  };
+      url: canonical,
+      author: { '@id': `${SITE}/#person` },
+      keywords: [...project.techStack, ...project.hardSkills].join(', '),
+    });
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
+        { '@type': 'ListItem', position: 2, name: 'Case studies', item: `${SITE}/work` },
+        { '@type': 'ListItem', position: 3, name: project.title, item: canonical },
+      ],
+    });
+  } else if (pathname === '/') {
+    graph.push({
+      '@type': 'WebSite',
+      url: SITE,
+      name: `${portfolioData.name} — Portfolio`,
+      publisher: { '@id': `${SITE}/#person` },
+    });
+  }
 
   return (
-    <Helmet>
+    <Helmet prioritizeSeoTags>
+      <html lang="en" />
       <title>{meta.title}</title>
       <meta name="description" content={meta.description} />
-      <meta name="keywords" content={keywords} />
       <meta name="author" content={portfolioData.name} />
-      <meta name="robots" content="index, follow, max-image-preview:large" />
-      <link rel="canonical" href={canonicalUrl} />
-      <meta property="og:type" content="website" />
-      <meta property="og:site_name" content="Chaitanya Khurana Portfolio" />
+      <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+      <link rel="canonical" href={canonical} />
+
+      <meta property="og:type" content={project ? 'article' : 'website'} />
+      <meta property="og:site_name" content={`${portfolioData.name} — Portfolio`} />
       <meta property="og:title" content={meta.title} />
       <meta property="og:description" content={meta.description} />
-      <meta property="og:url" content={canonicalUrl} />
+      <meta property="og:url" content={canonical} />
       <meta property="og:locale" content="en_IN" />
-      <meta property="og:image" content={`${baseUrl}/monochromatic-hero.png`} />
-      <meta property="og:image:alt" content="Chaitanya Khurana product portfolio visual" />
+      <meta property="og:image" content={OG_IMAGE} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={`${portfolioData.name} — ${portfolioData.role}`} />
+
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={meta.title} />
       <meta name="twitter:description" content={meta.description} />
-      <meta name="twitter:image" content={`${baseUrl}/monochromatic-hero.png`} />
+      <meta name="twitter:image" content={OG_IMAGE} />
+
       <script type="application/ld+json">
-        {JSON.stringify(structuredData)}
+        {JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}
       </script>
     </Helmet>
   );
-};
-
-export default SEO;
+}
