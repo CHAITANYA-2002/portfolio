@@ -1,23 +1,17 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { portfolioData } from '../data/portfolio';
-import { EASE, viewportOnce } from '../lib/motion';
-import { useSpotlight } from '../lib/hooks';
+import { useRevealSpotlight } from '../lib/reveal';
 import { Magnetic } from '../components/ui';
 
 export default function ContactCTA() {
-  const { ref, onPointerMove } = useSpotlight();
+  const { ref, onPointerMove } = useRevealSpotlight();
 
   return (
     <section className="section shell">
-      <motion.div
+      <div
         ref={ref}
         onPointerMove={onPointerMove}
-        initial={{ opacity: 0, y: 26 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={viewportOnce}
-        transition={{ duration: 0.75, ease: EASE }}
-        className="spotlight relative overflow-hidden rounded-[var(--r-lg)] border border-[var(--color-line-2)] bg-[var(--color-ink-2)] px-7 py-16 text-center md:px-16 md:py-24"
+        className="reveal spotlight relative overflow-hidden rounded-[var(--r-lg)] border border-[var(--color-line-2)] bg-[var(--color-ink-2)] px-7 py-16 text-center md:px-16 md:py-24"
       >
         <div
           aria-hidden="true"
@@ -45,7 +39,7 @@ export default function ContactCTA() {
             {portfolioData.email}
           </a>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

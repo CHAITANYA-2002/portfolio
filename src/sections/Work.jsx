@@ -1,24 +1,18 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { portfolioData } from '../data/portfolio';
-import { EASE, viewportOnce } from '../lib/motion';
-import { useSpotlight } from '../lib/hooks';
+import { useReveal, useRevealSpotlight } from '../lib/reveal';
 import { SectionHead, TagRow } from '../components/ui';
 import ProjectSignature from '../components/ProjectSignature';
 
 /* ── Featured case study ──────────────────────────────────── */
 export function FeatureCard({ project, index }) {
-  const { ref, onPointerMove } = useSpotlight();
+  const { ref, onPointerMove } = useRevealSpotlight((index % 3) * 80);
 
   return (
-    <motion.article
+    <article
       ref={ref}
       onPointerMove={onPointerMove}
-      initial={{ opacity: 0, y: 26 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={viewportOnce}
-      transition={{ duration: 0.7, delay: (index % 2) * 0.08, ease: EASE }}
-      className="spotlight group relative flex flex-col overflow-hidden rounded-[var(--r-lg)] border border-[var(--color-line-1)] bg-[var(--color-ink-2)] transition-colors duration-300 hover:border-[var(--color-line-3)]"
+      className="reveal spotlight group relative flex flex-col overflow-hidden rounded-[var(--r-lg)] border border-[var(--color-line-1)] bg-[var(--color-ink-2)] transition-colors duration-300 hover:border-[var(--color-line-3)]"
     >
       <div className="relative h-40 overflow-hidden border-b border-[var(--color-line-1)] bg-[var(--color-ink-1)]">
         <ProjectSignature
@@ -51,20 +45,16 @@ export function FeatureCard({ project, index }) {
           </span>
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 }
 
 /* ── Compact index row ────────────────────────────────────── */
 export function ProjectRow({ project, index }) {
+  const ref = useReveal(Math.min(index * 45, 260));
+
   return (
-    <motion.li
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={viewportOnce}
-      transition={{ duration: 0.5, delay: Math.min(index * 0.05, 0.3), ease: EASE }}
-      className="group relative border-b border-[var(--color-line-1)]"
-    >
+    <li ref={ref} className="reveal group relative border-b border-[var(--color-line-1)]">
       <Link
         to={`/work/${project.id}`}
         className="grid grid-cols-[auto_1fr_auto] items-center gap-4 py-5 md:grid-cols-[3rem_1.4fr_1fr_auto] md:gap-6"
@@ -91,7 +81,7 @@ export function ProjectRow({ project, index }) {
           →
         </span>
       </Link>
-    </motion.li>
+    </li>
   );
 }
 

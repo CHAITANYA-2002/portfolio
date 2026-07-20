@@ -1,33 +1,40 @@
 /**
- * Motion vocabulary. Every animated surface pulls from here so timing stays
- * consistent — and so reduced-motion is honoured in exactly one place.
+ * Motion constants shared between CSS and the few JS-driven interactions.
+ *
+ * The site deliberately has no animation library. Everything declarative is a
+ * CSS transition or keyframe; the two things that genuinely need JS (magnetic
+ * buttons, card tilt) use the small lerp helper below. framer-motion was
+ * ~40 kB gzipped and ~470 ms of start-up work for output CSS reproduces.
  */
 
-export const EASE = [0.16, 1, 0.3, 1];
+export const EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
 
-export const spring = { type: 'spring', stiffness: 380, damping: 34, mass: 0.8 };
-export const springSoft = { type: 'spring', stiffness: 180, damping: 26 };
+/**
+ * Frame loop that eases a set of values toward their targets.
+ * Returns a stop function. Runs only while something is still moving.
+ */
+export function lerpLoop(step, factor = 0.15) {
+  let frame = 0;
+  let running = false;
 
-/** Standard scroll-reveal. `custom` is the stagger delay in seconds. */
-export const rise = {
-  hidden: { opacity: 0, y: 20 },
-  show: (delay = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.65, delay, ease: EASE },
-  }),
-};
+  const tick = () => {
+    const moving = step(factor);
+    if (moving) {
+      frame = requestAnimationFrame(tick);
+    } else {
+      running = false;
+    }
+  };
 
-export const fade = {
-  hidden: { opacity: 0 },
-  show: (delay = 0) => ({ opacity: 1, transition: { duration: 0.5, delay, ease: EASE } }),
-};
-
-/** Parent that staggers `rise` children without per-child delay math. */
-export const stagger = (gap = 0.07, delay = 0) => ({
-  hidden: {},
-  show: { transition: { staggerChildren: gap, delayChildren: delay } },
-});
-
-/** Reveal once, slightly before the element is fully in frame. */
-export const viewportOnce = { once: true, margin: '0px 0px -12% 0px' };
+  return {
+    kick() {
+      if (running) return;
+      running = true;
+      frame = requestAnimationFrame(tick);
+    },
+    stop() {
+      cancelAnimationFrame(frame);
+      running = false;
+    },
+  };
+}

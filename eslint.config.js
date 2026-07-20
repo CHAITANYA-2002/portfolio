@@ -23,9 +23,12 @@ export default defineConfig([
       },
     },
     rules: {
+      // Without eslint-plugin-react, ESLint can't see that a capitalised
+      // binding is referenced in JSX (`<Tag />`), so component-style names are
+      // ignored — matching how varsIgnorePattern already handles them.
       'no-unused-vars': ['error', {
         varsIgnorePattern: '^([A-Z_]|motion$)',
-        argsIgnorePattern: '^Icon$',
+        argsIgnorePattern: '^[A-Z_]',
       }],
     },
   },

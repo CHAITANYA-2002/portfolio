@@ -1,8 +1,7 @@
 import { useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import { portfolioData } from '../data/portfolio';
-import { EASE, viewportOnce } from '../lib/motion';
 import { useReducedMotion } from '../lib/hooks';
+import { useReveal } from '../lib/reveal';
 import { SectionHead } from '../components/ui';
 
 const NOTES = {
@@ -22,6 +21,7 @@ export default function Skills() {
   const categories = useMemo(() => Object.entries(portfolioData.skills), []);
   const [active, setActive] = useState(0);
   const reduced = useReducedMotion();
+  const orbitRef = useReveal();
   const [activeName, activeSkills] = categories[active];
 
   return (
@@ -35,12 +35,9 @@ export default function Skills() {
 
       <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,460px)_1fr] lg:gap-16">
         {/* ── Orbital map ─────────────────────────────────── */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.94 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={viewportOnce}
-          transition={{ duration: 0.9, ease: EASE }}
-          className="relative mx-auto hidden w-full max-w-[460px] sm:block"
+        <div
+          ref={orbitRef}
+          className="reveal relative mx-auto hidden w-full max-w-[460px] sm:block"
           aria-hidden="true"
         >
           <svg viewBox="0 0 460 460" className="w-full">
@@ -102,7 +99,7 @@ export default function Skills() {
           </svg>
 
           <style>{`@keyframes orbit { to { transform: rotate(360deg); } }`}</style>
-        </motion.div>
+        </div>
 
         {/* ── Selector + readout ───────────────────────────── */}
         <div>
@@ -137,31 +134,21 @@ export default function Skills() {
           </div>
 
           <div id="orbit-readout" className="mt-8 min-h-[15rem]">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeName}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.32, ease: EASE }}
-              >
+            {/* Keying on the active category restarts the CSS enter
+                animation, which is all the crossfade ever did. */}
+            <div key={activeName} className="anim-rise">
                 <p className="max-w-[58ch] text-[var(--color-text-2)]">{NOTES[activeName]}</p>
 
+                {/* Plain <li> with a CSS stagger — a motion component per tag
+                    put a dozen extra animation instances on first paint. */}
                 <ul className="m-0 mt-6 flex list-none flex-wrap gap-2 p-0">
                   {activeSkills.map((skill, i) => (
-                    <motion.li
-                      key={skill}
-                      initial={{ opacity: 0, scale: 0.94 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ duration: 0.28, delay: i * 0.022, ease: EASE }}
-                      className="tag"
-                    >
+                    <li key={skill} className="tag tag-pop" style={{ animationDelay: `${i * 22}ms` }}>
                       {skill}
-                    </motion.li>
+                    </li>
                   ))}
                 </ul>
-              </motion.div>
-            </AnimatePresence>
+            </div>
           </div>
         </div>
       </div>

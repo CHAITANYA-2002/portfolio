@@ -99,6 +99,11 @@
   .section {
     padding-block: var(--section-y);
     position: relative;
+    /* Deliberately NOT content-visibility:auto. A skipped subtree isn't
+       rendered, so IntersectionObserver never fires for anything inside it —
+       scroll reveals stayed permanently invisible when a section was passed
+       quickly. It measured as no clear win, and invisible content is a far
+       worse failure than a few milliseconds of layout. */
   }
 
   /* ── Skip link ─────────────────────────────────────────── */
@@ -377,6 +382,124 @@
    UTILITIES
    ═══════════════════════════════════════════════════════════ */
 @layer utilities {
+  /* Scroll reveal — driven by one shared IntersectionObserver (lib/reveal.js)
+     that adds .is-in. Starts hidden only when motion is allowed, so a failed
+     observer can never leave content permanently invisible. */
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 20px, 0);
+      transition:
+        opacity 0.65s var(--ease-out),
+        transform 0.65s var(--ease-out);
+      transition-delay: var(--reveal-delay, 0ms);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-in {
+      opacity: 1;
+      transform: none;
+      will-change: auto;
+    }
+  }
+
+  /* ── Entrance animations ────────────────────────────────
+     Everything below replaces a motion component. `both` fill mode holds the
+     start state during the delay, which is what the library gave us. */
+  @media (prefers-reduced-motion: no-preference) {
+    .anim-rise {
+      animation: rise 0.7s var(--ease-out) both;
+    }
+
+    .anim-fade {
+      animation: fade 0.7s var(--ease-out) both;
+    }
+
+    /* Headline lines sweeping up out of a clipping mask. */
+    .anim-mask > span {
+      animation: mask-up 0.95s var(--ease-out) both;
+    }
+
+    .anim-page {
+      animation: page-in 0.34s var(--ease-out) both;
+    }
+
+    .anim-pop {
+      animation: pop-in 0.24s var(--ease-out) both;
+    }
+
+    .anim-sheet-item {
+      animation: rise 0.4s var(--ease-out) both;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 16px, 0);
+    }
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes mask-up {
+    from {
+      transform: translate3d(0, 110%, 0);
+    }
+  }
+
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 8px, 0);
+    }
+  }
+
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.98) translate3d(0, -12px, 0);
+    }
+  }
+
+  /* Scroll indicator in the hero. */
+  @media (prefers-reduced-motion: no-preference) {
+    .anim-scroll-hint {
+      animation: scroll-hint 1.9s ease-in-out infinite;
+    }
+  }
+
+  @keyframes scroll-hint {
+    0% {
+      transform: translateY(-12px);
+    }
+    100% {
+      transform: translateY(32px);
+    }
+  }
+
+  /* Staggered entry for the capability tag list. */
+  @media (prefers-reduced-motion: no-preference) {
+    .tag-pop {
+      animation: tag-pop 0.28s var(--ease-out) both;
+    }
+  }
+
+  @keyframes tag-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
   .grain::after {
     content: '';
     position: fixed;

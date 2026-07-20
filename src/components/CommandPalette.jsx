@@ -1,8 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { portfolioData } from '../data/portfolio';
-import { EASE } from '../lib/motion';
 import { useScrollLock } from '../lib/hooks';
 
 const SECTIONS = [
@@ -15,14 +13,14 @@ const SECTIONS = [
   ['Experiments', '/experiments'],
 ];
 
-export default function CommandPalette({ open, onClose }) {
+export default function CommandPalette({ onClose }) {
   const [query, setQuery] = useState('');
   const [cursor, setCursor] = useState(0);
   const inputRef = useRef(null);
   const listRef = useRef(null);
   const navigate = useNavigate();
 
-  useScrollLock(open);
+  useScrollLock(true);
 
   const items = useMemo(() => {
     const all = [
@@ -99,15 +97,7 @@ export default function CommandPalette({ open, onClose }) {
   let lastGroup = null;
 
   return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          className="fixed inset-0 z-[120] flex items-start justify-center px-4 pt-[12vh]"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.18 }}
-        >
+    <div className="anim-fade fixed inset-0 z-[120] flex items-start justify-center px-4 pt-[12vh]">
           <button
             type="button"
             aria-label="Close command menu"
@@ -115,16 +105,12 @@ export default function CommandPalette({ open, onClose }) {
             className="absolute inset-0 bg-black/72 backdrop-blur-sm"
           />
 
-          <motion.div
+          <div
             role="dialog"
             aria-modal="true"
             aria-label="Command menu"
             onKeyDown={onKeyDown}
-            initial={{ opacity: 0, y: -12, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.985 }}
-            transition={{ duration: 0.24, ease: EASE }}
-            className="relative w-full max-w-xl overflow-hidden rounded-[var(--r-lg)] border border-[var(--color-line-2)] bg-[var(--color-ink-2)] shadow-[var(--lift-2)]"
+            className="anim-pop relative w-full max-w-xl overflow-hidden rounded-[var(--r-lg)] border border-[var(--color-line-2)] bg-[var(--color-ink-2)] shadow-[var(--lift-2)]"
           >
             <div className="flex items-center gap-3 border-b border-[var(--color-line-1)] px-4">
               <span className="mono-label mono-label--brass shrink-0">⌘K</span>
@@ -188,9 +174,7 @@ export default function CommandPalette({ open, onClose }) {
                 </span>
               ))}
             </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+          </div>
+    </div>
   );
 }

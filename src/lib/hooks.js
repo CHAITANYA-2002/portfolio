@@ -78,17 +78,37 @@ export function useScrollSpy(ids, { rootMargin = '-45% 0px -50% 0px' } = {}) {
   return active;
 }
 
-/** Defers non-critical work (3D, heavy canvas) until the browser is idle. */
-export function useIdle(timeout = 1500) {
+/**
+ * Defers decorative work (heavy canvas) until the page has finished loading
+ * AND the browser is idle. Waiting on `load` matters: starting an animation
+ * loop while React is still hydrating competes for the main thread and shows
+ * up directly as blocking time.
+ */
+export function useIdle(timeout = 2000) {
   const [idle, setIdle] = useState(false);
 
   useEffect(() => {
-    if (typeof requestIdleCallback === 'function') {
-      const id = requestIdleCallback(() => setIdle(true), { timeout });
-      return () => cancelIdleCallback(id);
-    }
-    const id = setTimeout(() => setIdle(true), 600);
-    return () => clearTimeout(id);
+    let idleId;
+    let cancelled = false;
+
+    const schedule = () => {
+      if (cancelled) return;
+      if (typeof requestIdleCallback === 'function') {
+        idleId = requestIdleCallback(() => setIdle(true), { timeout });
+      } else {
+        idleId = setTimeout(() => setIdle(true), 800);
+      }
+    };
+
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener('load', schedule);
+      if (typeof cancelIdleCallback === 'function') cancelIdleCallback(idleId);
+      clearTimeout(idleId);
+    };
   }, [timeout]);
 
   return idle;

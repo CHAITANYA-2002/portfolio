@@ -1,7 +1,5 @@
-import { motion } from 'framer-motion';
 import { portfolioData } from '../data/portfolio';
-import { EASE, viewportOnce } from '../lib/motion';
-import { useSpotlight } from '../lib/hooks';
+import { useRevealSpotlight } from '../lib/reveal';
 import { SectionHead, TagRow } from '../components/ui';
 
 function MetaRow({ term, children }) {
@@ -17,17 +15,13 @@ function MetaRow({ term, children }) {
 }
 
 function RecordCard({ item, index }) {
-  const { ref, onPointerMove } = useSpotlight();
+  const { ref, onPointerMove } = useRevealSpotlight(index * 100);
 
   return (
-    <motion.article
+    <article
       ref={ref}
       onPointerMove={onPointerMove}
-      initial={{ opacity: 0, y: 26 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={viewportOnce}
-      transition={{ duration: 0.7, delay: index * 0.1, ease: EASE }}
-      className="spotlight group relative flex flex-col rounded-[var(--r-lg)] border border-[var(--color-line-1)] bg-[var(--color-ink-2)] p-7 transition-colors duration-300 hover:border-[var(--color-line-3)] md:p-9"
+      className="reveal spotlight group relative flex flex-col rounded-[var(--r-lg)] border border-[var(--color-line-1)] bg-[var(--color-ink-2)] p-7 transition-colors duration-300 hover:border-[var(--color-line-3)] md:p-9"
     >
       <div className="flex items-center justify-between gap-4">
         <span className="tag tag--lit">{item.type}</span>
@@ -71,7 +65,7 @@ function RecordCard({ item, index }) {
           ↗
         </span>
       </p>
-    </motion.article>
+    </article>
   );
 }
 
