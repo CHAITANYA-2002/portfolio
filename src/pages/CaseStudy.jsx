@@ -39,7 +39,11 @@ export default function CaseStudy() {
 
           <p className="mono-label mono-label--brass mt-10">{project.outcome}</p>
 
-          <h1 className="display mt-5 max-w-[16ch] text-[var(--color-text-1)]">{project.title}</h1>
+          {/* One step down from the home hero — case-study titles are long
+              and three lines at full display size dominates the page. */}
+          <h1 className="display mt-5 max-w-[18ch] text-[var(--step-6)] text-[var(--color-text-1)]">
+            {project.title}
+          </h1>
 
           <p className="lede mt-7">{project.impact}</p>
 

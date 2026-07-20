@@ -58,11 +58,17 @@ export default function CommandPalette({ open, onClose }) {
   // below the stored cursor, and correcting that in an effect costs a render.
   const active = Math.min(cursor, Math.max(items.length - 1, 0));
 
-  // Keep the highlighted row inside the scroll container.
+  // Keep the highlighted row inside the scroll container. At index 0, reset
+  // the scroll instead — scrollIntoView pins the row to the container edge and
+  // pushes its group heading out of sight.
   useEffect(() => {
-    listRef.current
-      ?.querySelector(`[data-index="${active}"]`)
-      ?.scrollIntoView({ block: 'nearest' });
+    const list = listRef.current;
+    if (!list) return;
+    if (active === 0) {
+      list.scrollTop = 0;
+      return;
+    }
+    list.querySelector(`[data-index="${active}"]`)?.scrollIntoView({ block: 'nearest' });
   }, [active]);
 
   const run = (item) => {

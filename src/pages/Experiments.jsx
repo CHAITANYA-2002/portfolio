@@ -24,6 +24,10 @@ function RepoCard({ repo, index }) {
   const { ref, onPointerMove } = useSpotlight();
   const note = noteFor(repo.name);
   const topics = repo.topics?.length ? repo.topics : [repo.language].filter(Boolean);
+  const updated = new Date(repo.pushed_at ?? repo.updated_at).toLocaleDateString('en-GB', {
+    month: 'short',
+    year: 'numeric',
+  });
 
   return (
     <motion.article
@@ -51,7 +55,9 @@ function RepoCard({ repo, index }) {
         )}
       </div>
 
-      {note && <p className="mono-label mono-label--brass mt-3">{note.architecture}</p>}
+      <p className="mono-label mono-label--brass mt-3">
+        {note?.architecture ?? [repo.language, `updated ${updated}`].filter(Boolean).join(' · ')}
+      </p>
 
       <p className="mt-4 flex-1 text-sm leading-relaxed text-[var(--color-text-2)]">
         {note?.rationale ?? repo.description ?? 'No description on the repository yet.'}

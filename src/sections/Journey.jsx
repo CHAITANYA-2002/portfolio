@@ -26,7 +26,9 @@ export default function Journey() {
         {/* Rail — fills as you scroll through the section. */}
         <div
           aria-hidden="true"
-          className="absolute bottom-0 left-[7px] top-2 w-px bg-[var(--color-line-1)] md:left-[calc(9rem+7px)]"
+          /* Node column starts after the 9rem duration column plus the 1.5rem
+             grid gap; +7px centres the line under the 15px node. */
+          className="absolute bottom-0 left-[7px] top-2 w-px bg-[var(--color-line-1)] md:left-[calc(9rem+1.5rem+7px)]"
         >
           <motion.div
             style={{ scaleY, opacity }}

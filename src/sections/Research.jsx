@@ -9,7 +9,9 @@ function MetaRow({ term, children }) {
   return (
     <div className="grid grid-cols-[8rem_1fr] gap-4 border-t border-[var(--color-line-1)] py-2.5 text-sm">
       <dt className="mono-label pt-0.5">{term}</dt>
-      <dd className="m-0 break-words text-[var(--color-text-2)]">{children}</dd>
+      {/* min-w-0: grid items default to min-width:auto and won't shrink below
+          an unbroken token, so a long DOI escapes the card without it. */}
+      <dd className="m-0 min-w-0 break-words text-[var(--color-text-2)]">{children}</dd>
     </div>
   );
 }

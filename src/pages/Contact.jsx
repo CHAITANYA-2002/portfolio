@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { portfolioData } from '../data/portfolio';
 import { EASE } from '../lib/motion';
-import { GitHubIcon, LinkedInIcon } from '../components/BrandIcons';
+import { GitHubIcon, LinkedInIcon, MailIcon, WhatsAppIcon } from '../components/BrandIcons';
 import { CopyButton, Magnetic } from '../components/ui';
 
 const CHANNELS = [
@@ -11,6 +11,7 @@ const CHANNELS = [
     value: portfolioData.email,
     href: `mailto:${portfolioData.email}`,
     note: 'Best for briefs and scoping',
+    Icon: MailIcon,
   },
   {
     label: 'LinkedIn',
@@ -31,6 +32,7 @@ const CHANNELS = [
     value: portfolioData.phone,
     href: 'https://wa.me/917976989699',
     note: 'Quick questions',
+    Icon: WhatsAppIcon,
   },
 ];
 
@@ -160,7 +162,7 @@ export default function Contact() {
                   className="group flex items-center gap-4 py-4"
                 >
                   <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[var(--r-sm)] border border-[var(--color-line-1)] text-[var(--color-text-3)] transition-colors group-hover:border-[var(--color-brass)] group-hover:text-[var(--color-brass)]">
-                    {Icon ? <Icon className="h-4 w-4" /> : <span aria-hidden="true">@</span>}
+                    <Icon className="h-4 w-4" />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-medium text-[var(--color-text-1)]">
