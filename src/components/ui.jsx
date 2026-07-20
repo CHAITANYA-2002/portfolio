@@ -1,128 +1,103 @@
-import { useRef, useState } from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { rise, stagger, viewportOnce, spring } from '../lib/motion';
-import { useReducedMotion, useSpotlight } from '../lib/hooks';
+import { Children, cloneElement, isValidElement, useEffect, useRef, useState } from 'react';
+import { lerpLoop } from '../lib/motion';
+import { useReducedMotion } from '../lib/hooks';
+import { useReveal } from '../lib/reveal';
 
 /* ── Scroll reveal ─────────────────────────────────────────
-   One implementation, used site-wide. Reveals once — replaying on
-   every scroll pass reads as a glitch, not polish. */
-export function Reveal({ children, delay = 0, as = 'div', className = '', ...rest }) {
-  const Tag = motion[as] ?? motion.div;
+   One implementation, used site-wide. Reveals once — replaying on every
+   scroll pass reads as a glitch, not polish. CSS-driven; see lib/reveal.js
+   for why this isn't a motion component. */
+export function Reveal({ children, delay = 0, as: Tag = 'div', className = '', ...rest }) {
+  const ref = useReveal(delay * 1000);
   return (
-    <Tag
-      initial="hidden"
-      whileInView="show"
-      viewport={viewportOnce}
-      variants={rise}
-      custom={delay}
-      className={className}
-      {...rest}
-    >
+    <Tag ref={ref} className={`reveal ${className}`} {...rest}>
       {children}
     </Tag>
   );
 }
 
-/** Parent for staggered lists — children should be <Reveal.Item>. */
+/** Parent for staggered lists — children should be <RevealGroup.Item>. */
 export function RevealGroup({ children, gap = 0.07, delay = 0, className = '', ...rest }) {
   return (
-    <motion.div
-      initial="hidden"
-      whileInView="show"
-      viewport={viewportOnce}
-      variants={stagger(gap, delay)}
-      className={className}
-      {...rest}
-    >
-      {children}
-    </motion.div>
+    <div className={className} {...rest}>
+      {Children.map(children, (child, i) =>
+        isValidElement(child) ? cloneElement(child, { _delay: (delay + i * gap) * 1000 }) : child,
+      )}
+    </div>
   );
 }
 
-RevealGroup.Item = function RevealItem({ children, className = '', as = 'div', ...rest }) {
-  const Tag = motion[as] ?? motion.div;
+RevealGroup.Item = function RevealItem({
+  children,
+  className = '',
+  as: Tag = 'div',
+  _delay = 0,
+  ...rest
+}) {
+  const ref = useReveal(_delay);
   return (
-    <Tag variants={rise} className={className} {...rest}>
+    <Tag ref={ref} className={`reveal ${className}`} {...rest}>
       {children}
     </Tag>
   );
 };
 
 /* ── Magnetic button ───────────────────────────────────────
-   Pulls toward the cursor within its bounds. Disabled outright under
-   reduced motion and on touch (where there is no hover to magnetise). */
+   Pulls toward the cursor within its bounds. Hand-rolled easing rather than a
+   spring library: writes transform straight to the node, so no React render
+   per pointer move. Disabled outright under reduced motion. */
 export function Magnetic({ children, strength = 0.32, className = '' }) {
   const ref = useRef(null);
   const reduced = useReducedMotion();
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 260, damping: 20, mass: 0.6 });
-  const sy = useSpring(y, { stiffness: 260, damping: 20, mass: 0.6 });
+  const state = useRef({ x: 0, y: 0, tx: 0, ty: 0 });
+
+  useEffect(() => {
+    if (reduced) return undefined;
+    const node = ref.current;
+    if (!node) return undefined;
+
+    const loop = lerpLoop((f) => {
+      const s = state.current;
+      s.x += (s.tx - s.x) * f;
+      s.y += (s.ty - s.y) * f;
+      const settled = Math.abs(s.tx - s.x) < 0.1 && Math.abs(s.ty - s.y) < 0.1;
+      if (settled) {
+        s.x = s.tx;
+        s.y = s.ty;
+      }
+      node.style.transform = `translate3d(${s.x.toFixed(2)}px, ${s.y.toFixed(2)}px, 0)`;
+      return !settled;
+    }, 0.18);
+
+    const onMove = (event) => {
+      const r = node.getBoundingClientRect();
+      state.current.tx = (event.clientX - (r.left + r.width / 2)) * strength;
+      state.current.ty = (event.clientY - (r.top + r.height / 2)) * strength;
+      loop.kick();
+    };
+
+    const onLeave = () => {
+      state.current.tx = 0;
+      state.current.ty = 0;
+      loop.kick();
+    };
+
+    node.addEventListener('pointermove', onMove);
+    node.addEventListener('pointerleave', onLeave);
+
+    return () => {
+      loop.stop();
+      node.removeEventListener('pointermove', onMove);
+      node.removeEventListener('pointerleave', onLeave);
+    };
+  }, [reduced, strength]);
 
   if (reduced) return <span className={className}>{children}</span>;
 
-  const onMove = (event) => {
-    const rect = ref.current.getBoundingClientRect();
-    x.set((event.clientX - (rect.left + rect.width / 2)) * strength);
-    y.set((event.clientY - (rect.top + rect.height / 2)) * strength);
-  };
-
-  const reset = () => {
-    x.set(0);
-    y.set(0);
-  };
-
   return (
-    <motion.span
-      ref={ref}
-      onPointerMove={onMove}
-      onPointerLeave={reset}
-      style={{ x: sx, y: sy, display: 'inline-flex' }}
-      className={className}
-    >
+    <span ref={ref} className={`inline-flex ${className}`}>
       {children}
-    </motion.span>
-  );
-}
-
-/* ── Tilt card ─────────────────────────────────────────────
-   Subtle 3D tilt + brass spotlight. Both opt out under reduced motion. */
-export function TiltCard({ children, className = '', max = 5, ...rest }) {
-  const reduced = useReducedMotion();
-  const { ref, onPointerMove } = useSpotlight();
-  const rx = useMotionValue(0);
-  const ry = useMotionValue(0);
-  const srx = useSpring(rx, spring);
-  const sry = useSpring(ry, spring);
-  const rotateX = useTransform(srx, (v) => `${v}deg`);
-  const rotateY = useTransform(sry, (v) => `${v}deg`);
-
-  const onMove = (event) => {
-    onPointerMove(event);
-    if (reduced || !ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    const px = (event.clientX - rect.left) / rect.width - 0.5;
-    const py = (event.clientY - rect.top) / rect.height - 0.5;
-    ry.set(px * max * 2);
-    rx.set(-py * max * 2);
-  };
-
-  const reset = () => {
-    rx.set(0);
-    ry.set(0);
-  };
-
-  return (
-    <motion.div
-      ref={ref}
-      onPointerMove={onMove}
-      onPointerLeave={reset}
-      style={reduced ? undefined : { rotateX, rotateY, transformPerspective: 1100 }}
-      className={`spotlight ${className}`}
-      {...rest}
-    >
-      {children}
-    </motion.div>
+    </span>
   );
 }
 
@@ -161,7 +136,7 @@ export function TagRow({ items, lit = false, label }) {
   return (
     <div>
       {label && <p className="mono-label mb-3">{label}</p>}
-      <ul className="flex flex-wrap gap-2 p-0 m-0 list-none">
+      <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
         {items.map((item) => (
           <li key={item} className={`tag ${lit ? 'tag--lit' : ''}`}>
             {item}

@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
 import { portfolioData } from '../data/portfolio';
-import { EASE } from '../lib/motion';
+import { useReveal } from '../lib/reveal';
 import { GitHubIcon, LinkedInIcon, MailIcon, WhatsAppIcon } from '../components/BrandIcons';
 import { CopyButton, Magnetic } from '../components/ui';
 
@@ -39,6 +38,9 @@ const CHANNELS = [
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', company: '', message: '' });
   const [touched, setTouched] = useState(false);
+  const headRef = useReveal();
+  const formRef = useReveal(100);
+  const asideRef = useReveal(180);
 
   const set = (key) => (event) => setForm((f) => ({ ...f, [key]: event.target.value }));
 
@@ -67,11 +69,7 @@ export default function Contact() {
 
   return (
     <div className="shell pt-32 pb-24 md:pt-40">
-      <motion.header
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: EASE }}
-      >
+      <header ref={headRef} className="reveal">
         <p className="mono-label mono-label--brass">Contact</p>
         <h1 className="display mt-6 max-w-[13ch] text-[var(--color-text-1)]">
           Let&rsquo;s scope something real.
@@ -80,18 +78,11 @@ export default function Contact() {
           Product engagements, AI build partnerships, and consulting across product, data and
           automation. Based in {portfolioData.location} — working across time zones.
         </p>
-      </motion.header>
+      </header>
 
       <div className="mt-16 grid gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
         {/* ── Form ─────────────────────────────────────────── */}
-        <motion.form
-          noValidate
-          onSubmit={onSubmit}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1, ease: EASE }}
-          className="grid gap-5"
-        >
+        <form ref={formRef} noValidate onSubmit={onSubmit} className="reveal grid gap-5">
           <div className="grid gap-5 sm:grid-cols-2">
             <Field
               id="name"
@@ -143,14 +134,10 @@ export default function Contact() {
               Opens your email client with the message drafted — nothing is sent without you.
             </p>
           </div>
-        </motion.form>
+        </form>
 
         {/* ── Channels ─────────────────────────────────────── */}
-        <motion.aside
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.18, ease: EASE }}
-        >
+        <aside ref={asideRef} className="reveal">
           <p className="mono-label mb-1">Direct channels</p>
           <ul className="m-0 list-none p-0">
             {CHANNELS.map(({ label, value, href, note, Icon }) => (
@@ -190,7 +177,7 @@ export default function Contact() {
               <CopyButton value={portfolioData.email} label={`Copy ${portfolioData.email}`} />
             </div>
           </div>
-        </motion.aside>
+        </aside>
       </div>
     </div>
   );

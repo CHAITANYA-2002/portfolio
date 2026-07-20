@@ -1,7 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
-import { EASE, viewportOnce } from '../lib/motion';
-import { useSpotlight } from '../lib/hooks';
+import { useReveal, useRevealSpotlight } from '../lib/reveal';
 import { noteFor } from '../data/repoNotes';
 import { TagRow } from '../components/ui';
 
@@ -21,7 +19,7 @@ function readCache() {
 }
 
 function RepoCard({ repo, index }) {
-  const { ref, onPointerMove } = useSpotlight();
+  const { ref, onPointerMove } = useRevealSpotlight(Math.min(index * 40, 240));
   const note = noteFor(repo.name);
   const topics = repo.topics?.length ? repo.topics : [repo.language].filter(Boolean);
   const updated = new Date(repo.pushed_at ?? repo.updated_at).toLocaleDateString('en-GB', {
@@ -30,14 +28,10 @@ function RepoCard({ repo, index }) {
   });
 
   return (
-    <motion.article
+    <article
       ref={ref}
       onPointerMove={onPointerMove}
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={viewportOnce}
-      transition={{ duration: 0.45, delay: Math.min(index * 0.04, 0.25), ease: EASE }}
-      className="spotlight group relative flex flex-col rounded-[var(--r-lg)] border border-[var(--color-line-1)] bg-[var(--color-ink-2)] p-6 transition-colors duration-300 hover:border-[var(--color-line-3)]"
+      className="reveal spotlight group relative flex flex-col rounded-[var(--r-lg)] border border-[var(--color-line-1)] bg-[var(--color-ink-2)] p-6 transition-colors duration-300 hover:border-[var(--color-line-3)]"
     >
       <div className="flex items-start justify-between gap-3">
         <h2 className="font-mono text-sm font-medium text-[var(--color-text-1)]">
@@ -83,7 +77,7 @@ function RepoCard({ repo, index }) {
           ↗
         </span>
       </div>
-    </motion.article>
+    </article>
   );
 }
 
@@ -91,6 +85,7 @@ export default function Experiments() {
   const [repos, setRepos] = useState(() => readCache() ?? []);
   const [status, setStatus] = useState(() => (readCache() ? 'ready' : 'loading'));
   const [query, setQuery] = useState('');
+  const headRef = useReveal();
 
   useEffect(() => {
     if (status === 'ready') return undefined;
@@ -134,11 +129,7 @@ export default function Experiments() {
 
   return (
     <div className="shell pt-32 pb-24 md:pt-40">
-      <motion.header
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: EASE }}
-      >
+      <header ref={headRef} className="reveal">
         <p className="mono-label mono-label--brass">Lab</p>
         <h1 className="display mt-6 max-w-[14ch] text-[var(--color-text-1)]">
           Everything else I&rsquo;m building.
@@ -147,7 +138,7 @@ export default function Experiments() {
           Pulled live from GitHub. Half of these are experiments that never became products —
           which is rather the point of a lab.
         </p>
-      </motion.header>
+      </header>
 
       <div className="mt-12 flex flex-wrap items-center gap-4 border-y border-[var(--color-line-1)] py-4">
         <input

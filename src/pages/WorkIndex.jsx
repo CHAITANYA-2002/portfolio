@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
 import { portfolioData } from '../data/portfolio';
-import { EASE } from '../lib/motion';
+import { useReveal } from '../lib/reveal';
 import { FeatureCard } from '../sections/Work';
 
 /** Filters derive from the data, so a new project can't fall out of the list. */
@@ -25,6 +24,7 @@ function useFilters() {
 export default function WorkIndex() {
   const filters = useFilters();
   const [filter, setFilter] = useState('All');
+  const headRef = useReveal();
 
   const projects = useMemo(
     () =>
@@ -36,18 +36,14 @@ export default function WorkIndex() {
 
   return (
     <div className="shell pt-32 pb-24 md:pt-40">
-      <motion.header
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: EASE }}
-      >
+      <header ref={headRef} className="reveal">
         <p className="mono-label mono-label--brass">Case studies</p>
         <h1 className="display mt-6 max-w-[13ch] text-[var(--color-text-1)]">The full archive.</h1>
         <p className="lede mt-6">
           {portfolioData.projects.length} builds — each one written up as problem, approach,
           the hard part, and what shipped.
         </p>
-      </motion.header>
+      </header>
 
       <div
         role="group"
@@ -72,11 +68,11 @@ export default function WorkIndex() {
         </span>
       </div>
 
-      <motion.div layout className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {projects.map((project, i) => (
           <FeatureCard key={project.id} project={project} index={i} />
         ))}
-      </motion.div>
+      </div>
     </div>
   );
 }

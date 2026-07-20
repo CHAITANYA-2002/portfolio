@@ -1,21 +1,15 @@
-import { motion } from 'framer-motion';
 import { portfolioData } from '../data/portfolio';
-import { EASE, viewportOnce } from '../lib/motion';
-import { useSpotlight } from '../lib/hooks';
+import { useReveal, useRevealSpotlight } from '../lib/reveal';
 import { SectionHead, TagRow } from '../components/ui';
 
 function CertCard({ cert, index }) {
-  const { ref, onPointerMove } = useSpotlight();
+  const { ref, onPointerMove } = useRevealSpotlight(Math.min(index * 60, 300));
 
   return (
-    <motion.article
+    <article
       ref={ref}
       onPointerMove={onPointerMove}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={viewportOnce}
-      transition={{ duration: 0.55, delay: Math.min(index * 0.06, 0.3), ease: EASE }}
-      className="spotlight flex flex-col rounded-[var(--r-lg)] border border-[var(--color-line-1)] bg-[var(--color-ink-2)] p-6 transition-colors duration-300 hover:border-[var(--color-line-3)]"
+      className="reveal spotlight flex flex-col rounded-[var(--r-lg)] border border-[var(--color-line-1)] bg-[var(--color-ink-2)] p-6 transition-colors duration-300 hover:border-[var(--color-line-3)]"
     >
       <div className="flex items-start justify-between gap-4">
         <div>
@@ -48,12 +42,13 @@ function CertCard({ cert, index }) {
       <div className="mt-6">
         <TagRow items={cert.competencies} label="Validated" />
       </div>
-    </motion.article>
+    </article>
   );
 }
 
 export default function Credentials() {
   const { education, certifications } = portfolioData;
+  const eduRef = useReveal();
 
   return (
     <section id="credentials" className="section shell scroll-mt-24">
@@ -65,13 +60,10 @@ export default function Credentials() {
       />
 
       {education.map((edu) => (
-        <motion.div
+        <div
           key={edu.degree}
-          initial={{ opacity: 0, y: 22 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={viewportOnce}
-          transition={{ duration: 0.7, ease: EASE }}
-          className="grid gap-8 rounded-[var(--r-lg)] border border-[var(--color-line-1)] bg-[var(--color-ink-2)] p-7 md:grid-cols-2 md:gap-12 md:p-10"
+          ref={eduRef}
+          className="reveal grid gap-8 rounded-[var(--r-lg)] border border-[var(--color-line-1)] bg-[var(--color-ink-2)] p-7 md:grid-cols-2 md:gap-12 md:p-10"
         >
           <div>
             <p className="mono-label mono-label--brass">{edu.duration}</p>
@@ -93,7 +85,7 @@ export default function Credentials() {
             </div>
             <TagRow items={edu.modules} label="Core modules" />
           </div>
-        </motion.div>
+        </div>
       ))}
 
       <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
