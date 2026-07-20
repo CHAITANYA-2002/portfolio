@@ -66,8 +66,10 @@ export default function Hero() {
         </motion.p>
 
         <h1 className="display mt-7 max-w-[20ch] text-[var(--color-text-1)]">
+          {/* Trailing space matters: the two lines are separate blocks, so
+              without it the accessible name reads "productsthat". */}
           <MaskLine delay={0.16} reduced={reduced}>
-            I ship AI products
+            {'I ship AI products '}
           </MaskLine>
           <MaskLine delay={0.28} reduced={reduced}>
             <span className="italic text-[var(--color-brass)]">that move</span> a number.

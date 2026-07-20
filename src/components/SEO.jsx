@@ -3,7 +3,9 @@ import { useLocation } from 'react-router-dom';
 import { portfolioData } from '../data/portfolio';
 
 const SITE = 'https://ckpr.netlify.app';
-const OG_IMAGE = `${SITE}/og.svg`;
+// Raster, not SVG — X and LinkedIn silently drop SVG og:image.
+// Regenerate with `npm run og` when the headline copy changes.
+const OG_IMAGE = `${SITE}/og.png`;
 
 const PAGES = {
   '/': {
