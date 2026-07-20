@@ -48,32 +48,42 @@ function Counter({ value, suffix }) {
       frame = requestAnimationFrame(step);
     };
 
-    // Already scrolled past — show the result, don't animate off-screen.
-    if (node.getBoundingClientRect().bottom < 0) {
+    const settleIfPassed = () => {
+      if (done || node.getBoundingClientRect().bottom >= 0) return false;
       done = true;
       finish();
-      return undefined;
-    }
+      return true;
+    };
+
+    // Already scrolled past on mount — show the result, don't animate
+    // something nobody can see.
+    if (settleIfPassed()) return undefined;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          run();
-          observer.disconnect();
-        } else if (entry.boundingClientRect.top < 0) {
-          // Skipped over between callbacks.
-          done = true;
-          finish();
-          observer.disconnect();
-        }
+        if (entry.isIntersecting) run();
+        else settleIfPassed();
+        if (done) observer.disconnect();
       },
       { rootMargin: '0px 0px -10% 0px' },
     );
     observer.observe(node);
 
+    /* A jump that skips the element entirely (hash deep-link, scroll
+       restoration) never crosses the threshold, so no observer callback ever
+       fires. Watch scrolling until this counter has settled, then stop. */
+    const onScroll = () => {
+      if (settleIfPassed()) {
+        observer.disconnect();
+        window.removeEventListener('scroll', onScroll);
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
+      window.removeEventListener('scroll', onScroll);
     };
   }, [value, reduced]);
 

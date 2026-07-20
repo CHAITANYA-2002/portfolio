@@ -1,65 +1,92 @@
-# Chaitanya Portfolio
+# Chaitanya Khurana — Portfolio
 
-Personal portfolio website built with React, Vite, animated sections, custom styling, and project-focused storytelling. The site is designed to present experience, experiments, contact information, and selected technical work in a polished single-page experience with additional routed pages.
+Personal engineering portfolio. Case studies, experience, capabilities, research
+and IP, presented on a small hand-rolled design system.
 
-## Highlights
+**Live:** https://ckpr.netlify.app
 
-- React + Vite application with modern routing.
-- Animated hero and sections using Framer Motion.
-- Three.js-powered visual hero scene.
-- SEO component powered by `react-helmet-async`.
-- Responsive layout with custom CSS and Tailwind tooling.
-- Dedicated pages for home, experiments, and contact.
+## Design system — "Instrument"
 
-## Tech Stack
+The site is built around one idea: it should read like a precision instrument.
+Hairline rules as structure, monospace metadata, a measured grid, and a single
+brass accent doing all the emphasis work.
 
-| Area | Tools |
+The rules that keep it coherent:
+
+- **One accent.** `--color-brass` is the only chromatic colour. Hierarchy is
+  carried by tonal weight, not by hue. Multiple accent colours make everything
+  look equally important, which means nothing does.
+- **Warm whites.** Text is `#F4F3F0`, not `#FFFFFF`. Pure white on near-black
+  visibly vibrates.
+- **Tokens first.** Colour, type scale, spacing, radii, easing and elevation all
+  live in `src/styles/tokens.css`. Components reference tokens, never literals.
+- **Fluid type.** A 1.25-ratio scale (`--step--1` … `--step-7`) clamped between
+  360px and 1440px, so nothing needs a per-breakpoint font size.
+- **Motion serves reading.** Reveals fire once. `prefers-reduced-motion` is
+  honoured globally in CSS and per-component in JS.
+
+Contrast is verified, not assumed:
+
+| Token | On page | On card |
+|---|---|---|
+| `--color-text-1` | 15.9:1 | — |
+| `--color-text-2` | 8.2:1 | — |
+| `--color-text-3` | 5.3:1 | 5.0:1 |
+| `--color-brass` | 9.6:1 | — |
+
+## Tech stack
+
+| Area | Tool |
 |---|---|
-| Frontend | React, Vite |
-| Routing | React Router |
+| Framework | React 19 |
+| Build | Vite 8 (rolldown) |
+| Routing | React Router 7 |
+| Styling | Tailwind CSS v4 (`@theme`) + a component layer |
 | Animation | Framer Motion |
-| 3D | Three.js |
-| Styling | CSS, Tailwind CSS tooling |
+| Hero scene | Canvas 2D (no 3D library) |
 | SEO | react-helmet-async |
 | Quality | ESLint |
 
-## Repository Structure
+**On the hero scene:** it's a drifting point cloud whose edges form and dissolve
+by distance threshold. That's points and lines, so it's plain Canvas 2D with a
+hand-rolled perspective projection. The three.js version looked the same on
+screen and cost ~128 kB gzipped; this one costs ~1.2 kB.
+
+## Structure
 
 ```text
-portfolio/
-|-- public/
-|-- src/
-|   |-- assets/
-|   |-- components/
-|   |-- data/
-|   |-- pages/
-|   |-- styles/
-|   |-- App.jsx
-|   |-- main.jsx
-|-- package.json
-|-- vite.config.js
+src/
+├── components/       # Nav, Footer, SEO, CommandPalette, HeroScene, ui primitives
+├── sections/         # One file per home-page section
+├── pages/            # Route components
+├── lib/              # motion vocabulary, shared hooks
+├── data/             # portfolio.js — single source of content
+└── styles/           # tokens.css, globals.css
 ```
 
-## Local Development
+`src/data/portfolio.js` is the only place content lives. Routes, the sitemap,
+the command palette and the work filters are all derived from it, so adding a
+project needs exactly one edit.
+
+## Getting started
 
 ```bash
-git clone https://github.com/CHAITANYA-2002/portfolio.git
-cd portfolio
 npm install
-npm run dev
+npm run dev        # http://localhost:5199
+npm run build      # production build + sitemap
+npm run preview
+npm run lint
+npm run og         # regenerate public/og.png
 ```
 
-Open the local Vite URL shown in the terminal, usually `http://localhost:5173`.
+## Notes
 
-## Available Scripts
-
-| Command | Purpose |
-|---|---|
-| `npm run dev` | Start the local development server. |
-| `npm run build` | Create a production build. |
-| `npm run preview` | Preview the production build locally. |
-| `npm run lint` | Run ESLint checks. |
-
-## Portfolio Focus
-
-This site is intended to be the front door for my work: clear project summaries, technical credibility, responsive presentation, and direct contact paths.
+- `public/_redirects` is required. Without it Netlify 404s every route but `/`
+  on refresh or direct link.
+- `npm run og` renders the 1200×630 social card via Playwright. Re-run it when
+  the hero headline or role copy changes — X and LinkedIn will not render an
+  SVG `og:image`.
+- The sitemap is generated at build time from `portfolio.js` by a small Vite
+  plugin, so project routes can't drift out of it.
+- The Lab page reads the GitHub API unauthenticated (60 requests/hour) and
+  caches to `sessionStorage` for 30 minutes, with an explicit rate-limit state.
