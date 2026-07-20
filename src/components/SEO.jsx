@@ -65,14 +65,21 @@ export default function SEO() {
   const id = pathname.startsWith('/work/') ? pathname.slice('/work/'.length) : null;
   const project = id ? portfolioData.projects.find((p) => p.id === id) : null;
 
+  // Anything that isn't a known page or a real project id renders the 404 —
+  // those must not be indexed, and must not self-canonicalise.
+  const isKnown = Boolean(project) || pathname in PAGES;
+
   const meta = project
     ? {
         title: `${project.title} — Case Study | Chaitanya Khurana`,
         description: project.impact,
       }
-    : PAGES[pathname] ?? PAGES['/'];
+    : PAGES[pathname] ?? {
+        title: 'Page not found — Chaitanya Khurana',
+        description: 'That page does not exist.',
+      };
 
-  const canonical = `${SITE}${pathname === '/' ? '/' : pathname}`;
+  const canonical = `${SITE}${isKnown && pathname !== '/' ? pathname : '/'}`;
 
   const graph = [PERSON];
 
@@ -109,7 +116,10 @@ export default function SEO() {
       <title>{meta.title}</title>
       <meta name="description" content={meta.description} />
       <meta name="author" content={portfolioData.name} />
-      <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+      <meta
+        name="robots"
+        content={isKnown ? 'index, follow, max-image-preview:large, max-snippet:-1' : 'noindex, follow'}
+      />
       <link rel="canonical" href={canonical} />
 
       <meta property="og:type" content={project ? 'article' : 'website'} />
