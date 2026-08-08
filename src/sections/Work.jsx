@@ -2,48 +2,63 @@ import { Link } from 'react-router-dom';
 import { portfolioData } from '../data/portfolio';
 import { useReveal, useRevealSpotlight } from '../lib/reveal';
 import { SectionHead, TagRow } from '../components/ui';
-import ProjectSignature from '../components/ProjectSignature';
 
-/* ── Featured case study ──────────────────────────────────── */
+/* ── Featured case study ──────────────────────────────────────
+   Editorial card: a real headline metric carries the top, an oversized
+   ghost numeral gives it weight, and a brass rule draws across on hover.
+   Replaced the generated node-graph — abstract fake data-viz read as
+   filler; a genuine result reads as a portfolio. */
 export function FeatureCard({ project, index }) {
   const { ref, onPointerMove } = useRevealSpotlight((index % 3) * 80);
+  const headline = project.results?.[0];
 
   return (
     <article
       ref={ref}
       onPointerMove={onPointerMove}
-      className="reveal spotlight group relative flex flex-col overflow-hidden rounded-[var(--r-lg)] border border-[var(--color-line-1)] bg-[var(--color-ink-2)] transition-colors duration-300 hover:border-[var(--color-line-3)]"
+      className="reveal spotlight group relative flex min-h-[19rem] flex-col overflow-hidden rounded-[var(--r-lg)] border border-[var(--color-line-1)] bg-[var(--color-ink-2)] p-6 transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-[var(--color-line-3)] md:p-8"
     >
-      <div className="relative h-40 overflow-hidden border-b border-[var(--color-line-1)] bg-[var(--color-ink-1)]">
-        <ProjectSignature
-          id={project.id}
-          className="h-full w-full opacity-55 transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] group-hover:opacity-100"
-        />
-        <span className="mono-label absolute left-5 top-4">{String(index + 1).padStart(2, '0')}</span>
-      </div>
+      {/* brass rule that draws across the top on hover */}
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-[var(--color-brass)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
+      />
 
-      <div className="flex flex-1 flex-col p-6 md:p-7">
-        <p className="mono-label mono-label--brass">{project.outcome}</p>
+      {/* oversized ghost index */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-2 -top-6 select-none font-display text-[7rem] font-semibold leading-none text-[var(--color-text-1)] opacity-[0.04] transition-opacity duration-500 group-hover:opacity-[0.07]"
+      >
+        {String(index + 1).padStart(2, '0')}
+      </span>
 
-        <h3 className="subheading mt-3 text-[var(--color-text-1)]">
-          <Link to={`/work/${project.id}`} className="after:absolute after:inset-0">
-            {project.title}
-          </Link>
-        </h3>
+      <p className="mono-label mono-label--brass relative">{project.outcome}</p>
 
-        <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-[var(--color-text-2)]">
-          {project.problem}
+      {/* headline metric — the thing that makes it read as real work */}
+      {headline && (
+        <p className="relative mt-4 font-display text-[var(--step-4)] font-semibold leading-none tracking-[-0.02em] text-[var(--color-text-1)]">
+          {headline.value}
         </p>
+      )}
 
-        <div className="mt-6 flex flex-1 items-end justify-between gap-4">
-          <TagRow items={project.techStack.slice(0, 3)} />
-          <span
-            aria-hidden="true"
-            className="shrink-0 text-[var(--color-brass)] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1"
-          >
-            →
-          </span>
-        </div>
+      <h3 className="relative mt-4 text-[var(--step-2)] font-semibold leading-snug tracking-[-0.01em] text-[var(--color-text-1)]">
+        <Link to={`/work/${project.id}`} className="after:absolute after:inset-0">
+          {project.title}
+        </Link>
+      </h3>
+
+      <p className="relative mt-2 line-clamp-2 text-sm leading-relaxed text-[var(--color-text-2)]">
+        {headline?.label ?? project.problem}
+      </p>
+
+      <div className="relative mt-auto flex items-end justify-between gap-4 pt-6">
+        <TagRow items={project.techStack.slice(0, 3)} />
+        <span
+          aria-hidden="true"
+          className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[var(--color-line-2)] text-[var(--color-brass)] transition-[transform,border-color,background] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:border-[var(--color-brass)] group-hover:bg-[rgba(199,178,122,0.08)] group-hover:translate-x-0.5"
+        >
+          →
+        </span>
       </div>
     </article>
   );

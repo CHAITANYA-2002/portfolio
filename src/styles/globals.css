@@ -127,20 +127,27 @@
   }
 
   /* ── Type roles ────────────────────────────────────────── */
+  /* Fraunces is a high-contrast optical serif — push opsz to the top of its
+     9..144 axis at display sizes so the thick/thin stroke contrast reads as
+     "designed", not a default Google-Fonts serif. */
   .display {
     font-family: var(--font-display);
     font-weight: 600;
     font-size: var(--step-7);
-    line-height: 0.98;
-    letter-spacing: -0.02em;
+    line-height: 0.94;
+    letter-spacing: -0.025em;
+    font-optical-sizing: auto;
+    font-variation-settings: 'opsz' 144;
   }
 
   .heading {
     font-family: var(--font-display);
     font-weight: 600;
     font-size: var(--step-5);
-    line-height: 1.05;
-    letter-spacing: -0.015em;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    font-optical-sizing: auto;
+    font-variation-settings: 'opsz' 110;
   }
 
   .subheading {

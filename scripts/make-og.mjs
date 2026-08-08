@@ -10,7 +10,7 @@ import { portfolioData } from '../src/data/portfolio.js';
 const html = `<!doctype html>
 <html><head><meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
   body {
@@ -24,7 +24,7 @@ const html = `<!doctype html>
   .mono { font-family:'JetBrains Mono',monospace; font-size:15px; letter-spacing:0.2em;
     text-transform:uppercase; color:#6E6C67; position:relative; }
   .brass { color:#C7B27A; }
-  h1 { font-family:'Cormorant Garamond',serif; font-size:88px; line-height:1.0;
+  h1 { font-family:'Fraunces',serif; font-variation-settings:'opsz' 144; font-size:84px; line-height:1.0;
     letter-spacing:-0.02em; font-weight:600; position:relative; max-width:20ch; }
   .it { font-style:italic; color:#C7B27A; }
   .row { display:flex; align-items:flex-end; justify-content:space-between;

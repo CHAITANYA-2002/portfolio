@@ -14,7 +14,7 @@ decisions you might want to overrule, and the things left undone.
 ## 1. TL;DR
 
 A complete rethink of the portfolio, not an iteration on the old one. Content
-(`src/data/portfolio.js`) and branding (graphite + brass, Cormorant display
+(`src/data/portfolio.js`) and branding (graphite + brass, Fraunces display
 serif, the `Chaitanya.` wordmark) are preserved verbatim. Layout, type, motion,
 navigation, routing and component architecture are all new, built on a small
 in-house design system called **"Instrument."**
