@@ -2,7 +2,6 @@ import { Link, useParams } from 'react-router-dom';
 import { portfolioData } from '../data/portfolio';
 import { useReveal } from '../lib/reveal';
 import { Reveal, TagRow, Magnetic } from '../components/ui';
-import ProjectSignature from '../components/ProjectSignature';
 import NotFound from './NotFound';
 
 function Block({ label, children, className = '' }) {
@@ -68,13 +67,44 @@ export default function CaseStudy() {
           </div>
         </div>
 
-        {/* Signature plate */}
+        {/* Cover plate — a typographic band, not a fake graphic. The headline
+            metric carries it; a spec column grounds it. */}
         <div
           ref={plateRef}
-          className="reveal relative mt-14 h-52 overflow-hidden rounded-[var(--r-lg)] border border-[var(--color-line-1)] bg-[var(--color-ink-2)] md:h-72"
+          className="reveal relative mt-14 grid gap-8 overflow-hidden rounded-[var(--r-lg)] border border-[var(--color-line-1)] bg-[var(--color-ink-1)] p-8 md:grid-cols-[1.4fr_1fr] md:items-center md:p-12"
         >
-          <ProjectSignature id={project.id} className="h-full w-full opacity-70" />
-          <div className="absolute inset-0 bg-[radial-gradient(80%_90%_at_50%_50%,transparent,var(--color-ink-2))]" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-10 -top-10 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(199,178,122,0.12),transparent_70%)]"
+          />
+          {project.results?.[0] && (
+            <div className="relative">
+              <p className="font-display text-[clamp(2.75rem,7vw,5rem)] font-semibold leading-[0.9] tracking-[-0.03em] text-[var(--color-text-1)]">
+                {project.results[0].value}
+              </p>
+              <p className="mono-label mt-4">{project.results[0].label}</p>
+            </div>
+          )}
+          <dl className="relative grid grid-cols-2 gap-x-6 gap-y-5 border-t border-[var(--color-line-1)] pt-6 md:border-l md:border-t-0 md:pl-10 md:pt-0">
+            <div>
+              <dt className="mono-label">Primary stack</dt>
+              <dd className="mt-1 text-sm text-[var(--color-text-1)]">{project.techStack[0]}</dd>
+            </div>
+            <div>
+              <dt className="mono-label">Domain</dt>
+              <dd className="mt-1 text-sm text-[var(--color-text-1)]">{project.hardSkills[0]}</dd>
+            </div>
+            <div>
+              <dt className="mono-label">Discipline</dt>
+              <dd className="mt-1 text-sm text-[var(--color-text-1)]">{project.softSkills[0]}</dd>
+            </div>
+            <div>
+              <dt className="mono-label">Status</dt>
+              <dd className="mt-1 text-sm text-[var(--color-brass)]">
+                {project.liveUrl ? 'Live' : 'Case study'}
+              </dd>
+            </div>
+          </dl>
         </div>
       </header>
 
