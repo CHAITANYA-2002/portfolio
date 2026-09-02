@@ -2,58 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-    <meta name="theme-color" content="#08080B" />
-    <meta name="color-scheme" content="dark" />
-
-    <!--
-      Social scrapers (X, LinkedIn, Slack, WhatsApp) do NOT execute JavaScript,
-      so og:/twitter: tags have to be in the served HTML. They're static
-      defaults: a client-rendered SPA can't produce per-route previews without
-      prerendering. React owns title/description/canonical at runtime for the
-      browser and for Google, which does render JS.
-
-      The two tags React also emits are tagged data-static-meta and removed
-      once it mounts, so the rendered DOM has exactly one of each.
-    -->
-    <title data-static-meta>Chaitanya Khurana — Technical Product Manager &amp; AI Builder</title>
-    <meta
-      data-static-meta
-      name="description"
-      content="Technical Product Manager and AI builder. Fintech decisioning, RAG systems, healthcare BI, and edge AI — shipped with measurable outcomes."
-    />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Chaitanya Khurana — Portfolio" />
-    <meta property="og:title" content="Chaitanya Khurana — Technical Product Manager &amp; AI Builder" />
-    <meta
-      property="og:description"
-      content="Technical Product Manager and AI builder. Fintech decisioning, RAG systems, healthcare BI, and edge AI — shipped with measurable outcomes."
-    />
-    <meta property="og:url" content="https://ckpr.netlify.app/" />
-    <meta property="og:locale" content="en_IN" />
-    <meta property="og:image" content="https://ckpr.netlify.app/og.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Chaitanya Khurana — Technical Product Manager" />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Chaitanya Khurana — Technical Product Manager &amp; AI Builder" />
-    <meta
-      name="twitter:description"
-      content="Technical Product Manager and AI builder. Fintech decisioning, RAG systems, healthcare BI, and edge AI — shipped with measurable outcomes."
-    />
-    <meta name="twitter:image" content="https://ckpr.netlify.app/og.png" />
-
-    <!--
-      Fonts are self-hosted. The Google Fonts stylesheet was 873ms of
-      render-blocking time: a third-party origin for the CSS, then a second
-      origin for the files. Latin-subset variable woff2, ~117kB total.
-    -->
-    <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chaitanya Khurana | Technical Product Manager & AI Builder</title>
+    <meta name="description" content="Portfolio of Chaitanya Khurana — Technical PM shipping AI products with measurable outcomes." />
+    <!-- Editorial font stack -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>
