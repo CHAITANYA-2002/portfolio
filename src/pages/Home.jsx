@@ -1,5 +1,5 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion, useInView } from 'framer-motion';
 import { portfolioData } from '../data/portfolio';
 import { GitHubIcon, LinkedInIcon } from '../components/BrandIcons';
 
@@ -262,93 +262,222 @@ const ProjectWorkbench = ({ activeProjectIndex, setActiveProjectIndex }) => {
   );
 };
 
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+
+/** "Jul 2024 – Present" -> { start, end, months, label, isCurrent } */
+const parseSpan = (duration) => {
+  const [rawStart, rawEnd] = String(duration).split(/[–—-]/).map((part) => part.trim());
+  const toDate = (text) => {
+    if (!text || /present|current|now/i.test(text)) return { date: new Date(), open: true };
+    const [month, year] = text.split(/\s+/);
+    const index = MONTHS.indexOf(String(month).slice(0, 3).toLowerCase());
+    return { date: new Date(Number(year), index < 0 ? 0 : index, 1), open: false };
+  };
+
+  const start = toDate(rawStart);
+  const end = toDate(rawEnd);
+  const months = Math.max(
+    1,
+    (end.date.getFullYear() - start.date.getFullYear()) * 12 +
+      (end.date.getMonth() - start.date.getMonth()) + 1
+  );
+  const years = Math.floor(months / 12);
+  const rest = months % 12;
+  const label = years
+    ? `${years} yr${years > 1 ? 's' : ''}${rest ? ` ${rest} mo${rest > 1 ? 's' : ''}` : ''}`
+    : `${months} mo${months > 1 ? 's' : ''}`;
+
+  return { months, label, isCurrent: end.open, year: start.date.getFullYear() };
+};
+
+/**
+ * Pulls the strongest number out of the bullets so a collapsed card still says
+ * something. Percentages win; otherwise the first plain count is used. The
+ * label is the two words following it, which keeps it readable without any
+ * hand-maintained copy.
+ */
+const STAT_VERB = /^(reduced|improved|increased|decreased|cut|grew|raised|lowered|boosted|accelerated|delivered|shipped|built)\s+/i;
+
+const headlineStat = (bullets = []) => {
+  const candidates = [];
+
+  bullets.forEach((raw) => {
+    const text = raw.replace(/\.$/, '');
+
+    // "Reduced manual reporting time by 30%" — the phrase before "by" is the
+    // outcome. Reading forward instead lands on prepositions ("by 30% through
+    // intelligent automation" gives "through intelligent"), which is why the
+    // first pass at this produced labels like "20% using a".
+    const outcome = text.match(/^(.*?)\s+by\s+(\d+)%/i);
+    if (outcome) {
+      const label = outcome[1].replace(STAT_VERB, '').trim();
+      if (label) {
+        candidates.push({ value: `${outcome[2]}%`, label, weight: Number(outcome[2]) + 1000 });
+        return;
+      }
+    }
+
+    // "Achieved 95% pre-launch issue resolution" — number leads, so the noun
+    // phrase after it is the outcome.
+    const leading = text.match(/(\d+)%\s+(.+)/);
+    if (leading) {
+      candidates.push({
+        value: `${leading[1]}%`,
+        label: leading[2].split(/\s+/).slice(0, 3).join(' '),
+        weight: Number(leading[1]) + 1000,
+      });
+      return;
+    }
+
+    // "Delivered 8+ feature releases" — a plain count, ranked below any
+    // percentage so a headline figure always wins.
+    const count = text.match(/(\d+\+?)\s+([A-Za-z][\w-]*(?:\s+[A-Za-z][\w-]*)?)/);
+    if (count) {
+      candidates.push({
+        value: count[1],
+        label: count[2],
+        weight: parseInt(count[1], 10),
+      });
+    }
+  });
+
+  if (!candidates.length) return null;
+  return candidates.sort((a, b) => b.weight - a.weight)[0];
+};
+
 const JourneyTheater = ({ activeIndex, setActiveIndex }) => {
-  const progress = portfolioData.experience.length > 1
-    ? (activeIndex / (portfolioData.experience.length - 1)) * 100
-    : 0;
+  const roles = portfolioData.experience;
+  const cardRefs = useRef([]);
+  const railRef = useRef(null);
+  const [railFill, setRailFill] = useState(0);
+
+  const spans = useMemo(() => roles.map((role) => parseSpan(role.duration)), [roles]);
+  const stats = useMemo(() => roles.map((role) => headlineStat(role.bullets)), [roles]);
+
+  // The rail fills to the active node rather than to a fixed percentage, so the
+  // line always terminates exactly on the dot the user is looking at.
+  useEffect(() => {
+    const rail = railRef.current;
+    const node = cardRefs.current[activeIndex];
+    if (!rail || !node) return;
+    const railBox = rail.getBoundingClientRect();
+    const nodeBox = node.getBoundingClientRect();
+    if (!railBox.height) return;
+    const centre = nodeBox.top + nodeBox.height / 2 - railBox.top;
+    setRailFill(Math.min(100, Math.max(0, (centre / railBox.height) * 100)));
+  }, [activeIndex, roles.length]);
+
+  // Scrolling past a card promotes it, so the timeline reads as a progression
+  // instead of waiting for a click.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!visible) return;
+        const index = Number(visible.target.dataset.index);
+        if (!Number.isNaN(index)) setActiveIndex(index);
+      },
+      { rootMargin: '-45% 0px -45% 0px', threshold: [0.1, 0.5, 1] }
+    );
+    cardRefs.current.forEach((node) => node && observer.observe(node));
+    return () => observer.disconnect();
+  }, [setActiveIndex, roles.length]);
+
+  const onKeyDown = (event) => {
+    const last = roles.length - 1;
+    const moves = {
+      ArrowDown: Math.min(last, activeIndex + 1),
+      ArrowRight: Math.min(last, activeIndex + 1),
+      ArrowUp: Math.max(0, activeIndex - 1),
+      ArrowLeft: Math.max(0, activeIndex - 1),
+      Home: 0,
+      End: last,
+    };
+    if (!(event.key in moves)) return;
+    event.preventDefault();
+    const next = moves[event.key];
+    setActiveIndex(next);
+    cardRefs.current[next]?.focus();
+  };
 
   return (
     <div className="s-journey-theater">
-      {/* Mobile progress line */}
-      <div className="s-line-mobile" aria-hidden="true">
-        <motion.div
-          className="s-line-mobile-progress"
-          animate={{ height: `${progress}%` }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        />
-      </div>
-
-      <motion.div
+      <div
         className="s-timeline"
         role="tablist"
         aria-label="Experience timeline"
-        layout
+        aria-orientation="vertical"
+        onKeyDown={onKeyDown}
       >
-        {/* S-curve — purely decorative, sits behind cards */}
-        <svg
-          className="s-timeline-path"
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          {/* Base path - subtle trail */}
-          <path
-            d="M50 0 C20 15 80 35 50 50 S20 85 50 100"
-            className="opacity-10"
+        {/* The rail: a real spine the nodes sit on, not a decorative squiggle */}
+        <div className="s-rail" ref={railRef} aria-hidden="true">
+          <div className="s-rail-track" />
+          <motion.div
+            className="s-rail-fill"
+            animate={{ height: `${railFill}%` }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           />
-          {/* Animated drawing path - Glowing Golden Line */}
-          <motion.path
-            d="M50 0 C20 15 80 35 50 50 S20 85 50 100"
-            pathLength="1"
-            initial={{ pathLength: 0, opacity: 0 }}
-            whileInView={{ pathLength: 1, opacity: 0.8 }}
-            viewport={{ once: false, amount: 0.1 }}
-            transition={{ duration: 2.2, ease: [0.22, 1, 0.36, 1] }}
-            style={{
-              filter: 'drop-shadow(0 0 8px rgba(199, 178, 122, 0.6))'
-            }}
-          />
-        </svg>
+        </div>
 
-        {portfolioData.experience.map((exp, index) => {
+        {roles.map((exp, index) => {
           const isActive = activeIndex === index;
+          const span = spans[index];
+          const stat = stats[index];
+
           return (
-            <motion.button
+            <button
               key={`${exp.company}-${exp.duration}`}
               type="button"
               role="tab"
+              ref={(node) => { cardRefs.current[index] = node; }}
+              data-index={index}
               aria-selected={isActive}
+              tabIndex={isActive ? 0 : -1}
               onClick={() => setActiveIndex(index)}
-              layout
-              layoutId={`s-card-${index}`}
-              whileHover={!isActive ? { y: -5, scale: 1.008 } : {}}
-              whileTap={{ scale: 0.99 }}
-              transition={{ layout: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } }}
-              className={`s-card s-card-${index + 1} ${index % 2 === 0 ? 'is-left' : 'is-right'} ${isActive ? 'is-active' : ''}`}
+              className={`s-card ${index % 2 === 0 ? 'is-left' : 'is-right'} ${isActive ? 'is-active' : ''}`}
             >
-              {/* Left column: node + number */}
+              <span className="s-connector" aria-hidden="true" />
+
               <span className="timeline-node-wrap">
-                <motion.span
-                  className="timeline-node"
-                  animate={isActive
-                    ? { scale: [1, 1.3, 1], opacity: 1 }
-                    : { scale: 1, opacity: 1 }
-                  }
-                  transition={{ duration: 0.4, ease: 'easeOut' }}
-                />
+                <span className="timeline-node">
+                  {span.isCurrent && <span className="node-ping" aria-hidden="true" />}
+                </span>
                 <span className="story-number">{String(index + 1).padStart(2, '0')}</span>
+                <span className="s-year">{span.year}</span>
               </span>
 
-              {/* Right column: text content */}
               <span className="zigzag-copy">
-                <span className="section-kicker mb-3">{exp.duration}</span>
-                <span className="block text-xl md:text-2xl font-semibold text-white leading-tight">
+                <span className="s-meta-row">
+                  <span className="section-kicker">{exp.duration}</span>
+                  <span className="s-duration-chip">{span.label}</span>
+                  {span.isCurrent && <span className="s-live-chip">Current</span>}
+                </span>
+
+                <span className="block text-xl md:text-2xl font-semibold text-white leading-tight mt-3">
                   {exp.company}
                 </span>
                 <span className="block mt-1.5 text-sm text-stone-400 font-medium">{exp.role}</span>
                 <span className="block mt-3 text-sm text-stone-500 leading-relaxed">{exp.summary}</span>
 
-                {/* Expanded content — animates in/out with layout */}
+                {/* Collapsed cards used to be empty space; this gives each one a
+                    reason to exist before it is opened. */}
+                {!isActive && stat && (
+                  <span className="s-stat">
+                    <span className="s-stat-value">{stat.value}</span>
+                    <span className="s-stat-label">{stat.label}</span>
+                  </span>
+                )}
+
+                {!isActive && (
+                  <span className="s-expand-hint">
+                    {exp.bullets.length} outcomes
+                    <span className="s-expand-caret" aria-hidden="true">↓</span>
+                  </span>
+                )}
+
                 <AnimatePresence initial={false} mode="sync">
                   {isActive && (
                     <motion.span
@@ -363,7 +492,6 @@ const JourneyTheater = ({ activeIndex, setActiveIndex }) => {
                       }}
                       className="block overflow-hidden"
                     >
-                      {/* Bullets with stagger */}
                       <span className="mt-5 grid gap-2.5">
                         {exp.bullets.map((bullet, bi) => (
                           <motion.span
@@ -378,65 +506,212 @@ const JourneyTheater = ({ activeIndex, setActiveIndex }) => {
                         ))}
                       </span>
 
-                      {/* Categorized Skills */}
                       <div className="mt-6 space-y-5">
-                        {/* Tech Stack */}
-                        <motion.div
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          transition={{ delay: 0.25 }}
-                        >
-                          <p className="text-[10px] font-bold uppercase tracking-widest text-stone-500 mb-2 flex items-center gap-2">
-                            <span className="w-[1px] h-3 bg-stone-600/60" /> STACK
-                          </p>
-                          <div className="flex flex-wrap gap-2">
-                            {exp.techStack.map((item) => (
-                              <span key={item} className={`tech-pill ${tagTone(item)}`}>{item}</span>
-                            ))}
-                          </div>
-                        </motion.div>
-
-                        {/* Hard Skills */}
-                        <motion.div
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          transition={{ delay: 0.35 }}
-                        >
-                          <p className="text-[10px] font-bold uppercase tracking-widest text-stone-500 mb-2 flex items-center gap-2">
-                            <span className="w-[1px] h-3 bg-stone-600/60" /> CORE
-                          </p>
-                          <div className="flex flex-wrap gap-2">
-                            {exp.hardSkills.map((item) => (
-                              <span key={item} className={`tech-pill ${tagTone(item)}`}>{item}</span>
-                            ))}
-                          </div>
-                        </motion.div>
-
-                        {/* Soft Skills */}
-                        <motion.div
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          transition={{ delay: 0.45 }}
-                        >
-                          <p className="text-[10px] font-bold uppercase tracking-widest text-stone-500 mb-2 flex items-center gap-2">
-                            <span className="w-[1px] h-3 bg-stone-600/60" /> LEAD
-                          </p>
-                          <div className="flex flex-wrap gap-2">
-                            {exp.softSkills.map((item) => (
-                              <span key={item} className={`tech-pill ${tagTone(item)}`}>{item}</span>
-                            ))}
-                          </div>
-                        </motion.div>
+                        {[
+                          ['STACK', exp.techStack, 0.25],
+                          ['CORE', exp.hardSkills, 0.35],
+                          ['LEAD', exp.softSkills, 0.45],
+                        ].map(([label, items, delay]) => (
+                          <motion.div
+                            key={label}
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ delay }}
+                          >
+                            <p className="text-[10px] font-bold uppercase tracking-widest text-stone-500 mb-2 flex items-center gap-2">
+                              <span className="w-[1px] h-3 bg-stone-600/60" /> {label}
+                            </p>
+                            <div className="flex flex-wrap gap-2">
+                              {items.map((item) => (
+                                <span key={item} className={`tech-pill ${tagTone(item)}`}>{item}</span>
+                              ))}
+                            </div>
+                          </motion.div>
+                        ))}
                       </div>
                     </motion.span>
                   )}
                 </AnimatePresence>
               </span>
-            </motion.button>
+            </button>
           );
         })}
-      </motion.div>
+      </div>
     </div>
+  );
+};
+
+const easeOutCubic = (t) => 1 - (1 - t) ** 3;
+
+/**
+ * Counts from 0 to `value` once `run` turns true.
+ *
+ * Hand-rolled rather than pulled from react-countup: that package is CJS-only
+ * and its default export did not survive this bundler's interop, throwing
+ * React error #130 from inside the metric markup.
+ */
+const CountingNumber = ({ value, run, duration = 1500, delay = 0 }) => {
+  const [shown, setShown] = useState(run ? 0 : value);
+
+  useEffect(() => {
+    if (!run) return undefined;
+    let frame = 0;
+    let start = 0;
+    const step = (now) => {
+      if (!start) start = now;
+      const elapsed = now - start - delay;
+      if (elapsed < 0) { frame = requestAnimationFrame(step); return; }
+      const progress = Math.min(1, elapsed / duration);
+      setShown(Math.round(easeOutCubic(progress) * value));
+      if (progress < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [run, value, duration, delay]);
+
+  return <>{shown}</>;
+};
+
+const MetricsStrip = ({ activeMetric, setActiveMetric }) => {
+  const metrics = portfolioData.metrics;
+  const activeIndex = Math.max(0, metrics.findIndex((m) => m.label === activeMetric));
+  const stripRef = useRef(null);
+  const buttonRefs = useRef([]);
+  const [engaged, setEngaged] = useState(false);
+
+  const reduceMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // useInView owns the observer, so the count-up trigger needs no effect and no
+  // setState-in-effect. `once` keeps the numbers from replaying on every pass.
+  const inView = useInView(stripRef, { once: true, amount: 0.35 });
+  const counted = inView || reduceMotion;
+
+  // Cycles on its own so the strip reads as alive, and stops for good the
+  // moment the visitor takes over.
+  useEffect(() => {
+    if (!counted || engaged || reduceMotion) return;
+    const id = setInterval(() => {
+      const next = metrics[(metrics.findIndex((m) => m.label === activeMetric) + 1) % metrics.length];
+      setActiveMetric(next.label);
+    }, 3400);
+    return () => clearInterval(id);
+  }, [counted, engaged, reduceMotion, activeMetric, metrics, setActiveMetric]);
+
+  const select = (label) => {
+    setEngaged(true);
+    setActiveMetric(label);
+  };
+
+  const onKeyDown = (event) => {
+    const last = metrics.length - 1;
+    const moves = {
+      ArrowRight: Math.min(last, activeIndex + 1),
+      ArrowDown: Math.min(last, activeIndex + 1),
+      ArrowLeft: Math.max(0, activeIndex - 1),
+      ArrowUp: Math.max(0, activeIndex - 1),
+      Home: 0,
+      End: last,
+    };
+    if (!(event.key in moves)) return;
+    event.preventDefault();
+    const next = moves[event.key];
+    select(metrics[next].label);
+    buttonRefs.current[next]?.focus();
+  };
+
+  return (
+    <section className="px-6 py-12 border-y border-white/10 bg-white/[0.025]">
+      <div
+        ref={stripRef}
+        className="max-w-[1200px] mx-auto grid lg:grid-cols-[1fr_320px] gap-8 items-center"
+      >
+        <div
+          className="grid grid-cols-2 md:grid-cols-4 gap-4"
+          role="tablist"
+          aria-label="Headline results"
+          onKeyDown={onKeyDown}
+        >
+          {metrics.map((metric, index) => {
+            const isActive = metric.label === activeMetric;
+            const isRatio = metric.suffix === '%';
+
+            return (
+              <button
+                type="button"
+                role="tab"
+                key={metric.label}
+                ref={(node) => { buttonRefs.current[index] = node; }}
+                aria-selected={isActive}
+                tabIndex={isActive ? 0 : -1}
+                onClick={() => select(metric.label)}
+                onMouseEnter={() => select(metric.label)}
+                onFocus={() => select(metric.label)}
+                className={`metric-button text-left ${isActive ? 'is-active' : ''}`}
+              >
+                <p className="metric-value">
+                  <CountingNumber
+                    value={metric.value}
+                    run={counted && !reduceMotion}
+                    delay={index * 90}
+                  />
+                  <span className="metric-suffix">{metric.suffix}</span>
+                </p>
+
+                <p className="metric-label">{metric.label}</p>
+
+                {/* Only percentages get a fill — a bar under "6+" or "3y" would
+                    imply a proportion that does not exist. */}
+                {isRatio && (
+                  <span className="metric-meter" aria-hidden="true">
+                    <motion.span
+                      className="metric-meter-fill"
+                      initial={{ width: 0 }}
+                      animate={{ width: counted ? `${metric.value}%` : 0 }}
+                      transition={{ duration: 1.1, delay: 0.2 + index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                    />
+                  </span>
+                )}
+
+                {isActive && (
+                  <motion.span
+                    layoutId="metric-underline"
+                    className="metric-underline"
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    aria-hidden="true"
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="metric-note-wrap">
+          <AnimatePresence mode="wait">
+            <motion.p
+              key={activeMetric}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.28, ease: 'easeOut' }}
+              className="metric-note"
+            >
+              {metricNotes[activeMetric]}
+            </motion.p>
+          </AnimatePresence>
+
+          <div className="metric-dots" aria-hidden="true">
+            {metrics.map((metric) => (
+              <span
+                key={metric.label}
+                className={`metric-dot ${metric.label === activeMetric ? 'is-active' : ''}`}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
   );
 };
 
@@ -974,7 +1249,6 @@ const CredentialsShowcase = () => {
 };
 
 const Home = () => {
-  const featuredMetric = portfolioData.metrics;
   const [activeProjectIndex, setActiveProjectIndex] = useState(0);
   const [activeJourneyIndex, setActiveJourneyIndex] = useState(0);
   const [activeMetric, setActiveMetric] = useState(portfolioData.metrics[0].label);
@@ -1047,33 +1321,7 @@ const Home = () => {
         </div>
       </section>
 
-      <section className="px-6 py-12 border-y border-white/10 bg-white/[0.025]">
-        <div className="max-w-[1200px] mx-auto grid lg:grid-cols-[1fr_320px] gap-8 items-center">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {featuredMetric.map((metric) => (
-            <button
-              type="button"
-              key={metric.label}
-              onClick={() => setActiveMetric(metric.label)}
-              className={`metric-button text-left ${activeMetric === metric.label ? 'is-active' : ''}`}
-            >
-              <p className="text-4xl md:text-5xl font-semibold text-white tracking-normal">
-                {metric.value}{metric.suffix}
-              </p>
-              <p className="mt-2 text-sm text-stone-500">{metric.label}</p>
-            </button>
-          ))}
-          </div>
-          <motion.p
-            key={activeMetric}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="metric-note"
-          >
-            {metricNotes[activeMetric]}
-          </motion.p>
-        </div>
-      </section>
+      <MetricsStrip activeMetric={activeMetric} setActiveMetric={setActiveMetric} />
 
       <section id="projects" className="section-shell">
         <SectionHeader

@@ -1063,39 +1063,59 @@
     padding: 32px 0;
   }
 
-  /* The decorative SVG S-path — hidden on mobile */
-  .s-timeline-path {
-    display: block; /* Always visible for weaving effect */
+  /* ── The rail ─────────────────────────────────────────
+     A real spine the nodes sit on. The old S-curve drifted behind the cards
+     without touching them, which read as a stray squiggle rather than a
+     timeline. */
+  .s-rail {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    top: 32px;
+    bottom: 48px;
+    width: 2px;
     pointer-events: none;
     z-index: 0;
-    opacity: 0.18;
-    filter: none;
-    transition: opacity 0.8s ease;
   }
 
-  .s-timeline-path path {
-    fill: none;
-    stroke: var(--color-gold);
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-dasharray: 6 12;
+  .s-rail-track {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(199, 178, 122, 0.05),
+      rgba(199, 178, 122, 0.22) 12%,
+      rgba(199, 178, 122, 0.22) 88%,
+      rgba(199, 178, 122, 0.05)
+    );
   }
 
-  /* Responsive Mobile Line - Hidden in favor of S-Curve */
-  .s-line-mobile {
+  .s-rail-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(to bottom, rgba(199, 178, 122, 0.9), #C7B27A);
+    box-shadow: 0 0 12px rgba(199, 178, 122, 0.55);
+    border-radius: 2px;
+  }
+
+  /* Elbow from the card to the rail, so the link is visible, not implied. */
+  .s-connector {
+    position: absolute;
+    top: 46px;
+    width: 34px;
+    height: 1px;
+    background: linear-gradient(to right, rgba(199, 178, 122, 0.4), rgba(199, 178, 122, 0.05));
+    opacity: 0.5;
+    transition: opacity 0.25s ease, background 0.25s ease;
     display: none;
   }
 
-  .s-line-mobile-progress {
-    width: 100%;
-    background: linear-gradient(to bottom, #C7B27A, #25D366, rgba(82, 113, 164, 0.3));
-    transform-origin: top;
-    transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  .s-card.is-active .s-connector,
+  .s-card:hover .s-connector {
+    opacity: 1;
+    background: linear-gradient(to right, rgba(199, 178, 122, 0.95), rgba(199, 178, 122, 0.2));
   }
+
 
   /* Base card */
   .s-card {
@@ -1149,12 +1169,126 @@
     line-height: 1.6;
   }
 
+  /* ── Card furniture ──────────────────────────────────── */
+  .s-meta-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .s-duration-chip,
+  .s-live-chip {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 999px;
+    line-height: 1.4;
+  }
+
+  .s-duration-chip {
+    color: rgba(231, 229, 228, 0.72);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .s-live-chip {
+    color: #25D366;
+    background: rgba(37, 211, 102, 0.1);
+    border: 1px solid rgba(37, 211, 102, 0.3);
+  }
+
+  .s-year {
+    display: block;
+    margin-top: 6px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: rgba(199, 178, 122, 0.5);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Gives a collapsed card something to say before it is opened. */
+  .s-stat {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .s-stat-value {
+    font-family: var(--font-serif);
+    font-size: 30px;
+    line-height: 1;
+    color: #C7B27A;
+  }
+
+  .s-stat-label {
+    font-size: 12px;
+    color: rgba(168, 162, 158, 0.9);
+    text-transform: lowercase;
+  }
+
+  .s-expand-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(168, 162, 158, 0.6);
+    transition: color 0.25s ease;
+  }
+
+  .s-card:hover .s-expand-hint {
+    color: rgba(199, 178, 122, 0.95);
+  }
+
+  .s-expand-caret {
+    transition: transform 0.25s ease;
+  }
+
+  .s-card:hover .s-expand-caret {
+    transform: translateY(2px);
+  }
+
+  /* Live pulse on the current role. */
+  .node-ping {
+    position: absolute;
+    inset: -6px;
+    border-radius: 999px;
+    border: 1px solid rgba(37, 211, 102, 0.6);
+    animation: node-ping 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  @keyframes node-ping {
+    0% { transform: scale(0.7); opacity: 0.9; }
+    70% { transform: scale(1.5); opacity: 0; }
+    100% { transform: scale(1.5); opacity: 0; }
+  }
+
+  .s-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .s-card:focus-visible {
+    outline: 2px solid rgba(199, 178, 122, 0.8);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .node-ping { animation: none; }
+    .s-card:hover { transform: none; }
+  }
+
+
   /* ── Desktop: two-column zigzag grid ────────────────── */
   @media (min-width: 900px) {
-    .s-line-mobile {
-      display: none;
-    }
-
     .s-timeline {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1166,9 +1300,22 @@
       align-items: start;
     }
 
-    .s-timeline-path {
-      display: block;
+    /* The rail runs down the middle of the column gap. */
+    .s-rail {
+      left: 50%;
+      transform: translateX(-50%);
     }
+
+    .s-card.is-left .s-connector { right: -34px; }
+    .s-card.is-right .s-connector {
+      left: -34px;
+      background: linear-gradient(to left, rgba(199, 178, 122, 0.4), rgba(199, 178, 122, 0.05));
+    }
+    .s-card.is-right:hover .s-connector,
+    .s-card.is-right.is-active .s-connector {
+      background: linear-gradient(to left, rgba(199, 178, 122, 0.95), rgba(199, 178, 122, 0.2));
+    }
+    .s-connector { display: block; }
 
     /* Left column cards (01, 03, 05 if centred overrides) */
     .s-card.is-left {
@@ -1222,8 +1369,9 @@
       border-top-right-radius: 4px;
     }
 
-    .s-timeline-path {
-       opacity: 0.15; /* Subtler for mobile overlays */
+    /* Mobile: rail hugs the left edge, cards stack against it. */
+    .s-rail {
+      left: 18px;
     }
   }
 
@@ -1467,13 +1615,75 @@
   }
 
   .metric-button {
+    position: relative;
+    overflow: hidden;
     min-height: 150px;
+    display: flex;
+    flex-direction: column;
     border-radius: 18px;
     border: 1px solid rgba(255, 255, 255, 0.08);
     background: rgba(255, 255, 255, 0.035);
     padding: 18px;
     cursor: pointer;
     transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .metric-value {
+    font-size: 34px;
+    line-height: 1.05;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (min-width: 768px) {
+    .metric-value { font-size: 42px; }
+  }
+
+  .metric-suffix {
+    color: rgba(199, 178, 122, 0.95);
+  }
+
+  .metric-label {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: rgba(168, 162, 158, 0.95);
+  }
+
+  /* Percentages get a proportional fill. Counts like "6+" do not, because a
+     bar there would imply a denominator that does not exist. */
+  .metric-meter {
+    display: block;
+    margin-top: auto;
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    overflow: hidden;
+  }
+
+  .metric-meter-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(to right, rgba(199, 178, 122, 0.55), #C7B27A);
+  }
+
+  .metric-underline {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px 2px 0 0;
+    background: #C7B27A;
+    box-shadow: 0 0 12px rgba(199, 178, 122, 0.6);
+  }
+
+  .metric-button:focus-visible {
+    outline: 2px solid rgba(199, 178, 122, 0.8);
+    outline-offset: 3px;
   }
 
   .metric-button:hover {
@@ -1487,11 +1697,41 @@
     background: rgba(199, 178, 122, 0.09);
   }
 
+  .metric-note-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 92px;
+  }
+
   .metric-note {
     border-left: 1px solid rgba(199, 178, 122, 0.35);
     padding-left: 20px;
     color: #D6D3D1;
     line-height: 1.65;
+  }
+
+  .metric-dots {
+    display: flex;
+    gap: 6px;
+    padding-left: 21px;
+  }
+
+  .metric-dot {
+    width: 16px;
+    height: 2px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    transition: background 0.3s ease, width 0.3s ease;
+  }
+
+  .metric-dot.is-active {
+    width: 26px;
+    background: #C7B27A;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .metric-button:hover { transform: none; }
   }
 
   .interactive-card {
