@@ -87,26 +87,27 @@ export const portfolioData = {
     },
     {
       id: "aria-frontdesk",
-      title: "Aria — AI Front Desk (Booking Agent)",
-      outcome: "Books 24/7, Fills Cancellations",
-      problem: "Med spas and clinics spend heavily on ads but leak revenue at the front desk — slow replies lose leads, freed-up slots go unfilled, and no-shows pile up with no follow-up.",
-      impact: "Shipped a booking + lead-nurture AI agent that replies instantly 24/7, auto-fills cancellations from a waitlist, and revives dead leads — packaged as a sales-ready product demo with a live ROI calculator.",
-      approach: "Designed three sales surfaces — a problem-framing landing page, an interactive agent demo across three real scenarios, and an owner dashboard — all running on sample data with no API key required.",
-      challenge: "Selling automation to a non-technical clinic owner means the demo has to feel real without any backend or API keys. The challenge was building a believable offline agent engine that handles inbound booking, objection handling, outbound cancellation-fills, and win-back — convincingly, live on a sales call.",
+      title: "Aria — AI Front Desk for Clinics",
+      outcome: "Books 24/7, Refills Cancellations",
+      problem: "Clinics spend heavily on ads but leak revenue at the front desk — slow replies lose leads, freed-up slots go unfilled, and no-shows pile up with no follow-up.",
+      impact: "Built and deployed a working front-desk product demo: an agent that books patients into a real calendar in English, Hindi and Hinglish, refills cancelled slots from the waitlist, runs reminders, wins back old enquiries and hands over to staff — with a full desk for the clinic's team.",
+      approach: "Split the product into a pure conversation engine that can only request actions and a booking service that decides them, so the agent can never give away a slot that isn't free. One codebase runs on an embedded Postgres on a laptop and on Neon in production.",
+      challenge: "A demo has to survive a live sales call: two people tapping at once, a patient who says \"please don't cancel\", a reminder arriving mid-booking, a medical emergency. The hard part was making each of those safe — one message at a time per conversation, slot locks in the database, and anything clinical flagged to a person.",
       results: [
-        { value: "24/7", label: "Instant multi-channel replies" },
-        { value: "3 flows", label: "Book · fill cancellation · revive lead" },
-        { value: "Live ROI", label: "On-call revenue calculator" }
+        { value: "3 languages", label: "English, Hindi and Hinglish" },
+        { value: "0 double bookings", label: "Enforced by the database, not the UI" },
+        { value: "105 tests", label: "Conversations and system flows" }
       ],
       highlights: [
-        "Built an offline conversational agent that books appointments, answers questions and handles objections across three scripted-but-dynamic scenarios — inbound patient, cancellation fill, and dead-lead win-back — with zero API keys so it runs anywhere on a sales call.",
-        "Designed an owner dashboard surfacing the metrics a clinic actually buys on: revenue recovered, cancellations filled, no-shows prevented, leads revived, channel mix, and a revival funnel.",
-        "Shipped a conversion-focused landing page with a live ROI calculator that turns 'filled cancellations + fewer no-shows' into a concrete number for the prospect in real time.",
-        "Framed the whole experience around a real pricing model ($1.5–3k setup + $500–1k/mo) so the demo doubles as a closing tool, not just a tech showcase."
+        "Wrote a deterministic conversation engine for booking, moving, cancelling, waitlists, price questions and objections, with emergency detection and no medical advice — it runs offline and free, and passes what it can't answer to staff.",
+        "Guaranteed no double booking with per-15-minute slot locks written in the same SQL statement as the appointment, tested with simultaneous requests.",
+        "Built the staff desk: unified inbox with takeover, drag-to-move calendar, patients, waitlist, automations, role-based access, and reports where every recovered amount traces to a booking.",
+        "Built a demo studio that creates a client-branded clinic in seconds (dental, med spa, skin; India or US) with a demo clock, a simulated patient phone and voice call, and a QR so the client can book from their own phone."
       ],
-      techStack: ["Next.js 14", "TypeScript", "React", "Framer Motion", "Tailwind CSS"],
-      hardSkills: ["Agent Design", "Conversational AI", "Booking Automation", "Dashboarding"],
+      techStack: ["Next.js 15", "TypeScript", "React 19", "Postgres (Neon / PGlite)", "Tailwind CSS", "Vercel"],
+      hardSkills: ["Agent Design", "Conversational AI", "System Design", "Concurrency", "Booking Automation"],
       softSkills: ["Product Strategy", "Sales Enablement", "Vertical SaaS Positioning"],
+      liveUrl: "https://aria-frontdesk.vercel.app",
       featured: true
     },
     {
