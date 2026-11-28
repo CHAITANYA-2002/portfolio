@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView } from 'framer-motion';
 import { portfolioData } from '../data/portfolio';
 import { GitHubIcon, LinkedInIcon } from '../components/BrandIcons';
+import StudioSection from '../components/StudioSection';
 
 const ThreeHeroScene = lazy(() => import('../components/ThreeHeroScene'));
 
@@ -1370,6 +1371,8 @@ const Home = () => {
         />
         <CredentialsShowcase />
       </section>
+
+      <StudioSection />
 
       <section id="contact" className="section-shell pb-28">
         <motion.div
