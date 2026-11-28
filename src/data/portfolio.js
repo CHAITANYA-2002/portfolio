@@ -88,24 +88,25 @@ export const portfolioData = {
     {
       id: "aria-frontdesk",
       title: "Aria — AI Front Desk for Clinics",
-      outcome: "Books 24/7, Refills Cancellations",
-      problem: "Clinics spend heavily on ads but leak revenue at the front desk — slow replies lose leads, freed-up slots go unfilled, and no-shows pile up with no follow-up.",
-      impact: "Built and deployed a working front-desk product demo: an agent that books patients into a real calendar in English, Hindi and Hinglish, refills cancelled slots from the waitlist, runs reminders, wins back old enquiries and hands over to staff — with a full desk for the clinic's team.",
-      approach: "Split the product into a pure conversation engine that can only request actions and a booking service that decides them, so the agent can never give away a slot that isn't free. One codebase runs on an embedded Postgres on a laptop and on Neon in production.",
-      challenge: "A demo has to survive a live sales call: two people tapping at once, a patient who says \"please don't cancel\", a reminder arriving mid-booking, a medical emergency. The hard part was making each of those safe — one message at a time per conversation, slot locks in the database, and anything clinical flagged to a person.",
+      outcome: "Books, Calls & Runs the Clinic",
+      problem: "Clinics spend heavily on ads but leak revenue at the front desk — slow replies lose leads, unconfirmed patients quietly don't show, freed-up slots go unfilled — and the day itself runs on paper tokens, handwritten prescriptions and a cash drawer nobody reconciles.",
+      impact: "Built and deployed a one-stop clinic system: an agent that books patients by chat or voice in English, Hindi and Hinglish and phones anyone who hasn't confirmed; a desk that runs the day (queue and tokens, prescriptions, billing with UPI, day book, stock); and a Hindi-first patient website that a first-time phone user can book from.",
+      approach: "Split the product into a pure conversation engine that can only request actions and a booking service that decides them, so the agent can never give away a slot that isn't free. Calls reuse the same engine — the browser's speech on the website, a signed Twilio bridge for a real line. One codebase runs on an embedded Postgres on a laptop and on Neon in production.",
+      challenge: "A demo has to survive a live sales call and a public URL: two desks checking in at once, a patient who says \"please don't cancel\", a medical emergency, a visitor typing a stranger's number. The hard part was making each of those safe — tokens and bills made unique by the database, the doctor's private notes kept off the patient's link, consent required before real before/after photos, and a demo that can never ring a real phone.",
       results: [
-        { value: "3 languages", label: "English, Hindi and Hinglish" },
+        { value: "Calls + chat", label: "English, Hindi script and Hinglish" },
         { value: "0 double bookings", label: "Enforced by the database, not the UI" },
-        { value: "105 tests", label: "Conversations and system flows" }
+        { value: "163 tests", label: "Conversations, calls, queue and billing" }
       ],
       highlights: [
-        "Wrote a deterministic conversation engine for booking, moving, cancelling, waitlists, price questions and objections, with emergency detection and no medical advice — it runs offline and free, and passes what it can't answer to staff.",
-        "Guaranteed no double booking with per-15-minute slot locks written in the same SQL statement as the appointment, tested with simultaneous requests.",
-        "Built the staff desk: unified inbox with takeover, drag-to-move calendar, patients, waitlist, automations, role-based access, and reports where every recovered amount traces to a booking.",
-        "Built a demo studio that creates a client-branded clinic in seconds (dental, med spa, skin; India or US) with a demo clock, a simulated patient phone and voice call, and a QR so the client can book from their own phone."
+        "Wrote a deterministic conversation engine for booking, moving, cancelling, waitlists, price questions and objections, in English, Hinglish and Devanagari Hindi, with emergency detection and no medical advice — it runs offline and free, and passes what it can't answer to staff.",
+        "Built confirmation calls: Aria messages first, then phones unconfirmed patients (twice at most, in clinic hours), turns a missed call into a text, and writes every call out word for word on the desk.",
+        "Built the clinic's day in one desk: queue with tokens and a waiting-room screen, visit notes that become the patient's prescription, bills with GST and a UPI QR, a day book with the cash drawer, stock alerts and tasks, with owner / front desk / doctor roles.",
+        "Rebuilt the patient site around the patient: big picture buttons (\"what's bothering you?\"), talk or chat with Aria, the doctor, before/after results and reviews — plus tracked links so the clinic sees how many bookings came from Google Maps, Instagram or the QR at the door.",
+        "Built a demo studio that creates a client-branded clinic in seconds (dental, med spa, skin; India or US) with a demo clock, a simulated patient phone that rings when Aria calls, and a QR so the client can book from their own phone."
       ],
-      techStack: ["Next.js 15", "TypeScript", "React 19", "Postgres (Neon / PGlite)", "Tailwind CSS", "Vercel"],
-      hardSkills: ["Agent Design", "Conversational AI", "System Design", "Concurrency", "Booking Automation"],
+      techStack: ["Next.js 15", "TypeScript", "React 19", "Postgres (Neon / PGlite)", "Web Speech API", "Twilio Voice", "Tailwind CSS", "Vercel"],
+      hardSkills: ["Agent Design", "Conversational AI", "Voice Agents", "System Design", "Concurrency", "Booking Automation"],
       softSkills: ["Product Strategy", "Sales Enablement", "Vertical SaaS Positioning"],
       liveUrl: "https://aria-frontdesk.vercel.app",
       featured: true
