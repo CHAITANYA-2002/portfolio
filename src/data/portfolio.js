@@ -205,9 +205,10 @@ export const portfolioData = {
         "Wrote a Python ETL pipeline that normalizes inconsistent date formats, fills missing values using department-level medians, and flags anomalous records for manual review before they enter the BI layer.",
         "Documented the entire data dictionary and KPI calculation logic in Confluence, enabling the client's internal team to own and extend the dashboards without depending on external support."
       ],
-      techStack: ["Power BI", "SQL", "Python", "Figma", "REST APIs", "Excel"],
+      techStack: ["Power BI", "SQL", "Python", "FastAPI", "React", "PostgreSQL", "Figma", "REST APIs", "Excel"],
       hardSkills: ["Business Intelligence", "KPI Modeling", "Data Visualization", "ETL Process"],
-      softSkills: ["Stakeholder Management", "Requirement Analysis", "Operational Workflow Design"]
+      softSkills: ["Stakeholder Management", "Requirement Analysis", "Operational Workflow Design"],
+      liveUrl: "https://chaitanya-2002.github.io/client-work/healthcare/"
     },
     {
       id: "healthcare-website",
