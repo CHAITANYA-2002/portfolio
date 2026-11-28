@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "chaitanya-portfolio",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "routes": [
+    { "pattern": "chaitanyakhurana.com", "custom_domain": true },
+    { "pattern": "www.chaitanyakhurana.com", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true
+  }
+}
