@@ -1304,6 +1304,20 @@ const Home = () => {
               <a href="#projects" className="btn-primary">See the work</a>
               <a href="#journey" className="btn-secondary">Read the journey</a>
             </motion.div>
+            <motion.a
+              variants={fadeUp}
+              custom={0.32}
+              href="#studio"
+              className="group mt-8 inline-flex max-w-xl items-center gap-3 rounded-full border border-white/10 bg-white/[0.04] py-2 pl-2 pr-5 text-sm text-stone-300 no-underline transition hover:border-[#C7B27A]/40 hover:bg-white/[0.07] hover:text-white"
+            >
+              <span className="rounded-full bg-[#C7B27A]/15 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#C7B27A]">
+                CubicTech
+              </span>
+              <span>
+                My studio. I build websites, web apps &amp; AI for businesses
+                <span className="ml-1 inline-block transition group-hover:translate-x-0.5" aria-hidden="true">→</span>
+              </span>
+            </motion.a>
           </motion.div>
 
           <motion.div
