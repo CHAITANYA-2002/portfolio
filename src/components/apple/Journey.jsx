@@ -6,6 +6,7 @@ const companyVendors = [
   ['microsoft', 'microsoft'],
   ['celebal', 'celebal'],
   ['cyntexa', 'cyntexa'],
+  ['aru technologies', 'aru'],
 ];
 
 const vendorFor = (company) => companyVendors.find(([match]) => company.toLowerCase().includes(match))?.[1];
