@@ -6,6 +6,7 @@ export const portfolioData = {
   location: "Jaipur, India",
   linkedin: "https://www.linkedin.com/in/chaitanya-khurana10/",
   github: "https://github.com/CHAITANYA-2002",
+  studioUrl: "https://cubictech.chaitanyakhurana.com",
   
   metrics: [
     { label: "AI Products Shipped", value: 6, suffix: "+" },
