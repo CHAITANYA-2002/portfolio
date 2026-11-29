@@ -24,16 +24,16 @@ const HeroStack = () => {
 
   return (
     <div ref={ref} className="relative mx-auto mt-20 max-w-[1040px] px-2 md:mt-24">
-      <motion.div style={reduceMotion ? undefined : { scale }} className="relative">
+      <motion.div style={reduceMotion ? undefined : { scale }} className="a-gpu relative">
         <motion.div
           style={reduceMotion ? undefined : { x: sideShift }}
-          className="absolute -right-2 top-10 hidden w-[46%] opacity-70 md:block"
+          className="a-gpu absolute -right-2 top-10 hidden w-[46%] opacity-70 md:block"
         >
           <BrowserFrame src="/shots/healthcare-bi-admin.jpg" alt="VitalView enterprise platform" url="vitalview" />
         </motion.div>
         <motion.div
           style={reduceMotion ? undefined : { x: sideShiftLeft }}
-          className="absolute -left-2 top-10 hidden w-[46%] opacity-70 md:block"
+          className="a-gpu absolute -left-2 top-10 hidden w-[46%] opacity-70 md:block"
         >
           <BrowserFrame src="/shots/stripe-crm-dashboard.jpg" alt="Helix revenue dashboard" url="helix" />
         </motion.div>

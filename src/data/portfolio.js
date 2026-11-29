@@ -430,10 +430,11 @@ export const portfolioData = {
         "Prospect research and fit scoring before any email is written.",
         "Personalised multi-step email sequences.",
         "Reply classification: interested, objection, not now and referral.",
-        "11 deliverability and compliance checks before every send."
+        "11 deliverability and compliance checks before every send.",
+        "Live console: run two weeks of outbound, approve drafts, reply as a prospect, test any prospect in the Gate lab."
       ],
-      techStack: ["TypeScript", "LLM Prompts", "Rules Engine"],
-      hardSkills: ["Agent Design", "Prompt Engineering", "Email Deliverability", "Classification"],
+      techStack: ["JavaScript (ES modules)", "Rules Engine", "Node test runner"],
+      hardSkills: ["Agent Design", "Simulation", "Email Deliverability", "Classification"],
       softSkills: ["B2B Sales", "Compliance Awareness", "Go-to-market"],
       liveUrl: "https://chaitanya-2002.github.io/client-work/sdr-email-agent-demo/sdr-client-demo.html"
     }
