@@ -4,8 +4,8 @@ import { portfolioData } from '../data/portfolio';
 
 const pageMeta = {
   '/': {
-    title: 'Chaitanya Khurana | Technical Product Manager for AI, FinTech & Data Products',
-    description: 'Chaitanya Khurana is a Technical Product Manager and AI builder creating fintech systems, healthcare BI dashboards, RAG products, and data-driven automation.',
+    title: 'Chaitanya Khurana | Technical Product Manager & AI Builder',
+    description: 'Chaitanya Khurana designs, builds and ships AI products: voice agents, fintech models, data platforms and the apps around them. 11 projects, 7 certifications, one published patent.',
   },
   '/contact': {
     title: 'Contact — Chaitanya Khurana',
@@ -20,7 +20,7 @@ const pageMeta = {
 const SEO = () => {
   const location = useLocation();
   const meta = pageMeta[location.pathname] || pageMeta['/'];
-  const baseUrl = 'https://chaitanyak.com';
+  const baseUrl = 'https://chaitanyakhurana.com';
   const canonicalUrl = `${baseUrl}${location.pathname === '/' ? '' : location.pathname}`;
   const keywords = [
     'Chaitanya Khurana',
@@ -77,12 +77,12 @@ const SEO = () => {
       <meta property="og:description" content={meta.description} />
       <meta property="og:url" content={canonicalUrl} />
       <meta property="og:locale" content="en_IN" />
-      <meta property="og:image" content={`${baseUrl}/monochromatic-hero.png`} />
-      <meta property="og:image:alt" content="Chaitanya Khurana product portfolio visual" />
+      <meta property="og:image" content={`${baseUrl}/og-card.jpg`} />
+      <meta property="og:image:alt" content="Chaitanya Khurana portfolio: Idea to launch. Every layer." />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={meta.title} />
       <meta name="twitter:description" content={meta.description} />
-      <meta name="twitter:image" content={`${baseUrl}/monochromatic-hero.png`} />
+      <meta name="twitter:image" content={`${baseUrl}/og-card.jpg`} />
       <script type="application/ld+json">
         {JSON.stringify(structuredData)}
       </script>
