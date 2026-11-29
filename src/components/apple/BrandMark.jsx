@@ -60,7 +60,21 @@ const marks = {
   ieee: Ieee,
 };
 
+// Company logos taken from each company's own website or documents.
+const imageMarks = {
+  celebal: { src: '/assets/logos/celebal.png', alt: 'Celebal Technologies' },
+  cyntexa: { src: '/assets/logos/cyntexa.png', alt: 'Cyntexa' },
+};
+
 const BrandMark = ({ vendor, label = '', className = 'h-6 w-6' }) => {
+  const image = imageMarks[vendor];
+  if (image) {
+    return (
+      <span className={`a-mark inline-flex shrink-0 overflow-hidden rounded-[28%] ${className}`}>
+        <img src={image.src} alt="" width="128" height="128" loading="lazy" className="h-full w-full object-cover" />
+      </span>
+    );
+  }
   const Mark = marks[vendor];
   return <span className={`a-mark inline-flex shrink-0 ${className}`}>{Mark ? <Mark /> : <Monogram label={label} />}</span>;
 };

@@ -4,6 +4,8 @@ export const portfolioData = {
   email: "chaitanya100502@gmail.com",
   phone: "+91 7976989699",
   location: "Jaipur, India",
+  linkedin: "https://www.linkedin.com/in/chaitanya-khurana10/",
+  github: "https://github.com/CHAITANYA-2002",
   
   metrics: [
     { label: "AI Products Shipped", value: 6, suffix: "+" },

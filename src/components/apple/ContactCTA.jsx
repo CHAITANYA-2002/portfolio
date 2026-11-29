@@ -2,8 +2,8 @@ import { portfolioData } from '../../data/portfolio';
 import { GitHubIcon, LinkedInIcon } from '../BrandIcons';
 import Reveal from './Reveal';
 
-const LINKEDIN_URL = 'https://linkedin.com/in/chaitanya-khurana';
-const GITHUB_URL = 'https://github.com/CHAITANYA-2002';
+const LINKEDIN_URL = portfolioData.linkedin;
+const GITHUB_URL = portfolioData.github;
 const WHATSAPP_URL = 'https://wa.me/917976989699';
 
 const ContactCTA = () => (

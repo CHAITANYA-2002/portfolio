@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { GitHubIcon, LinkedInIcon } from '../BrandIcons';
+import { portfolioData } from '../../data/portfolio';
 
 const MailIcon = (props) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...props}>
@@ -66,7 +67,7 @@ const ContactMethods = ({ email }) => (
   <div className="grid gap-3">
     <Method href={`mailto:${email}`} Icon={MailIcon} color="#2997ff" label="Email" note="best for detail" value={email} action={<CopyButton text={email} />} />
     <Method href="https://wa.me/917976989699" Icon={WhatsAppIcon} color="#30d158" label="WhatsApp" note="quickest" value="+91 79769 89699" />
-    <Method href="https://linkedin.com/in/chaitanya-khurana" Icon={LinkedInIcon} color="#0a84ff" label="LinkedIn" note="professional" value="in/chaitanya-khurana" />
+    <Method href={portfolioData.linkedin} Icon={LinkedInIcon} color="#0a84ff" label="LinkedIn" note="professional" value="in/chaitanya-khurana10" />
     <Method href="https://github.com/CHAITANYA-2002" Icon={GitHubIcon} color="#f5f5f7" label="GitHub" note="the code" value="CHAITANYA-2002" />
   </div>
 );

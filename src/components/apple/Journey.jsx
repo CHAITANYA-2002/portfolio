@@ -2,7 +2,13 @@ import { portfolioData } from '../../data/portfolio';
 import BrandMark from './BrandMark';
 import Reveal from './Reveal';
 
-const vendorFor = (company) => (company.toLowerCase().includes('microsoft') ? 'microsoft' : undefined);
+const companyVendors = [
+  ['microsoft', 'microsoft'],
+  ['celebal', 'celebal'],
+  ['cyntexa', 'cyntexa'],
+];
+
+const vendorFor = (company) => companyVendors.find(([match]) => company.toLowerCase().includes(match))?.[1];
 
 const monogramFor = (company) =>
   company
