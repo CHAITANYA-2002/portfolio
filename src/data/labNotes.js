@@ -32,7 +32,11 @@ export const labNotes = {
     category: 'Data',
     blurb: 'A two-tier system for defective records in tabular data: a schema contract for the defects you can name, and a learned detector for the ones you can’t.',
   },
-  imarticus: { category: 'Data' },
+  imarticus: {
+    category: 'Data',
+    blurb: 'Data-analytics capstones: Slopewatch landslide early warning, AML Sentinel money-laundering triage, and an F1 SQL case study with a live Streamlit dashboard.',
+    caseStudy: true,
+  },
   'nlp-projects': {
     category: 'AI & ML',
     blurb: 'Hierarchical contextualized NER: a four-level neural architecture over characters, words, sentences and whole documents.',
