@@ -4,7 +4,8 @@ import Reveal from './Reveal';
 const CapabilityTile = ({ item, index }) => (
   <Reveal
     delay={(index % 4) * 0.05}
-    className={`a-tile flex min-h-[230px] flex-col justify-between p-8 ${item.wide ? 'md:col-span-2' : ''}`}
+    className={`a-tile a-spot flex min-h-[230px] flex-col justify-between p-8 ${item.wide ? 'md:col-span-2' : ''}`}
+    style={{ '--spot': `${item.accent}24`, '--edge': item.accent }}
   >
     <div>
       <span

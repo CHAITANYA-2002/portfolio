@@ -1,6 +1,8 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import BrowserFrame from './BrowserFrame';
+import LiveStatus from './LiveStatus';
+import { portfolioData } from '../../data/portfolio';
 
 const intro = {
   hidden: { opacity: 0, y: 24 },
@@ -59,11 +61,14 @@ const Hero = () => (
       className="pointer-events-none absolute left-1/2 top-24 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(41,151,255,0.18),transparent)] blur-2xl"
     />
     <motion.div initial="hidden" animate="show" className="a-shell relative text-center">
-      <motion.p variants={intro} className="a-eyebrow">
+      <motion.div variants={intro} className="mb-7 flex justify-center">
+        <LiveStatus />
+      </motion.div>
+      <motion.p variants={intro} custom={0.04} className="a-eyebrow">
         Chaitanya Khurana · Technical Product Manager
       </motion.p>
       <motion.h1 variants={intro} custom={0.08} className="a-display mx-auto mt-5 max-w-[14ch]">
-        Idea to launch. <span className="a-grad">Every layer.</span>
+        Idea to launch. <span className="a-grad a-grad-live">Every layer.</span>
       </motion.h1>
       <motion.p variants={intro} custom={0.16} className="a-lede mx-auto mt-7 max-w-[34ch] md:max-w-[40ch]">
         I design, build and ship AI products — voice agents, fintech models, data platforms and the apps
@@ -71,6 +76,7 @@ const Hero = () => (
       </motion.p>
       <motion.div variants={intro} custom={0.24} className="mt-10 flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
         <a href="#work" className="a-btn">See the work</a>
+        <a href="#projects" className="a-btn a-btn-ghost">All {portfolioData.projects.length} projects</a>
         <a href="#studio" className="a-link">
           Hire me <span aria-hidden="true">›</span>
         </a>

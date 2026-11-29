@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { portfolioData } from '../../data/portfolio';
-import { featuredWork } from '../../data/showcase';
+import { featuredWork, projectMeta } from '../../data/showcase';
 import BrowserFrame from './BrowserFrame';
 import Reveal from './Reveal';
 
@@ -41,9 +41,13 @@ const WorkTile = ({ item, index }) => {
   const project = projectsById[item.id];
   const [open, setOpen] = useState(false);
   if (!project) return null;
+  const accent = projectMeta[item.id]?.accent ?? '#2997ff';
 
   return (
-    <Reveal className="a-tile px-6 pt-14 pb-10 text-center md:px-14 md:pt-20">
+    <Reveal
+      className="a-tile a-spot px-6 pt-14 pb-10 text-center md:px-14 md:pt-20"
+      style={{ '--spot': `${accent}1f`, '--edge': accent }}
+    >
       <p className="a-eyebrow">{item.eyebrow}</p>
       <h3 className="a-headline mx-auto mt-3 max-w-[18ch]">{project.title.split(' — ')[0]}</h3>
       <p className="a-lede mx-auto mt-4 max-w-[30ch]">{item.headline}</p>
@@ -90,6 +94,9 @@ const FeaturedWork = () => (
         <h2 className="a-headline mx-auto mt-3 max-w-[16ch]">
           Real products. <span className="text-[var(--a-muted)]">Live right now.</span>
         </h2>
+        <p className="mx-auto mt-5 max-w-[44ch] text-[15px] text-[var(--a-muted)]">
+          Three flagships up close. Every other build is one scroll below.
+        </p>
       </Reveal>
       <div className="grid gap-6">
         {featuredWork.map((item, index) => (

@@ -23,30 +23,25 @@ export const featuredWork = [
     image: '/shots/stripe-crm-dashboard.jpg',
     urlLabel: 'helix · revenue dashboard',
   },
-  {
-    id: 'healthcare-bi-admin',
-    eyebrow: 'Healthcare · Data platform',
-    headline: 'Ops, finance and clinical data in one view.',
-    image: '/shots/healthcare-bi-admin.jpg',
-    urlLabel: 'vitalview · enterprise',
-  },
-  {
-    id: 'mani-doro-jewellery',
-    eyebrow: 'Luxury · E-commerce',
-    headline: 'A gold jewellery store that feels like a boutique.',
-    image: '/shots/mani-doro-jewellery.jpg',
-    urlLabel: 'mdoro.netlify.app',
-  },
 ];
 
-export const moreWorkIds = [
-  'llm-email-agent',
-  'rag-knowledge-base',
-  'loan-app',
-  'finsight-360',
-  'raspberry-pi-chatbot',
-  'healthcare-website',
-];
+export const projectFilters = ['All', 'AI', 'Fintech', 'Healthcare', 'Data', 'Web'];
+
+// Per-project framing for the explorer: which filters it belongs to, its accent,
+// and a live screenshot where one exists.
+export const projectMeta = {
+  'aria-frontdesk': { tags: ['AI', 'Healthcare'], accent: '#bf5af2', image: '/shots/aria-frontdesk.jpg', urlLabel: 'aria-frontdesk.vercel.app' },
+  'hum-ai-interior': { tags: ['AI', 'Web'], accent: '#ff9f0a', image: '/shots/hum-ai-interior.jpg', urlLabel: 'bedroom-ai.vercel.app' },
+  'stripe-crm-dashboard': { tags: ['Data', 'Web'], accent: '#5e5ce6', image: '/shots/stripe-crm-dashboard.jpg', urlLabel: 'helix · revenue dashboard' },
+  'llm-email-agent': { tags: ['AI'], accent: '#ff6482' },
+  'rag-knowledge-base': { tags: ['AI', 'Data'], accent: '#64d2ff' },
+  'loan-app': { tags: ['Fintech', 'AI', 'Data'], accent: '#30d158' },
+  'raspberry-pi-chatbot': { tags: ['AI'], accent: '#ff453a' },
+  'healthcare-bi-admin': { tags: ['Healthcare', 'Data'], accent: '#00c7be', image: '/shots/healthcare-bi-admin.jpg', urlLabel: 'vitalview · enterprise' },
+  'healthcare-website': { tags: ['Healthcare', 'Web'], accent: '#66d4cf' },
+  'mani-doro-jewellery': { tags: ['Web'], accent: '#d6a77a', image: '/shots/mani-doro-jewellery.jpg', urlLabel: 'mdoro.netlify.app' },
+  'finsight-360': { tags: ['Fintech', 'Data'], accent: '#ffd60a' },
+};
 
 export const capabilities = [
   {
@@ -105,12 +100,12 @@ export const capabilities = [
 
 export const industries = ['Healthcare', 'Fintech', 'SaaS', 'Clinics', 'Retail & luxury', 'Interiors', 'Enterprise CRM'];
 
-export const credibilityNames = [
-  'Microsoft',
-  'Amazon Web Services',
-  'Databricks',
-  'Oracle',
-  'IEEE',
-  'Celebal Technologies',
-  'Cyntexa',
+export const credibility = [
+  { name: 'Microsoft', vendor: 'microsoft', note: 'Azure Cloud Intern · 2 certifications' },
+  { name: 'Amazon Web Services', vendor: 'aws', note: 'AWS certification' },
+  { name: 'Databricks', vendor: 'databricks', note: '2 certifications' },
+  { name: 'Oracle', vendor: 'oracle', note: '2 OCI certifications' },
+  { name: 'IEEE', vendor: 'ieee', note: 'Peer-reviewed conference paper' },
+  { name: 'Celebal Technologies', monogram: 'CT', note: 'Cloud Developer Intern' },
+  { name: 'Cyntexa', monogram: 'Cy', note: 'QA Engineer' },
 ];
