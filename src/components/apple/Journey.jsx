@@ -1,37 +1,81 @@
 import { portfolioData } from '../../data/portfolio';
+import BrandMark from './BrandMark';
 import Reveal from './Reveal';
 
-// Experience as a clean, scannable timeline: role, company, the one number that mattered.
-const Journey = () => (
-  <section id="journey" className="a-section">
-    <div className="a-shell">
-      <Reveal className="mb-16 text-center">
-        <p className="a-eyebrow">Journey</p>
-        <h2 className="a-headline mx-auto mt-3 max-w-[16ch]">
-          Engineer. Data scientist. <span className="text-[var(--a-muted)]">Product builder.</span>
-        </h2>
-      </Reveal>
+const vendorFor = (company) => (company.toLowerCase().includes('microsoft') ? 'microsoft' : undefined);
 
-      <ol className="mx-auto max-w-[920px]">
-        {portfolioData.experience.map((job, index) => (
-          <Reveal as="li" key={`${job.company}-${job.duration}`} delay={index * 0.04}>
-            <div className="a-divider" />
-            <div className="grid gap-3 py-9 md:grid-cols-[200px_1fr] md:gap-10">
-              <p className="text-sm text-[var(--a-muted)] md:pt-1.5">{job.duration}</p>
-              <div>
-                <h3 className="text-[22px] font-bold leading-tight tracking-[-0.025em] text-white md:text-[26px]">
-                  {job.company}
-                </h3>
-                <p className="mt-1 text-[17px] text-[var(--a-soft)]">{job.role}</p>
-                <p className="a-body mt-4 max-w-[60ch] text-[16px] text-white/90">{job.bullets[0]}</p>
-              </div>
-            </div>
-          </Reveal>
-        ))}
-        <div className="a-divider" />
-      </ol>
+const monogramFor = (company) =>
+  company
+    .replace(/\(.*?\)/g, '')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join('');
+
+const Role = ({ job, index, isLast }) => (
+  <Reveal as="li" delay={index * 0.04} className="relative grid gap-4 pb-14 md:grid-cols-[190px_1fr] md:gap-10">
+    <div className="flex items-center gap-3 md:block">
+      <p className="text-sm text-[var(--a-muted)]">{job.duration}</p>
+      {index === 0 && (
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#30d158]/12 px-2.5 py-0.5 text-[12px] font-medium text-[#30d158] md:mt-2">
+          <span className="a-live-dot h-1.5 w-1.5" aria-hidden="true" /> Now
+        </span>
+      )}
     </div>
-  </section>
+
+    <div className="relative pl-12">
+      <span className="absolute left-0 top-0">
+        <BrandMark vendor={vendorFor(job.company)} label={monogramFor(job.company)} className="h-8 w-8" />
+      </span>
+      {!isLast && (
+        <span aria-hidden="true" className="absolute left-[15px] top-11 -bottom-14 w-px bg-gradient-to-b from-white/20 to-white/[0.03]" />
+      )}
+      <h3 className="text-[22px] font-bold leading-tight tracking-[-0.025em] text-white md:text-[26px]">{job.company}</h3>
+      <p className="mt-1 text-[16px] text-[var(--a-soft)]">{job.role}</p>
+      <p className="mt-3 text-[15px] italic text-[var(--a-muted)]">{job.summary}</p>
+      <ul className="mt-4 space-y-2">
+        {job.bullets.map((bullet) => (
+          <li key={bullet} className="flex gap-3 text-[16px] leading-relaxed text-white/90">
+            <span aria-hidden="true" className="mt-[10px] h-1 w-1 shrink-0 rounded-full bg-[var(--a-blue)]" />
+            {bullet}
+          </li>
+        ))}
+      </ul>
+      <div className="mt-5 flex flex-wrap gap-1.5">
+        {job.techStack.map((tech) => (
+          <span key={tech} className="a-chip px-2.5 py-1 text-[12px]">{tech}</span>
+        ))}
+      </div>
+    </div>
+  </Reveal>
 );
+
+// Experience as a timeline: every role, every result, every tool.
+const Journey = () => {
+  const roles = portfolioData.experience;
+
+  return (
+    <section id="journey" className="a-section">
+      <div className="a-shell">
+        <Reveal className="mb-16 text-center">
+          <p className="a-eyebrow">Journey</p>
+          <h2 className="a-headline mx-auto mt-3 max-w-[16ch]">
+            Engineer. Data scientist. <span className="text-[var(--a-muted)]">Product builder.</span>
+          </h2>
+          <p className="mx-auto mt-5 max-w-[46ch] text-[15px] text-[var(--a-muted)]">
+            {roles.length} roles since 2022 — from an Azure internship at Microsoft to running my own product work.
+          </p>
+        </Reveal>
+
+        <ol className="mx-auto max-w-[940px]">
+          {roles.map((job, index) => (
+            <Role key={`${job.company}-${job.duration}`} job={job} index={index} isLast={index === roles.length - 1} />
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+};
 
 export default Journey;

@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 
 const navLinks = [
   { name: 'Work', href: '/#work' },
+  { name: 'All projects', href: '/#projects' },
   { name: 'Range', href: '/#range' },
   { name: 'Journey', href: '/#journey' },
   { name: 'Credentials', href: '/#credentials' },
@@ -31,6 +32,8 @@ const MenuIcon = ({ open }) => (
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 8);
@@ -52,6 +55,11 @@ const Navbar = () => {
         className={`absolute inset-0 -z-10 backdrop-blur-xl backdrop-saturate-150 transition-colors duration-300 ${
           solid ? 'bg-black/72' : 'bg-black/20'
         }`}
+      />
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: progress }}
+        className="absolute inset-x-0 bottom-[-1px] h-px origin-left bg-[linear-gradient(90deg,#5ac8fa,#2997ff,#bf5af2,#ff6482)]"
       />
       <div className="mx-auto flex h-12 max-w-[1120px] items-center justify-between px-[22px]">
         <Link to="/" className="text-[15px] font-semibold tracking-[-0.02em] text-white no-underline">
