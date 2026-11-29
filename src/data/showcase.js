@@ -43,6 +43,10 @@ export const projectMeta = {
   'finsight-360': { tags: ['Fintech', 'Data'], accent: '#ffd60a', image: '/shots/finsight-360.jpg', urlLabel: 'finsight 360 · financial os' },
   slopewatch: { tags: ['AI', 'Data'], accent: '#ff9f0a', image: '/shots/slopewatch.jpg', urlLabel: 'slopewatch · field notes' },
   'aml-sentinel': { tags: ['Fintech', 'AI', 'Data'], accent: '#ffd60a', image: '/shots/aml-sentinel.jpg', urlLabel: 'aml sentinel · power bi report' },
+  'superfox-roam': { tags: ['AI', 'Web'], accent: '#5e5ce6', image: '/shots/superfox-roam.jpg', urlLabel: 'superfox roam · travel' },
+  interviewly: { tags: ['AI', 'Web'], accent: '#bf5af2', image: '/shots/interviewly.jpg', urlLabel: 'interviewly · ai interviewer' },
+  'alsisar-haveli': { tags: ['Web'], accent: '#d6a77a', image: '/shots/alsisar-haveli.jpg', urlLabel: 'alsisar-haveli-demo.vercel.app' },
+  'flowops-sdr': { tags: ['AI'], accent: '#30d158', image: '/shots/flowops-sdr.jpg', urlLabel: 'flowops · ai sales agent' },
 };
 
 export const capabilities = [
@@ -100,7 +104,20 @@ export const capabilities = [
   },
 ];
 
-export const industries = ['Healthcare', 'Fintech', 'SaaS', 'Clinics', 'Retail & luxury', 'Interiors', 'Enterprise CRM'];
+export const industries = [
+  'Healthcare',
+  'Fintech',
+  'SaaS',
+  'Clinics',
+  'Travel',
+  'Hospitality',
+  'Hiring',
+  'B2B sales',
+  'Retail & luxury',
+  'Interiors',
+  'Climate risk',
+  'Enterprise CRM',
+];
 
 export const credibility = [
   { name: 'Microsoft', vendor: 'microsoft', note: 'Azure Cloud Intern · 2 certifications' },
