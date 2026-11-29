@@ -64,6 +64,7 @@ const marks = {
 const imageMarks = {
   celebal: { src: '/assets/logos/celebal.png', alt: 'Celebal Technologies' },
   cyntexa: { src: '/assets/logos/cyntexa.png', alt: 'Cyntexa' },
+  aru: { src: '/assets/logos/aru.png', alt: 'Aru Technologies' },
 };
 
 const BrandMark = ({ vendor, label = '', className = 'h-6 w-6' }) => {
