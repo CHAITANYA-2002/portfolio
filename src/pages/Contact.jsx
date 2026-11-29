@@ -94,7 +94,7 @@ const Contact = () => {
           <div className="mt-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
             <Link to="/#projects" className="a-link">Browse all projects ›</Link>
             <Link to="/experiments" className="a-link">Explore the lab ›</Link>
-            <a href="https://cubictech.pages.dev" target="_blank" rel="noreferrer" className="a-link">Visit CubicTech ↗</a>
+            <a href={portfolioData.studioUrl} target="_blank" rel="noreferrer" className="a-link">Visit CubicTech ↗</a>
           </div>
         </Reveal>
       </div>

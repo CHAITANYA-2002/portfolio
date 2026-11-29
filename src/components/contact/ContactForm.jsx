@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
+import { portfolioData } from '../../data/portfolio';
 
 // Enquiries go to the CubicTech API, so both sites share one inbox in Cubic OS.
-const FORM_ENDPOINT = 'https://cubictech.pages.dev/api/contact';
-const STUDIO_URL = 'https://cubictech.pages.dev';
+const FORM_ENDPOINT = `${portfolioData.studioUrl}/api/contact`;
+const STUDIO_URL = portfolioData.studioUrl;
 const MIN_MESSAGE = 10;
 
 const intents = [

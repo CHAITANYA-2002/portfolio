@@ -1,8 +1,9 @@
 import Reveal from './apple/Reveal';
+import { portfolioData } from '../data/portfolio';
 
 // Freelance work runs through CubicTech. This section tells visitors that the
 // person behind this portfolio also builds for businesses, and where to go next.
-const STUDIO_URL = 'https://cubictech.pages.dev';
+const STUDIO_URL = portfolioData.studioUrl;
 const WHATSAPP_URL = 'https://wa.me/917976989699';
 
 const services = [

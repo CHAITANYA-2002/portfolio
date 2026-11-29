@@ -60,7 +60,7 @@ export const labNotes = {
   cubic: {
     category: 'Web & apps',
     blurb: 'The CubicTech studio website: React and TypeScript on Cloudflare Pages, with a Hono API and D1 database.',
-    homepage: 'https://cubictech.pages.dev',
+    homepage: 'https://cubictech.chaitanyakhurana.com',
   },
   portfolio: {
     category: 'Web & apps',

@@ -6,7 +6,7 @@ const links = [
   ['Range', '/#range'],
   ['Journey', '/#journey'],
   ['Experiments', '/experiments'],
-  ['CubicTech', 'https://cubictech.pages.dev'],
+  ['CubicTech', portfolioData.studioUrl],
   ['Contact', '/#contact'],
 ];
 
