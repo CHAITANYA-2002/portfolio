@@ -106,6 +106,6 @@ export const credibility = [
   { name: 'Databricks', vendor: 'databricks', note: '2 certifications' },
   { name: 'Oracle', vendor: 'oracle', note: '2 OCI certifications' },
   { name: 'IEEE', vendor: 'ieee', note: 'Peer-reviewed conference paper' },
-  { name: 'Celebal Technologies', monogram: 'CT', note: 'Cloud Developer Intern' },
-  { name: 'Cyntexa', monogram: 'Cy', note: 'QA Engineer' },
+  { name: 'Celebal Technologies', vendor: 'celebal', note: 'Cloud Developer Intern' },
+  { name: 'Cyntexa', vendor: 'cyntexa', note: 'QA Engineer' },
 ];

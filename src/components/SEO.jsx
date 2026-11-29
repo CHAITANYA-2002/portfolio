@@ -44,8 +44,8 @@ const SEO = () => {
     description: meta.description,
     url: baseUrl,
     sameAs: [
-      'https://linkedin.com/in/chaitanya-khurana',
-      'https://github.com/CHAITANYA-2002',
+      portfolioData.linkedin,
+      portfolioData.github,
     ],
     knowsAbout: [
       'Artificial Intelligence',
