@@ -5,6 +5,8 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ErrorBoundary from './components/ErrorBoundary';
 import SEO from './components/SEO';
+import SmoothScroll from './components/SmoothScroll';
+import { lenisRef, NAV_OFFSET } from './components/smoothScrollState';
 
 // Pages
 import Home from './pages/Home';
@@ -21,17 +23,19 @@ const ScrollManagement = () => {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
+    const lenis = lenisRef.current;
     if (!hash) {
-      window.scrollTo(0, 0);
-    } else {
-      setTimeout(() => {
-        const id = hash.replace('#', '');
-        const element = document.getElementById(id);
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 0);
+      if (lenis) lenis.scrollTo(0, { immediate: true });
+      else window.scrollTo(0, 0);
+      return undefined;
     }
+    const timer = setTimeout(() => {
+      const element = document.getElementById(hash.slice(1));
+      if (!element) return;
+      if (lenis) lenis.scrollTo(element, { offset: NAV_OFFSET });
+      else element.scrollIntoView({ behavior: 'smooth' });
+    }, 0);
+    return () => clearTimeout(timer);
   }, [pathname, hash]);
 
   return null;
@@ -43,6 +47,7 @@ function App() {
       <ErrorBoundary>
         <div className="relative min-h-screen bg-[#0B0B0F] font-sans selection:bg-white/15 selection:text-white">
           <SEO />
+          <SmoothScroll />
           <ScrollManagement />
           <Navbar />
           <main>
