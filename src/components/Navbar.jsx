@@ -1,121 +1,112 @@
 import { useState, useEffect } from 'react';
-import { NavLink, Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const navLinks = [
-  { name: 'Projects', href: '/#projects' },
-  { name: 'Skills', href: '/#skills' },
+  { name: 'Work', href: '/#work' },
+  { name: 'Range', href: '/#range' },
+  { name: 'Journey', href: '/#journey' },
+  { name: 'Credentials', href: '/#credentials' },
   { name: 'Experiments', href: '/experiments' },
   { name: 'Hire me', href: '/#studio' },
-  { name: 'Contact', href: '/contact' },
 ];
 
-const MenuIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-    <line x1="4" y1="8" x2="20" y2="8"/>
-    <line x1="4" y1="16" x2="20" y2="16"/>
+const MenuIcon = ({ open }) => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+    {open ? (
+      <>
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </>
+    ) : (
+      <>
+        <line x1="4" y1="9" x2="20" y2="9" />
+        <line x1="4" y1="15" x2="20" y2="15" />
+      </>
+    )}
   </svg>
 );
 
-const CloseIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-    <line x1="18" y1="6" x2="6" y2="18"/>
-    <line x1="6" y1="6" x2="18" y2="18"/>
-  </svg>
-);
-
+// Thin, translucent bar in the style of apple.com's global nav.
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
-  const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 16);
+    const handleScroll = () => setIsScrolled(window.scrollY > 8);
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const solid = isScrolled || isMobileOpen;
+
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-[#0B0B0F]/80 backdrop-blur-xl border-b border-white/[0.06] py-4'
-          : 'bg-transparent py-6'
+      className={`a-font fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        solid ? 'border-b border-white/[0.08]' : 'border-b border-transparent'
       }`}
     >
-      <div className="max-w-[1200px] mx-auto px-6 flex items-center justify-between">
-        {/* Logo */}
-        <Link
-          to="/"
-          className="text-sm font-bold tracking-widest text-white uppercase hover:opacity-70 transition-opacity"
-        >
-          Chaitanya<span className="text-[#C7B27A]">.</span>
+      <div
+        aria-hidden="true"
+        className={`absolute inset-0 -z-10 backdrop-blur-xl backdrop-saturate-150 transition-colors duration-300 ${
+          solid ? 'bg-black/72' : 'bg-black/20'
+        }`}
+      />
+      <div className="mx-auto flex h-12 max-w-[1120px] items-center justify-between px-[22px]">
+        <Link to="/" className="text-[15px] font-semibold tracking-[-0.02em] text-white no-underline">
+          Chaitanya Khurana
         </Link>
 
-        {/* Desktop nav */}
-        <div className="hidden md:flex items-center gap-1">
+        <div className="hidden items-center gap-7 md:flex">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               to={link.href}
-              className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-                location.pathname + location.hash === link.href || (location.pathname === '/' && link.href.startsWith('/#') && location.hash === link.href.split('/')[1])
-                  ? 'text-white bg-white/10' 
-                  : 'text-gray-400 hover:text-white hover:bg-white/5'
-              }`}
+              className="text-[12.5px] text-[#e8e8ed]/80 no-underline transition-colors hover:text-white"
             >
               {link.name}
             </Link>
           ))}
-          <Link
-            to="/contact"
-            className="ml-4 btn-primary text-sm"
-            style={{ padding: '8px 18px' }}
+          <a
+            href="/#contact"
+            className="rounded-full bg-[#0071e3] px-3.5 py-1 text-[12.5px] font-medium text-white no-underline transition hover:bg-[#0077ed]"
           >
-            Let's Talk
-          </Link>
+            Contact
+          </a>
         </div>
 
-        {/* Mobile toggle */}
         <button
-          className="md:hidden p-2 text-slate-400 hover:text-white transition-colors"
-          onClick={() => setIsMobileOpen(!isMobileOpen)}
+          type="button"
+          className="p-2 text-[#e8e8ed] md:hidden"
+          onClick={() => setIsMobileOpen((open) => !open)}
           aria-label="Toggle menu"
+          aria-expanded={isMobileOpen}
         >
-          {isMobileOpen ? <CloseIcon /> : <MenuIcon />}
+          <MenuIcon open={isMobileOpen} />
         </button>
       </div>
 
-      {/* Mobile menu */}
       <AnimatePresence>
         {isMobileOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2, ease: 'easeInOut' }}
-            className="md:hidden overflow-hidden border-t border-white/[0.06] bg-[#0B0B0F]/95 backdrop-blur-xl"
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="overflow-hidden md:hidden"
           >
-            <div className="px-6 py-6 flex flex-col gap-1">
-              {navLinks.map((link) => (
+            <div className="flex flex-col px-[22px] pb-8 pt-2">
+              {[...navLinks, { name: 'Contact', href: '/#contact' }].map((link) => (
                 <Link
                   key={link.href}
                   to={link.href}
                   onClick={() => setIsMobileOpen(false)}
-                  className={`px-4 py-3 rounded-lg text-base font-medium transition-colors ${
-                    location.pathname + location.hash === link.href ? 'text-white bg-white/10' : 'text-gray-400 hover:text-white'
-                  }`}
+                  className="border-b border-white/[0.08] py-3.5 text-[22px] font-semibold tracking-[-0.02em] text-[#e8e8ed] no-underline"
                 >
                   {link.name}
                 </Link>
               ))}
-              <Link
-                to="/contact"
-                onClick={() => setIsMobileOpen(false)}
-                className="mt-4 btn-primary text-center text-sm"
-              >
-                Let's Talk
-              </Link>
             </div>
           </motion.div>
         )}
