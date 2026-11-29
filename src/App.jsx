@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import Navbar from './components/Navbar';
@@ -8,8 +8,10 @@ import SEO from './components/SEO';
 
 // Pages
 import Home from './pages/Home';
-import Contact from './pages/Contact';
-import Experiments from './pages/Experiments';
+
+// Secondary pages load on demand so the home page ships less JavaScript.
+const Contact = lazy(() => import('./pages/Contact'));
+const Experiments = lazy(() => import('./pages/Experiments'));
 
 import './styles/globals.css';
 import './styles/apple.css';
@@ -44,11 +46,13 @@ function App() {
           <ScrollManagement />
           <Navbar />
           <main>
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/contact" element={<Contact />} />
-              <Route path="/experiments" element={<Experiments />} />
-            </Routes>
+            <Suspense fallback={<div className="min-h-screen bg-black" />}>
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/contact" element={<Contact />} />
+                <Route path="/experiments" element={<Experiments />} />
+              </Routes>
+            </Suspense>
           </main>
           <Footer />
         </div>
