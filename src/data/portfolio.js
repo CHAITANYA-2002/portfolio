@@ -336,6 +336,105 @@ export const portfolioData = {
       hardSkills: ["Financial Crime Analytics", "Ranking Models", "Data Quality", "Dashboarding"],
       softSkills: ["Fintech Domain Knowledge", "Data Storytelling", "Operational Design"],
       repoUrl: "https://github.com/CHAITANYA-2002/imarticus/tree/main/imarticus%20projects/capstone%20-powerbi/blog"
+    },
+    {
+      id: "superfox-roam",
+      title: "Superfox Roam — Travel Platform",
+      outcome: "A Travel Business, Fully Online",
+      problem: "A travel company needed one platform that sells holidays online and gives its sales team a place to work every enquiry.",
+      impact: "Built a complete travel business online: searchable holiday packages, an AI trip planner, bookings and payments, and the back office that runs it.",
+      approach: "Paired a public storefront with an operations side: package search and SEO pre-rendering for discovery, an AI planner for intent, and a sales workspace and admin console with roles for follow-through.",
+      challenge: "A travel site lives or dies on two things at once: being found on search, and turning a vague \"somewhere in Kerala\" into a bookable plan before the visitor leaves. The platform had to rank every package page and still feel like talking to a planner.",
+      results: [
+        { value: "30 packages", label: "Searchable, with a travel blog" },
+        { value: "~2 minutes", label: "AI day-by-day itinerary" },
+        { value: "Book + pay", label: "Online, with customer accounts" }
+      ],
+      highlights: [
+        "Public website with 30 searchable holiday packages and a travel blog.",
+        "AI trip planner that drafts a day-by-day itinerary in about two minutes.",
+        "Online booking, payments and a customer account.",
+        "Sales workspace and admin console with roles, so every enquiry has an owner.",
+        "SEO pre-rendering so every package page can rank."
+      ],
+      techStack: ["React", "TypeScript", "Node API", "PostgreSQL", "Vercel"],
+      hardSkills: ["Full-Stack Development", "AI Product Design", "SEO Architecture", "Payments"],
+      softSkills: ["Product Strategy", "Travel Domain", "Sales Workflow Design"],
+      liveUrl: "https://on-trip-holidays.vercel.app"
+    },
+    {
+      id: "interviewly",
+      title: "Interviewly — AI Interviewer",
+      outcome: "Plans, Runs & Scores Interviews",
+      problem: "Practice interviews either praise every answer or are easy to bluff. The brief was an interviewer that is hard to fake but never unfair.",
+      impact: "Built an AI interviewer that plans, runs, scores and reports a full job interview from a resume and a target role, by voice or text.",
+      approach: "Designed a four-stage Gemini pipeline — plan, live interviewer, per-answer evaluator, final report — and built the interface and LLM layer around it, with partner teams supplying the speech and body-language models.",
+      challenge: "An evaluator that is too generous is useless and one that is too harsh is unfair. Every score had to point to evidence in the answer, and body-language signals had to stay coaching-only, never part of the score.",
+      results: [
+        { value: "4 stages", label: "Plan, interview, evaluate, report" },
+        { value: "Voice + text", label: "Answers transcribed with Whisper" },
+        { value: "Evidence-based", label: "Every score shows its reason" }
+      ],
+      highlights: [
+        "Four-stage Gemini pipeline: interview plan, live interviewer, per-answer evaluator and final report.",
+        "Voice answers transcribed by a Whisper speech service.",
+        "Candidate studio with camera preview, screen share and local recording.",
+        "Review workspace with per-answer scores, evidence and what to work on next.",
+        "Reviewer console where body-language signals are shown as coaching only, never scored."
+      ],
+      techStack: ["Next.js 16", "TypeScript", "Gemini", "Whisper", "FastAPI", "Render"],
+      hardSkills: ["LLM Orchestration", "Evaluation Design", "Voice Interfaces", "Prompt Engineering"],
+      softSkills: ["Hiring Domain", "Responsible AI", "Cross-team Integration"],
+      liveUrl: "https://interviewly-ow35.onrender.com"
+    },
+    {
+      id: "alsisar-haveli",
+      title: "Alsisar Haveli — Heritage Hotel System",
+      outcome: "Pitch Concept · Website + Hotel OS",
+      problem: "An 1892 haveli hotel in Jaipur had a website with no rates, room details or menu, and sent every booking away to third-party sites.",
+      impact: "Designed a pitch concept: a royal storytelling website plus one operating system for guests and every hotel department.",
+      approach: "Led with the story — a site that walks through the haveli room by room — then gave direct booking a reason to exist and connected guests and staff to the same live system.",
+      challenge: "Heritage hotels lose margin to booking sites because their own site gives guests no reason to book direct. The concept had to beat the OTAs on price and on experience without losing the haveli's character.",
+      results: [
+        { value: "Direct rate", label: "Always below the booking sites" },
+        { value: "9 roles", label: "Staff console with live boards" },
+        { value: "My Stay", label: "Guest portal for food, rooms, bills" }
+      ],
+      highlights: [
+        "Story-led website that walks through the haveli room by room.",
+        "Direct booking with a rate always below the booking sites.",
+        "Guest \"My Stay\" portal: order food, housekeeping and maintenance requests, bill and pre-check-in.",
+        "Staff console with nine roles, live boards, room board, rates and menu.",
+        "Munshi ji, a rule-based guest assistant."
+      ],
+      techStack: ["Next.js 15", "TypeScript", "Tailwind CSS", "Neon Postgres", "Vercel"],
+      hardSkills: ["Hospitality Systems", "Booking Flows", "Role-based Access", "Web Architecture"],
+      softSkills: ["Brand Storytelling", "Pitching", "Operational Design"],
+      liveUrl: "https://alsisar-haveli-demo.vercel.app"
+    },
+    {
+      id: "flowops-sdr",
+      title: "FlowOps — AI Sales Outreach Agent",
+      outcome: "Researches, Writes & Follows Up",
+      problem: "Founders know outbound works but cannot spend hours a day researching prospects, writing emails and following up.",
+      impact: "Built an AI sales development rep that researches prospects, writes personal outreach, follows up and books meetings for a human to close.",
+      approach: "Combined prospect research and fit scoring with personalised multi-step sequences, reply classification and a gate of deliverability and compliance checks before anything sends.",
+      challenge: "Outbound at scale usually means spam. The agent had to write like a person who had done the research, know when to stop, and never send anything that would burn the sender's domain.",
+      results: [
+        { value: "11 checks", label: "Deliverability and compliance per send" },
+        { value: "4 reply types", label: "Interested, objection, not now, referral" },
+        { value: "Multi-step", label: "Personalised sequences" }
+      ],
+      highlights: [
+        "Prospect research and fit scoring before any email is written.",
+        "Personalised multi-step email sequences.",
+        "Reply classification: interested, objection, not now and referral.",
+        "11 deliverability and compliance checks before every send."
+      ],
+      techStack: ["TypeScript", "LLM Prompts", "Rules Engine"],
+      hardSkills: ["Agent Design", "Prompt Engineering", "Email Deliverability", "Classification"],
+      softSkills: ["B2B Sales", "Compliance Awareness", "Go-to-market"],
+      liveUrl: "https://chaitanya-2002.github.io/client-work/sdr-email-agent-demo/sdr-client-demo.html"
     }
   ],
 
