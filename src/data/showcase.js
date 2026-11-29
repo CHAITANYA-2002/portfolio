@@ -33,14 +33,16 @@ export const projectMeta = {
   'aria-frontdesk': { tags: ['AI', 'Healthcare'], accent: '#bf5af2', image: '/shots/aria-frontdesk.jpg', urlLabel: 'aria-frontdesk.vercel.app' },
   'hum-ai-interior': { tags: ['AI', 'Web'], accent: '#ff9f0a', image: '/shots/hum-ai-interior.jpg', urlLabel: 'bedroom-ai.vercel.app' },
   'stripe-crm-dashboard': { tags: ['Data', 'Web'], accent: '#5e5ce6', image: '/shots/stripe-crm-dashboard.jpg', urlLabel: 'helix · revenue dashboard' },
-  'llm-email-agent': { tags: ['AI'], accent: '#ff6482' },
+  'llm-email-agent': { tags: ['AI'], accent: '#ff6482', image: '/shots/llm-email-agent.jpg', urlLabel: 'northwind · lifecycle email agent' },
   'rag-knowledge-base': { tags: ['AI', 'Data'], accent: '#64d2ff' },
-  'loan-app': { tags: ['Fintech', 'AI', 'Data'], accent: '#30d158' },
+  'loan-app': { tags: ['Fintech', 'AI', 'Data'], accent: '#30d158', image: '/shots/loan-app.jpg', urlLabel: 'creditlens · loan decisioning' },
   'raspberry-pi-chatbot': { tags: ['AI'], accent: '#ff453a' },
   'healthcare-bi-admin': { tags: ['Healthcare', 'Data'], accent: '#00c7be', image: '/shots/healthcare-bi-admin.jpg', urlLabel: 'vitalview · enterprise' },
   'healthcare-website': { tags: ['Healthcare', 'Web'], accent: '#66d4cf' },
-  'mani-doro-jewellery': { tags: ['Web'], accent: '#d6a77a', image: '/shots/mani-doro-jewellery.jpg', urlLabel: 'mdoro.netlify.app' },
-  'finsight-360': { tags: ['Fintech', 'Data'], accent: '#ffd60a' },
+  'mani-doro-jewellery': { tags: ['Web'], accent: '#d6a77a', image: '/shots/mani-doro-jewellery.jpg', urlLabel: 'manidoroofficial.com' },
+  'finsight-360': { tags: ['Fintech', 'Data'], accent: '#ffd60a', image: '/shots/finsight-360.jpg', urlLabel: 'finsight 360 · financial os' },
+  slopewatch: { tags: ['AI', 'Data'], accent: '#ff9f0a', image: '/shots/slopewatch.jpg', urlLabel: 'slopewatch · field notes' },
+  'aml-sentinel': { tags: ['Fintech', 'AI', 'Data'], accent: '#ffd60a', image: '/shots/aml-sentinel.jpg', urlLabel: 'aml sentinel · power bi report' },
 };
 
 export const capabilities = [

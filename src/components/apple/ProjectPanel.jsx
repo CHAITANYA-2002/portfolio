@@ -58,11 +58,18 @@ const ProjectPanel = ({ project, meta, index }) => (
       <h3 className="max-w-[20ch] text-[30px] font-bold leading-[1.05] tracking-[-0.035em] text-white md:text-[40px]">
         {project.title}
       </h3>
-      {project.liveUrl && (
-        <a href={project.liveUrl} target="_blank" rel="noreferrer" className="a-btn min-h-[38px] px-4 text-[15px]">
-          Open live <span aria-hidden="true">↗</span>
-        </a>
-      )}
+      <div className="flex flex-wrap gap-2">
+        {project.liveUrl && (
+          <a href={project.liveUrl} target="_blank" rel="noreferrer" className="a-btn min-h-[38px] px-4 text-[15px]">
+            Open live <span aria-hidden="true">↗</span>
+          </a>
+        )}
+        {project.repoUrl && (
+          <a href={project.repoUrl} target="_blank" rel="noreferrer" className="a-btn a-btn-ghost min-h-[38px] px-4 text-[15px]">
+            Code &amp; write-up <span aria-hidden="true">↗</span>
+          </a>
+        )}
+      </div>
     </motion.div>
 
     <motion.div {...stagger(2)} className="mt-8">

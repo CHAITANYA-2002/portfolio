@@ -62,7 +62,7 @@ export const portfolioData = {
       techStack: ["Anthropic Claude API", "Python", "Node.js", "Prompt Engineering", "REST API"],
       hardSkills: ["LLM Orchestration", "Prompt Engineering", "Guardrail Design", "Agent Design"],
       softSkills: ["Lifecycle Marketing", "Compliance Awareness", "Human-in-the-loop Design"],
-      liveUrl: "https://chaitanya-2002.github.io/client-work/",
+      liveUrl: "https://chaitanya-2002.github.io/client-work/finance-email-agent-demo/client-demo.html",
       featured: true
     },
     {
@@ -140,7 +140,7 @@ export const portfolioData = {
     },
     {
       id: "loan-app",
-      title: "ML Credit Scoring & Loan App",
+      title: "CreditLens — ML Credit Scoring & Loan App",
       outcome: "20% Default Reduction",
       problem: "Loan evaluation needed a clearer application flow and smarter risk signals before approval decisions.",
       impact: "Built a loan workflow with ML-assisted credit scoring that reduced default rates by 20%.",
@@ -161,6 +161,7 @@ export const portfolioData = {
       techStack: ["Python", "TensorFlow", "scikit-learn", "SQL", "Flask", "Pandas", "NumPy"],
       hardSkills: ["Predictive Modeling", "Risk Scoring", "Data Engineering", "Dashboarding"],
       softSkills: ["Product Strategy", "Fintech Domain Knowledge", "User Experience Design"],
+      repoUrl: "https://github.com/CHAITANYA-2002/credit-decision-engine",
       featured: true
     },
     {
@@ -258,7 +259,7 @@ export const portfolioData = {
       techStack: ["React", "TypeScript", "Vite", "Express", "Drizzle ORM", "Tailwind CSS", "Framer Motion"],
       hardSkills: ["Web Architecture", "E-commerce UX", "Responsive UI", "State Management"],
       softSkills: ["Brand Positioning", "Luxury UX Strategy", "Visual Design"],
-      liveUrl: "https://mdoro.netlify.app",
+      liveUrl: "https://manidoroofficial.com",
       featured: true
     },
     {
@@ -283,7 +284,58 @@ export const portfolioData = {
       ],
       techStack: ["React", "TypeScript", "FastAPI", "SQLAlchemy", "PostgreSQL", "Redis", "Tailwind CSS", "Scikit-Learn"],
       hardSkills: ["Financial Architecture", "Event-Driven Systems", "Data Modeling", "Risk Math"],
-      softSkills: ["Product Strategy", "Fintech Literacy", "System Security"]
+      softSkills: ["Product Strategy", "Fintech Literacy", "System Security"],
+      repoUrl: "https://github.com/CHAITANYA-2002/Finsight360"
+    },
+    {
+      id: "slopewatch",
+      title: "Slopewatch — Landslide Early Warning",
+      outcome: "Daily Himalayan Landslide Risk",
+      problem: "Landslides are rare — about one per 48,000 cell-days — so a model that always says \"no landslide\" scores 99.998% accuracy and is useless to a field team deciding where to go first.",
+      impact: "Built a daily landslide-risk system for the Indian Himalaya on an 11 km grid, from rainfall and terrain, with a map that ranks where a field team should go first.",
+      approach: "Pulled NASA landslide records, Copernicus elevation, Open-Meteo weather and OpenStreetMap into a MySQL warehouse, then trained an XGBoost model on case-control samples with time-blocked validation.",
+      challenge: "Every design choice had to work against a brutal base rate. Accuracy was meaningless, random splits leaked the future, and a bug in my own sampler would have shipped silently — the write-up walks through six real failures and how each was caught.",
+      results: [
+        { value: "1 in 48,000", label: "Landslide base rate per cell-day" },
+        { value: "82M → 11,955", label: "Cell-days sampled into training rows" },
+        { value: "24 + 18", label: "Verification checks and tests" }
+      ],
+      highlights: [
+        "Built the data pipeline from NASA landslide records, Copernicus elevation data, Open-Meteo weather and OpenStreetMap into a MySQL warehouse.",
+        "Designed case-control sampling that turns 82 million cell-days into 11,955 training rows without losing the rare positives.",
+        "Trained an XGBoost model checked with time-blocked validation and a leakage audit, explained with SHAP.",
+        "Shipped a six-view Streamlit app: risk map, district command centre, cell detail, model, offline field reports and history.",
+        "Backed the system with 24 automated verification checks and 18 tests."
+      ],
+      techStack: ["Python", "MySQL", "XGBoost", "SHAP", "Streamlit", "Open-Meteo API"],
+      hardSkills: ["Rare-event Modeling", "Geospatial Data", "Data Engineering", "Model Validation"],
+      softSkills: ["Problem Framing", "Technical Writing", "Climate Risk Domain"],
+      repoUrl: "https://github.com/CHAITANYA-2002/imarticus/tree/main/imarticus%20projects/Capstone%201"
+    },
+    {
+      id: "aml-sentinel",
+      title: "AML Sentinel — Money-laundering Triage",
+      outcome: "Riskiest 500 Payments First",
+      problem: "An anti-money-laundering team that can review about 500 of 450,000 daily payments reads 0.11% of the day. The question was which 500 to open first.",
+      impact: "Built a ranker over five million payments so a fixed AML team opens the riskiest 500 a day first, with a 13-page Power BI report on where the risk sits.",
+      approach: "Built a SQLite pipeline over IBM's AMLworld synthetic benchmark with hard data-quality gates, then trained a gradient-boosting ranker on past days only and judged it on cases found per analyst hour.",
+      challenge: "A textbook red-flag checklist found zero laundering cases, while a rule built from the data itself found 13. The model then had to be judged the way an analyst team works — cases found per hour of review — not on a generic accuracy score.",
+      results: [
+        { value: "5.08M", label: "Synthetic payments ranked" },
+        { value: "37 gates", label: "Data-quality checks that stop the pipeline" },
+        { value: "12% → 87%", label: "ACH share of volume vs laundering" }
+      ],
+      highlights: [
+        "Built a SQLite pipeline over 5,078,345 synthetic payments from IBM's AMLworld benchmark.",
+        "Added 37 data-quality gates that stop the pipeline if any count drifts.",
+        "Trained a gradient-boosting ranker on past days only, judged on cases found per analyst hour.",
+        "Found that ACH is 12% of payments but 87% of labelled laundering — the finding that reshaped the triage rule.",
+        "Delivered a 13-page Power BI report from business problem to recommended actions."
+      ],
+      techStack: ["SQL", "SQLite", "Python", "scikit-learn", "networkx", "Power BI"],
+      hardSkills: ["Financial Crime Analytics", "Ranking Models", "Data Quality", "Dashboarding"],
+      softSkills: ["Fintech Domain Knowledge", "Data Storytelling", "Operational Design"],
+      repoUrl: "https://github.com/CHAITANYA-2002/imarticus/tree/main/imarticus%20projects/capstone%20-powerbi/blog"
     }
   ],
 
