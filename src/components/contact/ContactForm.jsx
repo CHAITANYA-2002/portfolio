@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
 
-const FORM_ENDPOINT = 'https://formspree.io/f/mqakvknl';
+// Enquiries go to the CubicTech API, so both sites share one inbox in Cubic OS.
+const FORM_ENDPOINT = 'https://cubictech.pages.dev/api/contact';
 const STUDIO_URL = 'https://cubictech.pages.dev';
 const MIN_MESSAGE = 10;
 
@@ -59,6 +60,7 @@ const ContactForm = ({ fallbackEmail }) => {
   const [values, setValues] = useState({ name: '', email: '', message: '', company: '' });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle');
+  const [serverError, setServerError] = useState('');
 
   const activeIntent = intents.find((item) => item.id === intent);
   const update = (field) => (event) => {
@@ -68,7 +70,7 @@ const ContactForm = ({ fallbackEmail }) => {
 
   const validate = () => {
     const next = {};
-    if (!values.name.trim()) next.name = 'Add your name';
+    if (values.name.trim().length < 2) next.name = 'Add your name';
     if (!isEmail(values.email)) next.email = 'Check the email';
     if (values.message.trim().length < MIN_MESSAGE) next.message = `At least ${MIN_MESSAGE} characters`;
     setErrors(next);
@@ -87,12 +89,16 @@ const ContactForm = ({ fallbackEmail }) => {
           name: values.name.trim(),
           email: values.email.trim(),
           message: values.message.trim(),
-          topic: activeIntent.label,
-          _subject: `Portfolio: ${activeIntent.label} — ${values.name.trim()}`,
-          _gotcha: values.company,
+          service: activeIntent.label,
+          page: 'chaitanyakhurana.com/contact',
+          botcheck: values.company,
         }),
       });
-      if (!response.ok) throw new Error(`Form service returned ${response.status}`);
+      if (!response.ok) {
+        const body = await response.json().catch(() => ({}));
+        setServerError(response.status === 400 || response.status === 429 ? body.message ?? '' : '');
+        throw new Error(`Inbox returned ${response.status}`);
+      }
       setStatus('sent');
     } catch {
       setStatus('error');
@@ -180,7 +186,8 @@ const ContactForm = ({ fallbackEmail }) => {
               </button>
               {status === 'error' ? (
                 <p className="text-[13px] text-[#ff6482]">
-                  Couldn’t send just now. Email me at <a href={`mailto:${fallbackEmail}`} className="underline">{fallbackEmail}</a>.
+                  {serverError ? `${serverError}. ` : 'Couldn’t send just now. '}
+                  Or email me at <a href={`mailto:${fallbackEmail}`} className="underline">{fallbackEmail}</a>.
                 </p>
               ) : (
                 <p className="text-[12px] text-[#6e6e73]">Goes straight to my inbox. No newsletter, ever.</p>
