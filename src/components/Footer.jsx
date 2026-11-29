@@ -1,34 +1,35 @@
 import { Link } from 'react-router-dom';
 import { portfolioData } from '../data/portfolio';
 
+const links = [
+  ['Work', '/#work'],
+  ['Range', '/#range'],
+  ['Journey', '/#journey'],
+  ['Experiments', '/experiments'],
+  ['CubicTech', 'https://cubictech.pages.dev'],
+  ['Contact', '/#contact'],
+];
+
 const Footer = () => {
   const year = new Date().getFullYear();
   return (
-    <footer className="border-t border-white/[0.06] py-10 px-6">
-      <div className="max-w-[1200px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-        <div className="flex flex-col items-center md:items-start gap-1">
-          <Link to="/" className="text-sm font-bold text-white uppercase tracking-widest no-underline">
-            Chaitanya<span className="text-[#C7B27A]">.</span>
-          </Link>
-          <p className="text-xs text-slate-500">
-            © {year} {portfolioData.name}. Built with React & Framer Motion.
-          </p>
-        </div>
-        <nav className="flex flex-wrap justify-center gap-6">
-          {[
-            ['Projects', '/#projects'],
-            ['Skills', '/#skills'],
-            ['Experiments', '/experiments'],
-            ['Contact', '/contact']
-          ].map(([label, to]) => (
-            <Link
-              key={to}
-              to={to}
-              className="text-xs font-medium text-slate-500 hover:text-white transition-colors uppercase tracking-widest no-underline"
-            >
-              {label}
-            </Link>
-          ))}
+    <footer className="a-font bg-black border-t border-white/[0.08] px-[22px] py-8">
+      <div className="mx-auto flex max-w-[1120px] flex-col gap-4 text-xs text-[#86868b] md:flex-row md:items-center md:justify-between">
+        <p>
+          Copyright © {year} {portfolioData.name}. Designed and built by hand.
+        </p>
+        <nav className="flex flex-wrap gap-x-5 gap-y-2">
+          {links.map(([label, to]) =>
+            to.startsWith('http') ? (
+              <a key={to} href={to} target="_blank" rel="noreferrer" className="text-[#86868b] no-underline hover:text-white">
+                {label}
+              </a>
+            ) : (
+              <Link key={to} to={to} className="text-[#86868b] no-underline hover:text-white">
+                {label}
+              </Link>
+            ),
+          )}
         </nav>
       </div>
     </footer>

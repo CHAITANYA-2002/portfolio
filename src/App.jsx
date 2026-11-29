@@ -12,6 +12,7 @@ import Contact from './pages/Contact';
 import Experiments from './pages/Experiments';
 
 import './styles/globals.css';
+import './styles/apple.css';
 
 // Scroll to top on route change OR hash change
 const ScrollManagement = () => {
