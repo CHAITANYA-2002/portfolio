@@ -2,6 +2,10 @@ import { portfolioData } from '../../data/portfolio';
 import BrandMark from './BrandMark';
 import brandColors from './brandColors';
 import Reveal from './Reveal';
+import MaskedText from './motion/MaskedText';
+import ScrollScene from './motion/ScrollScene';
+
+const MUTED = 'text-[var(--a-muted)]';
 
 const { patents, publications, certifications, education } = portfolioData;
 
@@ -95,13 +99,14 @@ const Credentials = () => {
   const paper = publications[0];
 
   return (
-    <section id="credentials" className="a-section bg-[#0a0a0b]">
+    <ScrollScene kind="curtain" as="section" id="credentials" className="a-section bg-[#0a0a0b]">
       <div className="a-shell">
         <Reveal className="mb-16 text-center">
           <p className="a-eyebrow">Credentials</p>
-          <h2 className="a-headline mx-auto mt-3 max-w-[17ch]">
-            The paper trail <span className="text-[var(--a-muted)]">behind the work.</span>
-          </h2>
+          <MaskedText
+            className="a-headline mx-auto mt-3 max-w-[17ch]"
+            parts={[{ text: 'The paper trail' }, { text: 'behind the work.', className: MUTED }]}
+          />
           <p className="mx-auto mt-5 max-w-[48ch] text-[15px] text-[var(--a-muted)]">
             A published design patent, a peer-reviewed IEEE paper and {certifications.length} certifications from Microsoft,
             AWS, Databricks and Oracle.
@@ -151,7 +156,7 @@ const Credentials = () => {
 
         <EducationCard degree={education[0]} />
       </div>
-    </section>
+    </ScrollScene>
   );
 };
 

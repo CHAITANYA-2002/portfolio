@@ -1,6 +1,11 @@
 import { portfolioData } from '../../data/portfolio';
 import BrandMark from './BrandMark';
 import Reveal from './Reveal';
+import { motion } from 'framer-motion';
+import MaskedText from './motion/MaskedText';
+import { EASE_OUT } from './motion/ease';
+
+const MUTED = 'text-[var(--a-muted)]';
 
 const companyVendors = [
   ['microsoft', 'microsoft'],
@@ -47,7 +52,14 @@ const Role = ({ job, index, isLast }) => (
         <BrandMark vendor={vendorFor(job.company)} label={monogramFor(job.company)} className="h-8 w-8" />
       </span>
       {!isLast && (
-        <span aria-hidden="true" className="absolute left-[15px] top-11 -bottom-14 w-px bg-gradient-to-b from-white/20 to-white/[0.03]" />
+        <motion.span
+          aria-hidden="true"
+          initial={{ scaleY: 0 }}
+          whileInView={{ scaleY: 1 }}
+          viewport={{ once: true, margin: '-20% 0px' }}
+          transition={{ duration: 1.6, ease: EASE_OUT }}
+          className="absolute left-[15px] top-11 -bottom-14 w-px origin-top bg-gradient-to-b from-[var(--a-blue)] via-white/20 to-white/[0.03]"
+        />
       )}
       <h3 className="text-[22px] font-bold leading-tight tracking-[-0.025em] text-white md:text-[26px]">{job.company}</h3>
       <p className="mt-1 text-[16px] text-[var(--a-soft)]">{job.role}</p>
@@ -78,9 +90,10 @@ const Journey = () => {
       <div className="a-shell">
         <Reveal className="mb-16 text-center">
           <p className="a-eyebrow">Journey</p>
-          <h2 className="a-headline mx-auto mt-3 max-w-[16ch]">
-            Engineer. Data scientist. <span className="text-[var(--a-muted)]">Product builder.</span>
-          </h2>
+          <MaskedText
+            className="a-headline mx-auto mt-3 max-w-[16ch]"
+            parts={[{ text: 'Engineer. Data scientist.' }, { text: 'Product builder.', className: MUTED }]}
+          />
           <p className="mx-auto mt-5 max-w-[46ch] text-[15px] text-[var(--a-muted)]">
             {roles.length} roles since 2021 — from a C++ internship at STPI and Azure at Microsoft to running my own product work.
           </p>

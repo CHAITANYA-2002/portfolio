@@ -1,5 +1,6 @@
 import Reveal from './apple/Reveal';
 import { portfolioData } from '../data/portfolio';
+import MaskedText from './apple/motion/MaskedText';
 
 // Freelance work runs through CubicTech. This section tells visitors that the
 // person behind this portfolio also builds for businesses, and where to go next.
@@ -38,9 +39,10 @@ const StudioSection = () => (
           className="pointer-events-none absolute left-1/2 top-0 h-[360px] w-[760px] -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(191,90,242,0.16),transparent)] blur-2xl"
         />
         <p className="a-eyebrow relative">CubicTech · my studio</p>
-        <h2 className="a-headline relative mx-auto mt-3 max-w-[15ch]">
-          Need it built? <span className="a-grad">I build for businesses too.</span>
-        </h2>
+        <MaskedText
+          className="a-headline relative mx-auto mt-3 max-w-[15ch]"
+          parts={[{ text: 'Need it built?' }, { text: 'I build for businesses too.', className: 'a-grad', keep: true }]}
+        />
         <p className="a-lede relative mx-auto mt-6 max-w-[40ch]">
           Websites, web apps and AI workflows for small teams. You work directly with me, from the first
           call to launch.

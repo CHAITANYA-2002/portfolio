@@ -1,7 +1,8 @@
 import { motion, useReducedMotion } from 'framer-motion';
 
 // Fades and lifts its children into place the first time they scroll into view.
-const Reveal = ({ children, delay = 0, y = 36, className = '', style, as = 'div' }) => {
+// Pass `scale` below 1 for cards that should also grow into place.
+const Reveal = ({ children, delay = 0, y = 48, scale = 1, className = '', style, as = 'div' }) => {
   const reduceMotion = useReducedMotion();
   const Component = motion[as] ?? motion.div;
 
@@ -9,10 +10,10 @@ const Reveal = ({ children, delay = 0, y = 36, className = '', style, as = 'div'
     <Component
       className={className}
       style={style}
-      initial={reduceMotion ? false : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={reduceMotion ? false : { opacity: 0, y, scale }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, margin: '-12% 0px' }}
-      transition={{ duration: 0.9, delay, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 1.1, delay, ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
     </Component>

@@ -1,5 +1,8 @@
 import { portfolioData } from '../../data/portfolio';
 import Reveal from './Reveal';
+import MaskedText from './motion/MaskedText';
+
+const MUTED = 'text-[var(--a-muted)]';
 
 // Every tool named across the projects and roles, de-duplicated.
 const allTools = [
@@ -32,9 +35,10 @@ const Toolkit = () => {
     <section id="toolkit" className="a-section">
       <Reveal className="a-shell mb-14 text-center">
         <p className="a-eyebrow">Toolkit</p>
-        <h2 className="a-headline mx-auto mt-3 max-w-[16ch]">
-          {allTools.length} tools, used for real. <span className="text-[var(--a-muted)]">Not just listed.</span>
-        </h2>
+        <MaskedText
+          className="a-headline mx-auto mt-3 max-w-[16ch]"
+          parts={[{ text: `${allTools.length} tools, used for real.` }, { text: 'Not just listed.', className: MUTED }]}
+        />
         <p className="mx-auto mt-5 max-w-[48ch] text-[15px] text-[var(--a-muted)]">
           Every name below shipped inside a real project or role on this page.
         </p>
