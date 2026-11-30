@@ -20,6 +20,17 @@ const monogramFor = (company) =>
     .map((word) => word[0])
     .join('');
 
+// "Fintech: built X" renders the short lead-in before the colon in bold.
+const Bullet = ({ text }) => {
+  const match = text.match(/^([A-Z][\w &-]{1,28}): (.+)$/);
+  if (!match) return text;
+  return (
+    <span>
+      <strong className="font-semibold text-white">{match[1]}:</strong> {match[2]}
+    </span>
+  );
+};
+
 const Role = ({ job, index, isLast }) => (
   <Reveal as="li" delay={index * 0.04} className="relative grid gap-4 pb-14 md:grid-cols-[190px_1fr] md:gap-10">
     <div className="flex items-center gap-3 md:block">
@@ -45,7 +56,7 @@ const Role = ({ job, index, isLast }) => (
         {job.bullets.map((bullet) => (
           <li key={bullet} className="flex gap-3 text-[16px] leading-relaxed text-white/90">
             <span aria-hidden="true" className="mt-[10px] h-1 w-1 shrink-0 rounded-full bg-[var(--a-blue)]" />
-            {bullet}
+            <Bullet text={bullet} />
           </li>
         ))}
       </ul>
