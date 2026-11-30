@@ -495,16 +495,16 @@ export const portfolioData = {
       role: "AI Developer & Technical Product Manager",
       company: "Self-Employed (Freelance)",
       duration: "Jul 2024 – Present",
-      summary: "AI products, agentic workflows and data platforms, from concept to deployment.",
+      summary: "All 19 projects on this site, built for clients and as working demos: AI agents, fintech, healthcare, data platforms and websites, from concept to deployment.",
       bullets: [
-        "Led product strategy, PRDs, workflow design and solution architecture for an AI revenue-operations and customer-intelligence platform.",
-        "Architected a RAG knowledge base (BM25 retrieval, chunking, metadata tagging) and designed support, lifecycle-email, customer-risk and response-quality agents.",
-        "Built a subscription analytics dashboard on Stripe APIs and webhooks tracking MRR, ARR, churn, LTV, ARPU, trial conversion and customer health.",
-        "Product manager and lead engineer on a P2P lending platform: XGBoost credit scoring, SQL pipelines and dashboards, cutting loan defaults 20% and approval cycles 35%.",
-        "Built an offline RAG chatbot on a Raspberry Pi 5 with LangChain and FAISS for low-connectivity healthcare settings, improving semantic response accuracy 40%.",
-        "Re-architected a healthcare employee and lab data system in Python and Flask (scalability up 40%, manual HR work down 35%), and built reusable NLP pipelines with BERT and LSTM."
+        "AI agents: Aria, a clinic front desk that books and phones patients in English, Hindi and Hinglish; FlowOps, a sales outreach agent; a lifecycle email agent for lenders; and Interviewly, an AI interviewer that plans, runs and scores interviews.",
+        "Private and generative AI: Briefcase, legal review on a local model that never leaves the lawyer's laptop; HUM.AI, which turns a room photo into a shoppable redesign; and an offline RAG chatbot on a Raspberry Pi 5 (LangChain, FAISS) for low-connectivity healthcare, improving semantic response accuracy 40%.",
+        "Revenue operations: led product strategy, PRDs and architecture for an AI RevOps platform, with a RAG knowledge base (BM25, chunking, metadata tagging), support, risk and response-quality agents, and a Stripe analytics + CRM dashboard for MRR, ARR, churn, LTV and customer health.",
+        "Fintech: product manager and lead engineer on a P2P lending platform with XGBoost credit scoring, cutting loan defaults 20% and approval cycles 35%; plus CreditLens credit decisioning, the FinSight 360 finance OS, and AML Sentinel, which ranks the riskiest 500 payments a day.",
+        "Healthcare: ABHARSH, a live lab website and software that turns blood-testing machine results into human and vet reports; VitalView, an equipment ops and BI platform with four portals; a healthcare employee and lab data system in Flask (scalability up 40%, manual HR work down 35%); and a healthcare firm website.",
+        "Web and data: the Superfox Roam travel platform, the Alsisar Haveli hotel website and OS, the Mani D'Oro jewellery storefront, Slopewatch landslide early warning, and reusable NLP pipelines with BERT and LSTM."
       ],
-      techStack: ["Python", "LangChain", "FAISS", "XGBoost", "Stripe API", "Flask", "Power BI", "Raspberry Pi"],
+      techStack: ["Python", "TypeScript", "React", "Next.js", "FastAPI", "Flask", "LangChain", "Ollama", "XGBoost", "PostgreSQL", "Power BI", "Raspberry Pi"],
       hardSkills: ["RAG Pipelines", "Agent Design", "Credit Scoring", "SaaS Analytics", "NLP"],
       softSkills: ["Product Strategy", "PRD Writing", "Stakeholder Management", "Solution Architecture"]
     },
