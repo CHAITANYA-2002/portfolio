@@ -418,6 +418,82 @@
   display: none;
 }
 
+/* ---------- Motion: keynote-style scroll story ---------- */
+
+/* Words slide up through a mask. Padding keeps ascenders and descenders inside the clip. */
+.a-mask-word {
+  display: inline-block;
+  max-width: 100%;
+  overflow: clip;
+  overflow-clip-margin: 0.06em;
+  vertical-align: top;
+  padding-block: 0.08em 0.16em;
+  margin-block: -0.08em -0.16em;
+}
+
+/* Screens wipe open from a rounded inset and settle from a slight zoom. */
+.a-browser-media {
+  overflow: hidden;
+}
+
+.a-wipe {
+  clip-path: inset(9% 7% 9% 7% round 28px);
+  transform: translateY(40px) scale(0.97);
+  transition:
+    clip-path 1.5s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.a-wipe.is-in {
+  clip-path: inset(0 0 0 0 round 14px);
+  transform: none;
+}
+
+/* Oversized type rows that slide with the scroll. */
+.a-type-row {
+  display: flex;
+  width: max-content;
+  gap: 0.35em;
+  white-space: nowrap;
+  font-size: clamp(56px, 11vw, 168px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+}
+
+.a-type-dim {
+  color: #2c2c2e;
+}
+
+.a-type-dot {
+  margin-left: 0.35em;
+  color: #3a3a3c;
+}
+
+/* The words-light-up statement. */
+.a-statement {
+  font-size: clamp(32px, 5.4vw, 64px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  color: #f5f5f7;
+}
+
+/* Opening title. */
+.a-intro-name {
+  font-size: clamp(34px, 6vw, 64px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  color: #f5f5f7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a-wipe {
+    clip-path: none;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .a-marquee-track,
   .a-grad-live,

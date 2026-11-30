@@ -1,6 +1,7 @@
 import { portfolioData } from '../../data/portfolio';
 import { GitHubIcon, LinkedInIcon } from '../BrandIcons';
-import Reveal from './Reveal';
+import MaskedText from './motion/MaskedText';
+import ScrollScene from './motion/ScrollScene';
 
 const LINKEDIN_URL = portfolioData.linkedin;
 const GITHUB_URL = portfolioData.github;
@@ -9,10 +10,11 @@ const WHATSAPP_URL = 'https://wa.me/917976989699';
 const ContactCTA = () => (
   <section id="contact" className="a-section pt-10">
     <div className="a-shell text-center">
-      <Reveal>
-        <h2 className="a-display mx-auto max-w-[12ch]">
-          Let’s build <span className="a-grad">what’s next.</span>
-        </h2>
+      <ScrollScene kind="grow">
+        <MaskedText
+          className="a-display mx-auto max-w-[12ch]"
+          parts={[{ text: 'Let’s build' }, { text: 'what’s next.', className: 'a-grad', keep: true }]}
+        />
         <p className="a-lede mx-auto mt-7 max-w-[36ch]">
           Product roles, AI builds and consulting. Based in {portfolioData.location}, working with teams anywhere.
         </p>
@@ -30,7 +32,7 @@ const ContactCTA = () => (
             <GitHubIcon className="h-4 w-4" /> GitHub
           </a>
         </div>
-      </Reveal>
+      </ScrollScene>
     </div>
   </section>
 );

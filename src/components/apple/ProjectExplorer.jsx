@@ -4,6 +4,9 @@ import { portfolioData } from '../../data/portfolio';
 import { projectFilters, projectMeta } from '../../data/showcase';
 import ProjectPanel from './ProjectPanel';
 import Reveal from './Reveal';
+import MaskedText from './motion/MaskedText';
+
+const MUTED = 'text-[var(--a-muted)]';
 
 const projects = portfolioData.projects.map((project, index) => ({
   project,
@@ -89,9 +92,10 @@ const ProjectExplorer = () => {
       <div className="mx-auto w-full max-w-[1280px] px-[22px]">
         <Reveal className="mb-12 text-center">
           <p className="a-eyebrow">Every project</p>
-          <h2 className="a-headline mx-auto mt-3 max-w-[18ch]">
-            All {projects.length} builds. <span className="text-[var(--a-muted)]">One place.</span>
-          </h2>
+          <MaskedText
+            className="a-headline mx-auto mt-3 max-w-[18ch]"
+            parts={[{ text: `All ${projects.length} builds.` }, { text: 'One place.', className: MUTED }]}
+          />
           <p className="mx-auto mt-5 max-w-[46ch] text-[15px] text-[var(--a-muted)]">
             <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#30d158] align-middle" /> Green means you
             can open it live right now.

@@ -4,6 +4,9 @@ import { portfolioData } from '../../data/portfolio';
 import { featuredWork, projectMeta } from '../../data/showcase';
 import BrowserFrame from './BrowserFrame';
 import Reveal from './Reveal';
+import MaskedText from './motion/MaskedText';
+
+const MUTED = 'text-[var(--a-muted)]';
 
 const projectsById = Object.fromEntries(portfolioData.projects.map((project) => [project.id, project]));
 
@@ -49,7 +52,7 @@ const WorkTile = ({ item, index }) => {
       style={{ '--spot': `${accent}1f`, '--edge': accent }}
     >
       <p className="a-eyebrow">{item.eyebrow}</p>
-      <h3 className="a-headline mx-auto mt-3 max-w-[18ch]">{project.title.split(' — ')[0]}</h3>
+      <MaskedText as="h3" className="a-headline mx-auto mt-3 max-w-[18ch]" parts={[{ text: project.title.split(' — ')[0] }]} />
       <p className="a-lede mx-auto mt-4 max-w-[30ch]">{item.headline}</p>
 
       <div className="mt-7 flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
@@ -91,9 +94,10 @@ const FeaturedWork = () => (
     <div className="a-shell">
       <Reveal className="mb-16 text-center md:mb-20">
         <p className="a-eyebrow">Selected work</p>
-        <h2 className="a-headline mx-auto mt-3 max-w-[16ch]">
-          Real products. <span className="text-[var(--a-muted)]">Live right now.</span>
-        </h2>
+        <MaskedText
+          className="a-headline mx-auto mt-3 max-w-[16ch]"
+          parts={[{ text: 'Real products.' }, { text: 'Live right now.', className: MUTED }]}
+        />
         <p className="mx-auto mt-5 max-w-[44ch] text-[15px] text-[var(--a-muted)]">
           Three flagships up close. Every other build is one scroll below.
         </p>
