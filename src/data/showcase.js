@@ -19,7 +19,7 @@ export const featuredWork = [
   {
     id: 'stripe-crm-dashboard',
     eyebrow: 'SaaS · Revenue intelligence',
-    headline: 'Stripe data turned into the team’s daily source of truth.',
+    headline: 'Stripe data turned into MRR, churn and at-risk accounts.',
     image: '/shots/stripe-crm-dashboard.jpg',
     urlLabel: 'helix · revenue dashboard',
   },
@@ -47,13 +47,15 @@ export const projectMeta = {
   interviewly: { tags: ['AI', 'Web'], accent: '#bf5af2', image: '/shots/interviewly.jpg', urlLabel: 'interviewly · ai interviewer' },
   'alsisar-haveli': { tags: ['Web'], accent: '#d6a77a', image: '/shots/alsisar-haveli.jpg', urlLabel: 'alsisar-haveli-demo.vercel.app' },
   'flowops-sdr': { tags: ['AI'], accent: '#30d158', image: '/shots/flowops-sdr.jpg', urlLabel: 'flowops · ai sales agent' },
+  briefcase: { tags: ['AI'], accent: '#64d2ff', image: '/shots/briefcase.jpg', urlLabel: 'briefcase · runs on 127.0.0.1' },
+  abharsh: { tags: ['Healthcare', 'Web'], accent: '#30d158', image: '/shots/abharsh.jpg', urlLabel: 'abharsh.com' },
 };
 
 export const capabilities = [
   {
     title: 'AI agents & LLMs',
-    proof: 'Claude-powered agents with guardrails, human approval and RAG that lifted search accuracy 40%.',
-    tags: ['Claude API', 'RAG', 'LangChain', 'Guardrails'],
+    proof: 'Agents with guardrails, human approval and source-grounded RAG.',
+    tags: ['LLM APIs', 'RAG', 'LangChain', 'Guardrails'],
     accent: '#bf5af2',
     wide: true,
   },
@@ -65,8 +67,8 @@ export const capabilities = [
   },
   {
     title: 'Fintech & risk ML',
-    proof: 'Credit scoring that cut loan defaults 20%. Sharpe, beta and VaR from live market data.',
-    tags: ['scikit-learn', 'TensorFlow'],
+    proof: 'Credit scoring with a four-stage funnel and fairness reports. Sharpe, beta and VaR from live market data.',
+    tags: ['scikit-learn', 'Flask'],
     accent: '#30d158',
   },
   {
@@ -90,7 +92,7 @@ export const capabilities = [
   },
   {
     title: 'Edge AI & hardware',
-    proof: 'An offline LLM on a Raspberry Pi 5, and a patented AI wearable.',
+    proof: 'An offline LLM on a Raspberry Pi 5, and a published design for AI smart glasses.',
     tags: ['Ollama', 'OpenCV'],
     accent: '#ff9f0a',
     wide: true,
@@ -117,6 +119,8 @@ export const industries = [
   'Interiors',
   'Climate risk',
   'Enterprise CRM',
+  'Legal',
+  'Diagnostics',
 ];
 
 export const credibility = [

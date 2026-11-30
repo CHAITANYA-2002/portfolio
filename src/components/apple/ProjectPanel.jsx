@@ -64,6 +64,11 @@ const ProjectPanel = ({ project, meta, index }) => (
             Open live <span aria-hidden="true">↗</span>
           </a>
         )}
+        {project.tourUrl && (
+          <a href={project.tourUrl} target="_blank" rel="noreferrer" className="a-btn min-h-[38px] px-4 text-[15px]">
+            Product tour <span aria-hidden="true">↗</span>
+          </a>
+        )}
         {project.repoUrl && (
           <a href={project.repoUrl} target="_blank" rel="noreferrer" className="a-btn a-btn-ghost min-h-[38px] px-4 text-[15px]">
             Code &amp; write-up <span aria-hidden="true">↗</span>

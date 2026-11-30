@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Briefcase — private AI document review for Indian lawyers</title>
+<meta name="description" content="Briefcase reviews contracts, pleadings, notices and judgments on the lawyer's own computer. Local AI, Indian-law checks, quotes tied to the exact words, tracked changes in the original Word file.">
+<meta property="og:title" content="Briefcase — private AI document review for Indian lawyers">
+<meta property="og:description" content="Local AI legal-document review. Nothing leaves the laptop.">
+<meta property="og:image" content="https://chaitanyakhurana.com/briefcase/shots/findings.jpg">
+<meta name="theme-color" content="#102a43">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23102a43'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='17' font-weight='700' fill='%23faf9f5' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/source-serif-4-latin-167ee9.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/work-sans-latin-cea7c2.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Source Serif 4"; font-weight: 400 700; font-display: swap; src: url(fonts/source-serif-4-latin-167ee9.woff2) format("woff2"); }
+@font-face { font-family: "Work Sans"; font-weight: 400 700; font-display: swap; src: url(fonts/work-sans-latin-cea7c2.woff2) format("woff2"); }
+@font-face { font-family: "DM Mono"; font-weight: 400; font-display: swap; src: url(fonts/dm-mono-latin-9ad76c.woff2) format("woff2"); }
+
+:root {
+  --ink: #102a43; --soft: #587087; --faint: #8a9bab; --paper: #faf9f5; --card: #fff;
+  --rule: #d9dcd7; --mist: #edf2ef; --green: #186b52; --green-bg: #e3f2eb;
+  --amber: #8e570d; --amber-bg: #fbf2df; --red: #a5382e; --red-bg: #faebe8;
+  --side-text: #c5d2dd;
+  --serif: "Source Serif 4", Georgia, serif;
+  --sans: "Work Sans", system-ui, sans-serif;
+  --mono: "DM Mono", ui-monospace, monospace;
+  --wrap: 1120px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+.wrap { width: min(var(--wrap), 100% - 40px); margin-inline: auto; }
+.mono { font: 400 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -.015em; margin: 0; }
+p { margin: 0; }
+
+/* Top bar */
+.top { position: sticky; top: 0; z-index: 10; background: rgba(250,249,245,.88); backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--rule); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 600 21px/1 var(--serif); }
+.mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--paper); font: 700 16px/1 var(--serif); }
+.top nav { display: flex; gap: 22px; font-size: 14px; }
+.top nav a { text-decoration: none; color: var(--soft); }
+.top nav a:hover { color: var(--ink); }
+@media (max-width: 720px) { .top nav .hide-sm { display: none; } }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 6px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); font: 600 15px/1 var(--sans); text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 8px 22px -10px rgba(16,42,67,.6); }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn:focus-visible, a:focus-visible { outline: 3px solid #ffe58a; outline-offset: 2px; }
+
+/* Hero */
+.hero { padding: 84px 0 56px; }
+.hero .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+.chip { font: 400 12px/1 var(--mono); padding: 7px 10px; border: 1px solid var(--rule); border-radius: 999px; background: var(--card); color: var(--soft); }
+.chip.ok { color: var(--green); background: var(--green-bg); border-color: transparent; }
+.hero h1 { font-size: clamp(40px, 6.2vw, 74px); line-height: 1.02; max-width: 15ch; }
+.hero h1 em { font-style: italic; font-weight: 500; color: var(--green); }
+.hero .lede { margin-top: 24px; max-width: 62ch; font-size: 19px; color: var(--soft); }
+.hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.honest { margin-top: 22px; font-size: 14px; color: var(--soft); max-width: 70ch; }
+
+/* App window */
+.window { border-radius: 12px; overflow: hidden; background: var(--card); border: 1px solid var(--rule); box-shadow: 0 1px 0 rgba(16,42,67,.04), 0 40px 80px -40px rgba(16,42,67,.45); }
+.window .bar { display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; background: #eef0ec; border-bottom: 1px solid var(--rule); }
+.window .dot { width: 10px; height: 10px; border-radius: 50%; background: #cfd4ce; }
+.window .addr { margin-left: 12px; font: 400 12px/1 var(--mono); color: var(--faint); }
+.window img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
+.hero-shot { margin-top: 60px; }
+.caption { margin-top: 12px; font-size: 14px; color: var(--soft); }
+
+/* Facts strip */
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin-top: 72px; }
+.facts div { padding: 26px 22px; border-right: 1px solid var(--rule); }
+.facts div:last-child { border-right: 0; }
+.facts b { display: block; font: 600 34px/1 var(--serif); letter-spacing: -.02em; }
+.facts span { display: block; margin-top: 8px; font-size: 14px; color: var(--soft); }
+@media (max-width: 820px) { .facts { grid-template-columns: repeat(2, 1fr); } .facts div:nth-child(2) { border-right: 0; } .facts div:nth-child(-n+2) { border-bottom: 1px solid var(--rule); } }
+
+/* Sections */
+section.block { padding: 104px 0 0; }
+.head { max-width: 760px; margin-bottom: 44px; }
+.head h2 { margin-top: 12px; font-size: clamp(30px, 4vw, 46px); line-height: 1.08; }
+.head p { margin-top: 16px; color: var(--soft); font-size: 18px; }
+
+.feature { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center; padding: 40px 0; }
+.feature + .feature { border-top: 1px solid var(--rule); }
+.feature.flip .copy { order: 2; }
+.feature h3 { font-size: 28px; line-height: 1.15; }
+.feature .copy p { margin-top: 14px; color: var(--soft); }
+.feature ul { margin: 18px 0 0; padding: 0; list-style: none; }
+.feature li { position: relative; padding-left: 20px; margin-top: 10px; font-size: 15.5px; }
+.feature li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; border-radius: 2px; background: var(--green); }
+@media (max-width: 900px) { .feature { grid-template-columns: 1fr; gap: 28px; } .feature.flip .copy { order: 0; } }
+
+/* Hard part */
+.hard { margin-top: 104px; background: var(--ink); color: var(--paper); }
+.hard .wrap { padding: 96px 0; }
+.hard .mono { color: var(--side-text); }
+.hard h2 { margin-top: 12px; font-size: clamp(30px, 4vw, 46px); line-height: 1.08; max-width: 22ch; }
+.hard .lead { margin-top: 18px; max-width: 64ch; color: var(--side-text); font-size: 18px; }
+.guards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; margin-top: 48px; background: rgba(197,210,221,.18); border: 1px solid rgba(197,210,221,.18); border-radius: 10px; overflow: hidden; }
+.guards div { padding: 26px; background: var(--ink); }
+.guards .bad { font: 400 13px/1.5 var(--mono); color: #f1b3aa; }
+.guards .fix { margin-top: 10px; font-size: 15.5px; color: var(--paper); }
+@media (max-width: 760px) { .guards { grid-template-columns: 1fr; } }
+
+/* Grid of capabilities */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.card { padding: 24px; border: 1px solid var(--rule); border-radius: 10px; background: var(--card); }
+.card h3 { font-size: 20px; }
+.card p { margin-top: 8px; font-size: 15px; color: var(--soft); }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+
+/* Privacy + stack */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.split .card ul { margin: 14px 0 0; padding-left: 18px; color: var(--soft); font-size: 15px; }
+.split .card li { margin-top: 6px; }
+.stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+@media (max-width: 760px) { .split { grid-template-columns: 1fr; } }
+
+/* Close */
+.close { padding: 112px 0 96px; text-align: center; }
+.close h2 { font-size: clamp(32px, 4.6vw, 54px); line-height: 1.05; max-width: 18ch; margin-inline: auto; }
+.close p { margin: 18px auto 0; max-width: 56ch; color: var(--soft); }
+.close .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+footer { border-top: 1px solid var(--rule); padding: 26px 0 40px; font-size: 14px; color: var(--soft); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+/* Reveal */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+.reveal.in { opacity: 1; transform: none; }
+.no-js .reveal { opacity: 1; transform: none; }
+</style>
+</head>
+<body class="no-js">
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Briefcase, back to top"><span class="mark" aria-hidden="true">B</span>briefcase</a>
+    <nav aria-label="Page">
+      <a class="hide-sm" href="#review">Review</a>
+      <a class="hide-sm" href="#honest">How it stays honest</a>
+      <a class="hide-sm" href="#privacy">Privacy</a>
+      <a href="https://chaitanyakhurana.com/#projects">Portfolio</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="chips">
+        <span class="chip ok">● Runs fully offline</span>
+        <span class="chip">Windows desktop app · v4.0.0</span>
+        <span class="chip">Built for Indian law</span>
+      </div>
+      <h1>Legal review that <em>never leaves</em> the laptop.</h1>
+      <p class="lede">Briefcase reads a whole contract, plaint, notice, judgment, deed, affidavit or will on the lawyer's own computer. It flags risk from the client's side, checks it against the firm's playbook and Indian law, ties every point to the exact words in the document, and writes the lawyer's decisions back into their original Word file as tracked changes.</p>
+      <div class="ctas">
+        <a class="btn" href="https://cubictech.chaitanyakhurana.com/contact">Ask for a walkthrough</a>
+        <a class="btn ghost" href="#review">See how it works</a>
+      </div>
+      <p class="honest">There is no web demo on purpose: the AI runs on the lawyer's machine, so client documents never touch a server. Every screen on this page is the real app, captured from its built-in demo matter. The parties and facts in it are fictional.</p>
+
+      <figure class="window hero-shot reveal" style="margin-left:0;margin-right:0">
+        <div class="bar" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="addr">127.0.0.1 · Briefcase</span></div>
+        <img src="shots/findings.jpg" width="1440" height="900" alt="Briefcase reviewing a master services agreement: counts of high and medium risks and Indian-law flags across the top, a list of findings on the left, and the agreement with the quoted clause highlighted on the right." fetchpriority="high">
+      </figure>
+      <p class="caption">A finished review of a services agreement. Each finding links to the highlighted clause it came from.</p>
+
+      <div class="facts reveal">
+        <div><b>0 bytes</b><span>of document text sent online</span></div>
+        <div><b>16</b><span>Indian-law contract rules, no AI involved</span></div>
+        <div><b>5,000</b><span>pages per PDF, resumable if it stops</span></div>
+        <div><b>199</b><span>automated tests run before every build</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="review">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="mono">What a lawyer gets</p>
+        <h2>The whole document, read the way a careful junior would.</h2>
+        <p>Not a chatbot over a PDF. A workspace that reviews, checks, drafts and exports, built around how Indian litigation and contract practice actually runs.</p>
+      </div>
+
+      <div class="feature reveal">
+        <div class="copy">
+          <h3>Findings you can check in one glance</h3>
+          <p>The document is split at clause boundaries and every part is reviewed in the background. A second pass asks the model whether each quote really supports its point.</p>
+          <ul>
+            <li>Every quote matched against the source: verified, close match, or not found.</li>
+            <li>Section and page numbers come from the document, never from the model.</li>
+            <li>Accept, dismiss, note or redraft from the keyboard. Dismissals teach future reviews.</li>
+          </ul>
+        </div>
+        <figure class="window" style="margin:0">
+          <div class="bar" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="addr">Findings</span></div>
+          <img src="shots/finding-detail.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="One finding opened: the risk, the quoted clause marked as verified, the Indian-law reference and a suggested redraft.">
+        </figure>
+      </div>
+
+      <div class="feature flip reveal">
+        <div class="copy">
+          <h3>Limitation, worked out like the Act says</h3>
+          <p>Pick the head and Briefcase computes the last day: the first day excluded under s.12(1), certified-copy time under s.12(2), and a Sunday or court holiday rolled to the next working day under s.4.</p>
+          <ul>
+            <li>Limitation Act articles, NI Act s.142, Consumer Protection Act s.69, Arbitration Act s.34(3).</li>
+            <li>Start dates suggested from the document itself.</li>
+            <li>One click adds the deadline to the matter and the lawyer's calendar.</li>
+          </ul>
+        </div>
+        <figure class="window" style="margin:0">
+          <div class="bar" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="addr">Limitation</span></div>
+          <img src="shots/limitation.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="Limitation calculator on a recovery plaint showing the article, the start date taken from the cause of action and the computed last date.">
+        </figure>
+      </div>
+
+      <div class="feature reveal">
+        <div class="copy">
+          <h3>Drafts only from the facts you give it</h3>
+          <p>s.138 demand notices, replies to legal notices, recovery notices, plaint skeletons, affidavits and client letters. Missing facts become blanks instead of guesses.</p>
+          <ul>
+            <li>Statutory checks run on the draft itself, such as 15 days from <em>receipt</em> for an s.138 demand.</li>
+            <li>Any name, date, amount or citation the lawyer did not supply is flagged.</li>
+            <li>Saved to the matter and exported to Word.</li>
+          </ul>
+        </div>
+        <figure class="window" style="margin:0">
+          <div class="bar" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="addr">Draft</span></div>
+          <img src="shots/draft.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="Drafting assistant with built-in templates on the left and the facts form for an s.138 demand notice on the right.">
+        </figure>
+      </div>
+
+      <div class="feature flip reveal">
+        <div class="copy">
+          <h3>A morning view across every matter</h3>
+          <p>Today shows overdue and upcoming deadlines and hearings, open high-risk findings, reviews still running, and documents waiting for a partner's sign-off.</p>
+          <ul>
+            <li>Reviews survive a closed tab or a restart and resume from the next part.</li>
+            <li>Full-text search across every matter, finding and note. Press / anywhere.</li>
+          </ul>
+        </div>
+        <figure class="window" style="margin:0">
+          <div class="bar" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="addr">Today</span></div>
+          <img src="shots/today.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="Today dashboard listing deadlines, open high-risk findings and review status across matters.">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="hard" id="honest">
+    <div class="wrap">
+      <p class="mono">The hard part</p>
+      <h2>A small model on a 4 GB laptop GPU, trusted with legal work.</h2>
+      <p class="lead">Briefcase was built and tuned on a GTX 1650 running a 4-billion-parameter model, because that is the kind of machine a lawyer's office actually has. Small models make specific, repeatable mistakes. Each one we saw in real runs is now caught by a plain, deterministic check rather than by hoping the model behaves.</p>
+      <div class="guards">
+        <div><p class="bad">Model wrote "15 days of the date of this notice"</p><p class="fix">The s.138 check requires 15 days from receipt and flags the draft.</p></div>
+        <div><p class="bad">Model invented a court or a case name in a brief</p><p class="fix">Every name, date and amount in a brief is matched to the source and marked ⚠ if it is not there.</p></div>
+        <div><p class="bad">Translation dropped an amount or garbled a statute name</p><p class="fix">Numbers are compared part by part, and statute names are held to a fixed glossary.</p></div>
+        <div><p class="bad">Model quoted the playbook instead of the contract</p><p class="fix">Quotes are grounded against the document text. Anything not found is shown as not found.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="mono">Everything else in v4</p>
+        <h2>The rest of a practice, in the same window.</h2>
+      </div>
+      <div class="grid reveal">
+        <div class="card"><h3>Instant checks</h3><p>IPC, CrPC and Evidence Act references mapped to BNS, BNSS and BSA for documents after 1 July 2024. Citation format and year checks. No AI.</p></div>
+        <div class="card"><h3>Tracked changes in the original</h3><p>For Word uploads, redrafts and comments are written into the client's own file. Numbering, styles and tables stay untouched.</p></div>
+        <div class="card"><h3>Versions and redlines</h3><p>Upload the next draft and see what happened to every earlier issue: still there, reworded or removed.</p></div>
+        <div class="card"><h3>Court bundles</h3><p>Pick and order documents, label annexures, and get one PDF with an index, page numbers on every page and bookmarks.</p></div>
+        <div class="card"><h3>Hindi ↔ English</h3><p>Whole-document translation in the background with number and statute-name checks, labelled machine translation for the lawyer to verify.</p></div>
+        <div class="card"><h3>Team mode</h3><p>Partners and associates, sign-in, an audit trail of who changed what, and partner review before anything goes out.</p></div>
+        <div class="card"><h3>Hearings and deadlines</h3><p>Notice, renewal, payment and cure periods pulled from documents, plus hearings, exported to the calendar.</p></div>
+        <div class="card"><h3>Time and billing</h3><p>Per-matter timers, hourly rates, sequential invoices in Word with a GST line: charged, reverse charge or none.</p></div>
+        <div class="card"><h3>Firm knowledge</h3><p>Playbooks with standard and fallback positions, a clause library, and Bare Acts indexed locally as related provisions.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="privacy">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="mono">Privacy and build</p>
+        <h2>Client confidentiality is the architecture, not a setting.</h2>
+      </div>
+      <div class="split reveal">
+        <div class="card">
+          <h3>How the data stays put</h3>
+          <ul>
+            <li>The server listens only on this computer and refuses other hosts and cross-site requests.</li>
+            <li>Optional encryption at rest: SQLCipher, AES-256, passphrase-derived key.</li>
+            <li>OCR runs through memory pipes, so no page images land in temp folders.</li>
+            <li>The two online extras, citation lookup and the speech-model download, are off until switched on, and never send document text.</li>
+            <li>An offline signed licence. Without one every feature still works; data is never locked.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>What it is built with</h3>
+          <div class="stack">
+            <span class="chip">Python · FastAPI</span><span class="chip">SQLite · SQLCipher · FTS5</span><span class="chip">Ollama · gemma3:4b</span><span class="chip">Tesseract OCR</span><span class="chip">Vanilla JS, no build step</span><span class="chip">python-docx · PDF tooling</span><span class="chip">PyInstaller installer</span>
+          </div>
+          <p style="margin-top:16px;color:var(--soft);font-size:15px">Speed on that GTX 1650: about two to three minutes per 7,000-character part with the self-check, around 20 seconds for a question about the document.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="wrap reveal">
+      <h2>Want to see it on your own documents?</h2>
+      <p>Briefcase is a private product, not open source. A walkthrough runs on a laptop with the demo matter or a document you bring.</p>
+      <div class="ctas">
+        <a class="btn" href="https://cubictech.chaitanyakhurana.com/contact">Ask for a walkthrough</a>
+        <a class="btn ghost" href="https://chaitanyakhurana.com/#projects">Back to all projects</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Briefcase is designed and built by Chaitanya Khurana.</span>
+    <span>Not legal advice. Every output is marked for the lawyer to verify.</span>
+  </div>
+</footer>
+
+<script>
+  document.body.classList.remove('no-js');
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach((el) => io.observe(el));
+  } else {
+    items.forEach((el) => el.classList.add('in'));
+  }
+</script>
+</body>
+</html>

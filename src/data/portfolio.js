@@ -19,24 +19,24 @@ export const portfolioData = {
     {
       id: "stripe-crm-dashboard",
       title: "Stripe Analytics + CRM Dashboard",
-      outcome: "Team's Daily Source of Truth",
+      outcome: "Revenue Health in One View",
       problem: "A SaaS team had no real-time view of revenue health — MRR, churn and trial conversion lived in spreadsheets updated by hand.",
-      impact: "Built a real-time subscription-analytics + CRM platform that became the team's daily source of truth, cutting reporting from hours to minutes.",
+      impact: "Built a subscription-analytics + CRM front end that turns Stripe-style data into MRR, churn and at-risk accounts. The public demo runs on a mock dataset.",
       approach: "Modeled raw Stripe data into MRR/ARR/churn/LTV/trial-conversion metrics, layered a multi-pipeline CRM, and automated a customer-health signal engine.",
       challenge: "Revenue truth is scattered across Stripe objects (subscriptions, invoices, charges, refunds) with currency pools and billing intervals that never reconcile cleanly. The system had to compute defensible MRR and churn while flagging at-risk accounts before a human noticed them.",
       results: [
-        { value: "hrs → mins", label: "Reporting time collapsed" },
         { value: "8 signals", label: "Auto customer-health flags" },
-        { value: "USD + INR", label: "Multi-currency revenue pools" }
+        { value: "USD + INR", label: "Multi-currency revenue pools" },
+        { value: "Mock data", label: "Demo runs with no backend" }
       ],
       highlights: [
-        "Computed MRR, ARR, churn, LTV, ARPU and trial-conversion from raw Stripe entities with currency-pool and billing-interval normalization — the team's daily source of truth.",
+        "Computed MRR, ARR, churn, LTV, ARPU and trial-conversion from Stripe-shaped entities with currency-pool and billing-interval normalization.",
         "Built an automated customer-health system detecting 8 risk signals (failed payments, trial expiries, cancellations) and auto-creating prioritized sales cases.",
         "Shipped a multi-pipeline CRM (signup, trial, win-back) with case journeys, activity timelines and AI next-step suggestions.",
         "Delivered a React + Vite + Tailwind front end with light/dark theming, deployed as a self-contained demo that runs entirely on mock data.",
-        "Backed by a Node + MySQL service layer with type-safe queries and webhook-driven sync."
+        "Wrote typed API clients for a real back end; the demo swaps in an in-memory mock layer, so every page runs unchanged on sample data."
       ],
-      techStack: ["React", "TypeScript", "Vite", "Node.js", "MySQL", "Stripe API", "Tailwind CSS"],
+      techStack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Axios", "Stripe data model"],
       hardSkills: ["Revenue Analytics", "CRM Systems", "Data Modeling", "Dashboarding"],
       softSkills: ["Product Strategy", "Stakeholder Reporting", "SaaS Domain Knowledge"],
       liveUrl: "https://chaitanya-2002.github.io/client-work/helix/",
@@ -47,20 +47,20 @@ export const portfolioData = {
       title: "LLM Lifecycle Email Agent",
       outcome: "Signup → Trial → Win-back",
       problem: "Lifecycle emails were manual and inconsistent — and letting an LLM write them risked hallucinated offers or unreviewed sends.",
-      impact: "Shipped an AI email agent on the Anthropic Claude API that drafts lifecycle messages behind truth-only guardrails and one-click human approval.",
+      impact: "Designed a lifecycle email agent for a lender — drafts behind truth-only guardrails and one-click human approval — and built it as an interactive client demo on sample borrower data.",
       approach: "Designed stage-specific reusable prompt templates, a grounding/guardrail layer, and a human-in-the-loop review step before any send.",
       challenge: "An autonomous email agent is one hallucinated promise away from a compliance incident. The hard part was letting the model write freely while a deterministic gate guaranteed every claim was grounded and a human approved each send.",
       results: [
         { value: "3 stages", label: "Signup, trial, win-back" },
         { value: "Human-gated", label: "Review before every send" },
-        { value: "Claude API", label: "Anthropic-powered drafting" }
+        { value: "1 HTML file", label: "Demo with no backend" }
       ],
       highlights: [
-        "Built signup → trial → win-back flows on the Anthropic / Claude API with stage-specific, reusable prompt templates.",
-        "Added a grounding layer and hallucination guardrails so drafts only reference real account data, with one-click human review before send.",
-        "Packaged client-facing demos (a finance lifecycle agent and an outbound SDR agent) behind multi-check compliance and deliverability gates, deployed to GitHub Pages."
+        "Mapped signup → trial → win-back flows, with stage-specific, reusable prompt templates.",
+        "Designed grounding rules and hallucination guardrails so drafts only reference real account data, with one-click human review before send.",
+        "Packaged it as a single-file client demo with compliance and deliverability checks, plus a Node script that audits the demo's data for consistency, deployed to GitHub Pages."
       ],
-      techStack: ["Anthropic Claude API", "Python", "Node.js", "Prompt Engineering", "REST API"],
+      techStack: ["HTML", "JavaScript", "Node.js", "Prompt Engineering"],
       hardSkills: ["LLM Orchestration", "Prompt Engineering", "Guardrail Design", "Agent Design"],
       softSkills: ["Lifecycle Marketing", "Compliance Awareness", "Human-in-the-loop Design"],
       liveUrl: "https://chaitanya-2002.github.io/client-work/finance-email-agent-demo/client-demo.html",
@@ -69,22 +69,22 @@ export const portfolioData = {
     {
       id: "rag-knowledge-base",
       title: "RAG Knowledge-Base & Semantic Search",
-      outcome: "+40% Search Accuracy",
+      outcome: "Source-Grounded Answers",
       problem: "Product LLM features returned generic, ungrounded answers and couldn't cite where the information came from.",
-      impact: "Architected a retrieval-augmented generation layer that grounds answers in source documents and lifted semantic search accuracy 40%.",
+      impact: "Architected a retrieval-augmented generation layer that grounds answers in source documents and cites where each answer came from.",
       approach: "Designed document ingestion, chunking and vector embeddings, then a prompt-construction and grounding layer over the retriever.",
       challenge: "Naive RAG retrieves plausible-but-wrong chunks and the LLM confidently runs with them. Source-grounded answers meant tuning chunking, embeddings and the grounding prompt so retrieval precision actually mapped to answer quality.",
       results: [
-        { value: "+40%", label: "Semantic search accuracy" },
-        { value: "+25%", label: "User engagement" },
-        { value: "Source-cited", label: "Grounded answers" }
+        { value: "Source-cited", label: "Grounded answers" },
+        { value: "Eval set", label: "Retrieval tuned against it" },
+        { value: "FAISS", label: "Vector search" }
       ],
       highlights: [
         "Built a document ingestion → chunking → vector embedding pipeline for semantic search over a product knowledge base.",
         "Designed the prompt-construction and grounding layer that cut hallucinations and returned source-grounded answers across the product's LLM features.",
-        "Tuned retrieval (chunk size, top-k, similarity) against an eval set — lifting semantic search accuracy 40% and user engagement 25%."
+        "Tuned retrieval (chunk size, top-k, similarity) against an eval set so retrieval precision carried through to answer quality."
       ],
-      techStack: ["Python", "LangChain", "Embeddings", "Vector Search", "FAISS", "Anthropic Claude API"],
+      techStack: ["Python", "LangChain", "Embeddings", "Vector Search", "FAISS"],
       hardSkills: ["RAG Pipelines", "Semantic Search", "Embeddings", "LLM Evaluation"],
       softSkills: ["Technical Discovery", "Quality Benchmarking", "Iterative Tuning"]
     },
@@ -142,24 +142,24 @@ export const portfolioData = {
     {
       id: "loan-app",
       title: "CreditLens — ML Credit Scoring & Loan App",
-      outcome: "20% Default Reduction",
+      outcome: "Credit Decisioning, End to End",
       problem: "Loan evaluation needed a clearer application flow and smarter risk signals before approval decisions.",
-      impact: "Built a loan workflow with ML-assisted credit scoring that reduced default rates by 20%.",
+      impact: "Built a loan-decisioning app with ML credit scoring, a four-stage eligibility funnel and fairness reporting. All data is synthetic; in a simulated comparison the model's approved pool defaulted 53.7% less than rule-based decisioning.",
       approach: "Designed borrower intake, eligibility checks, scoring logic, and dashboards for decision visibility.",
       challenge: "Traditional rule-based credit models failed to capture non-linear risk patterns in borrower data. The system needed to flag high-risk applicants without over-rejecting borderline-safe profiles — a precision-recall balancing act with real financial consequences.",
       results: [
-        { value: "20%", label: "Reduction in loan defaults" },
-        { value: "87%", label: "Model precision on risk flags" },
-        { value: "5 mins", label: "Avg. loan decision time" }
+        { value: "0.886", label: "Test-set precision on risk flags" },
+        { value: "53.7%", label: "Fewer defaults, simulated" },
+        { value: "100%", label: "Synthetic data" }
       ],
       highlights: [
-        "Trained a gradient-boosted classifier on 15+ borrower features (income, tenure, debt ratio, repayment history) with SMOTE oversampling to handle class imbalance in default data.",
-        "Designed a multi-stage eligibility funnel: document verification → income validation → risk score → officer review, with each stage producing a structured audit log.",
-        "Built Flask API endpoints serving score predictions in real-time; integrated into a Power BI dashboard that surfaces approval confidence, risk band, and model reasoning for loan officers.",
-        "Validated model fairness across borrower segments using group-level precision/recall analysis — ensuring the system didn't disproportionately reject profiles from specific income bands.",
-        "Deployed the scoring service behind a rate-limited Flask API with input validation and error codes, making it callable by both the loan officer dashboard and a future mobile app layer."
+        "Trained a gradient-boosted classifier on 18 borrower features (income, tenure, debt ratio, repayment history) with SMOTE oversampling on the training fold to handle class imbalance.",
+        "Designed a four-stage eligibility funnel ending in officer review, where every stage transition writes one append-only audit row.",
+        "Built Flask endpoints for real-time scoring that return probability, risk band and the top five reasons, shown on a loan-officer dashboard (vanilla JS + Chart.js).",
+        "Reported precision and recall by income band, a band used only for fairness analysis and never as a model feature.",
+        "Rate-limited the scoring API with per-field validation errors, and made the synthetic dataset and model retrain reproducible from a seed."
       ],
-      techStack: ["Python", "TensorFlow", "scikit-learn", "SQL", "Flask", "Pandas", "NumPy"],
+      techStack: ["Python", "scikit-learn", "imbalanced-learn", "Flask", "SQLite", "Pandas", "Chart.js"],
       hardSkills: ["Predictive Modeling", "Risk Scoring", "Data Engineering", "Dashboarding"],
       softSkills: ["Product Strategy", "Fintech Domain Knowledge", "User Experience Design"],
       repoUrl: "https://github.com/CHAITANYA-2002/credit-decision-engine",
@@ -174,12 +174,12 @@ export const portfolioData = {
       approach: "Combined Python services, prompt flows, and hardware-constrained deployment with a local LLM backend.",
       challenge: "Running a capable LLM on a Raspberry Pi 5's 8GB RAM with acceptable latency required aggressive model selection, 4-bit quantization, and a lean orchestration layer — with no GPU and no cloud fallback.",
       results: [
-        { value: "<3s", label: "Response latency on-device" },
+        { value: "Pi 5", label: "8 GB RAM, no GPU" },
         { value: "4-bit", label: "Quantization for RAM fit" },
         { value: "100%", label: "Offline — zero cloud calls" }
       ],
       highlights: [
-        "Selected Mistral 7B Q4_K_M via Ollama after benchmarking 4 models on Pi 5 hardware; it was the only model hitting the sub-3s p95 latency target with coherent multi-turn output.",
+        "Compared several 4-bit quantized models through Ollama on the Pi 5 and picked the one that balanced speed and coherent multi-turn answers on that hardware.",
         "Built a LangChain orchestration layer with a conversation memory buffer — handles context windowing to stay within the 4096 token limit without truncating critical history.",
         "Exposed the assistant via a lightweight Flask API with a local React UI; packaged as a systemd service so it auto-starts on boot and recovers from crashes without manual intervention.",
         "Implemented a custom prompt template that enforces persona, response length limits, and fallback behavior — preventing the model from hallucinating capabilities or looping on ambiguous queries.",
@@ -191,25 +191,25 @@ export const portfolioData = {
     },
     {
       id: "healthcare-bi-admin",
-      title: "Healthcare Admin & BI Dashboard",
-      outcome: "Unified Ops & Intelligence Platform",
-      problem: "A healthcare firm needed admin workflows and leadership dashboards consolidated into one operational view.",
-      impact: "Designed an admin system with BI dashboards that improved reporting cycles and leadership decision speed.",
-      approach: "Mapped user roles, operational data views, KPI modules, and reporting screens for healthcare stakeholders.",
-      challenge: "Healthcare data is siloed by department (ops, finance, clinical) and locked in incompatible schemas. Unifying it into a single BI layer without breaking HIPAA-adjacent privacy boundaries required careful ETL design and role-based data scoping.",
+      title: "VitalView — Healthcare Equipment Ops & BI",
+      outcome: "Lead to Invoice, One Platform",
+      problem: "Companies that sell and service lab and diagnostic equipment for hospitals run sales, installed machines, service tickets, AMC renewals and invoices in separate silos, so renewals are missed and SLA breaches go unseen.",
+      impact: "Built an operating platform with four permission-scoped portals over one warehouse, covering the full equipment lifecycle from lead to payment. Every record in the demo is synthetic.",
+      approach: "Modelled the lifecycle as server-enforced workflows behind role-based access, then layered decision-focused analytics and an ETL pipeline on top.",
+      challenge: "Hospitals, OEM partners and the supplier's own staff share one system but must each see only their own data. The API, not the screen, had to be the boundary: row-level scope per portal, state machines that refuse illegal moves, and an audit trail on every write.",
       results: [
-        { value: "5 KPIs", label: "Automated in Power BI" },
-        { value: "30%", label: "Faster leadership reporting" },
-        { value: "3 roles", label: "Ops / Finance / Clinical" }
+        { value: "4 portals", label: "Employee, hospital, OEM, admin" },
+        { value: "~35", label: "Granular permission codes" },
+        { value: "19 tests", label: "API, authorization, workflows" }
       ],
       highlights: [
-        "Designed a unified SQL data model that joins patient intake, billing, and staff scheduling tables — using surrogate keys to anonymize patient identifiers before they reach the BI layer.",
-        "Built 5 KPI modules (bed occupancy, avg. discharge time, billing cycle length, staff utilization, and cost-per-patient) with Power BI calculated measures and auto-refresh on a 4-hour schedule.",
-        "Created role-scoped dashboard views: operations sees workflow bottlenecks, finance sees billing health, leadership sees org-wide performance — same data model, different access layers.",
-        "Wrote a Python ETL pipeline that normalizes inconsistent date formats, fills missing values using department-level medians, and flags anomalous records for manual review before they enter the BI layer.",
-        "Documented the entire data dictionary and KPI calculation logic in Confluence, enabling the client's internal team to own and extend the dashboards without depending on external support."
+        "Built auth and RBAC with PBKDF2 credentials, signed expiring tokens, login lockout and per-user permission overrides; hospital users see only their own machines, tickets and invoices.",
+        "Made orders and service tickets server-side state machines: illegal transitions return 409 with the allowed moves, and engineers can resolve but never close their own tickets.",
+        "Kept finance consistent: paid invoices are immutable, cancelled orders refuse payment, AR aging is derived from due dates, and every payment writes a ledger row.",
+        "Wrote a Python ETL that parses four date formats, imputes missing values with department medians, quarantines anomalies and anonymizes identifiers with salted surrogate keys.",
+        "Ships as a SQLite demo with static snapshots on GitHub Pages; the PostgreSQL design (80 OLTP tables plus a 20-table star schema) is checked in and validated by CI."
       ],
-      techStack: ["Power BI", "SQL", "Python", "FastAPI", "React", "PostgreSQL", "Figma", "REST APIs", "Excel"],
+      techStack: ["Python", "FastAPI", "Pydantic", "React", "Vite", "Recharts", "SQLite", "PostgreSQL", "pandas", "Docker"],
       hardSkills: ["Business Intelligence", "KPI Modeling", "Data Visualization", "ETL Process"],
       softSkills: ["Stakeholder Management", "Requirement Analysis", "Operational Workflow Design"],
       liveUrl: "https://chaitanya-2002.github.io/client-work/healthcare/"
@@ -437,6 +437,56 @@ export const portfolioData = {
       hardSkills: ["Agent Design", "Simulation", "Email Deliverability", "Classification"],
       softSkills: ["B2B Sales", "Compliance Awareness", "Go-to-market"],
       liveUrl: "https://chaitanya-2002.github.io/client-work/sdr-email-agent-demo/sdr-client-demo.html"
+    },
+    {
+      id: "briefcase",
+      title: "Briefcase — Private AI Legal Review",
+      outcome: "Legal Review That Never Leaves the Laptop",
+      problem: "Indian lawyers cannot paste client contracts and pleadings into a cloud chatbot, yet reading every clause by hand is slow and easy to get wrong.",
+      impact: "Built a desktop app that reviews whole contracts, plaints, notices, judgments, deeds, affidavits and wills on the lawyer's own computer, ties every point to the exact words, and writes the lawyer's decisions back into their original Word file as tracked changes.",
+      approach: "A local model (gemma3:4b through Ollama) reviews the document part by part in the background, while deterministic checks for Indian law, limitation and quotes run without AI and keep the model honest.",
+      challenge: "A 4-billion-parameter model on a 4 GB laptop GPU makes specific, repeatable mistakes: invented case names, wrong notice periods, quotes that are not in the document. Each one seen in real runs is now caught by a plain rule, not by hoping the model behaves.",
+      results: [
+        { value: "0 bytes", label: "Of document text sent online" },
+        { value: "16 rules", label: "Indian-law contract checks, no AI" },
+        { value: "199 tests", label: "Run before every desktop build" }
+      ],
+      highlights: [
+        "Every quote matched against the source as verified, close match or not found; a second AI pass marks weak points as doubtful.",
+        "Indian-law checks with no AI: s.27 non-competes, unilateral arbitrators, s.138 notice periods, IPC to BNS mapping after 1 July 2024.",
+        "Limitation calculator that follows ss.4 and 12 of the Limitation Act, with court holidays and calendar export.",
+        "Drafting from the lawyer's facts only, court bundles with an index and page numbers, and Hindi ↔ English translation with number checks.",
+        "Team mode with partner review and an audit trail, optional AES-256 encryption at rest, and a per-user Windows installer."
+      ],
+      techStack: ["Python", "FastAPI", "SQLite / SQLCipher", "Ollama", "Tesseract OCR", "Vanilla JS"],
+      hardSkills: ["Local LLMs", "Legal Tech", "Guardrail Design", "Desktop Packaging"],
+      softSkills: ["Domain Research", "Privacy by Design", "Product Ownership"],
+      tourUrl: "https://chaitanyakhurana.com/briefcase/"
+    },
+    {
+      id: "abharsh",
+      title: "ABHARSH — Lab Website & Management Software",
+      outcome: "From Testing Machine to Report, One Portal",
+      problem: "A pathology lab runs several blood-testing machines for human and animal samples, and many people need the results: hospitals that send samples, lab staff, the labs themselves, admins, the owner and patients.",
+      impact: "Built ABHARSH Healthcare's public website and the lab management software behind it: results come from the testing machines into the software, reports are made there, and every role signs in to the same portal.",
+      approach: "One Django platform for the website and the software, with role-based sign-in so hospitals, employees, labs, admins and the owner each see only their part of the work, and patients get their own portal.",
+      challenge: "Every analyser sends results its own way, and human and veterinary samples need their own reports. All of it had to land in one system that each role can trust.",
+      results: [
+        { value: "Human + vet", label: "Blood-test reports for both" },
+        { value: "5 roles", label: "Hospital, employee, lab, admin, owner" },
+        { value: "Live", label: "Website, patient and hospital portals" }
+      ],
+      highlights: [
+        "Results flow from the lab's blood-testing machines into the software, ready for reporting.",
+        "Reports for human and animal blood tests from the same system.",
+        "Separate sign-in for hospitals, employees, labs, admins and the owner.",
+        "Patient portal: sign in, create an account, or fetch results with a receipt number.",
+        "Public website with services, health packages, labs, team, careers and enquiries."
+      ],
+      techStack: ["Django", "Python", "Role-based Portals"],
+      hardSkills: ["Lab Systems", "Instrument Data", "Role-based Access", "Healthcare Web"],
+      softSkills: ["Client Delivery", "Operational Design", "Stakeholder Management"],
+      liveUrl: "https://www.abharsh.com"
     }
   ],
 
@@ -569,7 +619,7 @@ export const portfolioData = {
       techStack: ["Python", "OpenCV", "Embedded C"],
       hardSkills: ["Computer Vision", "Retinal Analysis", "Biomedical Engineering", "Edge AI"],
       softSkills: ["Intellectual Property Drafting", "Product Innovation", "R&D Leadership"],
-      description: "Co-inventor of a registered design patent officially accepted and published in the Indian Patent Journal. The innovation applies AI-driven computer vision on an embedded wearable system to monitor and flag retinal stress indicators in real time."
+      description: "Co-inventor on a design application published in the Indian Patent Journal for AI-based smart glasses that flag retinal stress. A design registration protects the product's shape and appearance, not the AI method inside it."
     }
   ],
   certifications: [
