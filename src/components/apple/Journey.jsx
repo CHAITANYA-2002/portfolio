@@ -71,7 +71,7 @@ const Journey = () => {
             Engineer. Data scientist. <span className="text-[var(--a-muted)]">Product builder.</span>
           </h2>
           <p className="mx-auto mt-5 max-w-[46ch] text-[15px] text-[var(--a-muted)]">
-            {roles.length} roles since 2022 — from an Azure internship at Microsoft to running my own product work.
+            {roles.length} roles since 2021 — from a C++ internship at STPI and Azure at Microsoft to running my own product work.
           </p>
         </Reveal>
 

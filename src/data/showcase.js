@@ -86,7 +86,7 @@ export const capabilities = [
   },
   {
     title: 'Cloud & DevOps',
-    proof: 'Azure at Microsoft, CI/CD redesign that cut deploy time 15%.',
+    proof: 'Azure at Microsoft, where CI/CD tuning cut deploy time 15%.',
     tags: ['Azure', 'AWS', 'Docker'],
     accent: '#5ac8fa',
   },
@@ -99,7 +99,7 @@ export const capabilities = [
   },
   {
     title: 'Quality & release',
-    proof: '95% of issues caught before launch across 8+ CRM releases.',
+    proof: '95% pre-launch defect resolution and zero post-deployment issues on Salesforce CRM releases.',
     tags: ['Selenium', 'Jira'],
     accent: '#64d2ff',
     wide: true,
@@ -124,11 +124,11 @@ export const industries = [
 ];
 
 export const credibility = [
-  { name: 'Microsoft', vendor: 'microsoft', note: 'Azure Cloud Intern · 2 certifications' },
+  { name: 'Microsoft', vendor: 'microsoft', note: 'Azure Developer Intern · 2 certifications' },
   { name: 'Amazon Web Services', vendor: 'aws', note: 'AWS certification' },
   { name: 'Databricks', vendor: 'databricks', note: '2 certifications' },
   { name: 'Oracle', vendor: 'oracle', note: '2 OCI certifications' },
   { name: 'IEEE', vendor: 'ieee', note: 'Peer-reviewed conference paper' },
-  { name: 'Celebal Technologies', vendor: 'celebal', note: 'Cloud Developer Intern' },
-  { name: 'Cyntexa', vendor: 'cyntexa', note: 'QA Engineer' },
+  { name: 'Celebal Technologies', vendor: 'celebal', note: 'Cloud SDE Intern' },
+  { name: 'Cyntexa', vendor: 'cyntexa', note: 'Salesforce QA Intern' },
 ];

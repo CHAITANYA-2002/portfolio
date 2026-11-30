@@ -492,73 +492,95 @@ export const portfolioData = {
 
   experience: [
     {
-      role: "Product Manager & AI Developer",
+      role: "AI Developer & Technical Product Manager",
       company: "Self-Employed (Freelance)",
       duration: "Jul 2024 – Present",
-      summary: "End-to-end AI product delivery across independent engagements.",
+      summary: "AI products, agentic workflows and data platforms, from concept to deployment.",
       bullets: [
-        "Shipped 3 AI products end-to-end within 6 weeks per engagement.",
-        "Reduced manual reporting time by 30% through intelligent automation.",
-        "Improved semantic search accuracy by 40% and engagement by 25% using RAG."
+        "Led product strategy, PRDs, workflow design and solution architecture for an AI revenue-operations and customer-intelligence platform.",
+        "Architected a RAG knowledge base (BM25 retrieval, chunking, metadata tagging) and designed support, lifecycle-email, customer-risk and response-quality agents.",
+        "Built a subscription analytics dashboard on Stripe APIs and webhooks tracking MRR, ARR, churn, LTV, ARPU, trial conversion and customer health.",
+        "Product manager and lead engineer on a P2P lending platform: XGBoost credit scoring, SQL pipelines and dashboards, cutting loan defaults 20% and approval cycles 35%.",
+        "Built an offline RAG chatbot on a Raspberry Pi 5 with LangChain and FAISS for low-connectivity healthcare settings, improving semantic response accuracy 40%.",
+        "Re-architected a healthcare employee and lab data system in Python and Flask (scalability up 40%, manual HR work down 35%), and built reusable NLP pipelines with BERT and LSTM."
       ],
-      techStack: ["Python", "LangChain", "OpenAI", "Flask", "Power BI", "Raspberry Pi"],
-      hardSkills: ["RAG Pipelines", "Prompt Engineering", "CI/CD", "Computer Vision", "Embedded Systems"],
-      softSkills: ["Product Roadmapping", "Client Management", "Agile Leadership", "Requirement Engineering"]
+      techStack: ["Python", "LangChain", "FAISS", "XGBoost", "Stripe API", "Flask", "Power BI", "Raspberry Pi"],
+      hardSkills: ["RAG Pipelines", "Agent Design", "Credit Scoring", "SaaS Analytics", "NLP"],
+      softSkills: ["Product Strategy", "PRD Writing", "Stakeholder Management", "Solution Architecture"]
     },
     {
-      role: "QA Engineer — Release & Product Quality",
+      role: "Salesforce Quality Assurance Intern",
       company: "Cyntexa",
       duration: "Feb 2024 – Jul 2024",
-      summary: "Full QA ownership across CRM product releases.",
+      summary: "Owned the QA lifecycle for Salesforce CRM releases, working directly with Product Owners.",
       bullets: [
-        "Achieved 95% pre-launch issue resolution across CRM releases.",
-        "Delivered 8+ feature releases with complete QA ownership.",
-        "Translated client feedback into 12 shipped product enhancements."
+        "Maintained 95% pre-launch defect resolution with zero post-deployment issues.",
+        "Tested Sales Cloud, Service Cloud, Experience Cloud and CPQ: functional, regression, API and performance testing inside Agile sprints.",
+        "Built Postman API collections and Selenium automation to catch issues before production.",
+        "Led UAT sessions and feature demos with clients, turning feedback into 12 backlog items shipped across 2 sprints.",
+        "Improved on-time release delivery 20% through tighter alignment between QA, engineering and product."
       ],
-      techStack: ["Salesforce", "Selenium", "JIRA", "Confluence", "Jenkins"],
-      hardSkills: ["Test Automation", "CRM Lifecycle", "Regression Testing", "Performance Testing"],
-      softSkills: ["Cross-functional Collaboration", "Stakeholder Communication", "Process Documentation"]
+      techStack: ["Salesforce", "Selenium", "Postman", "JIRA", "Agile"],
+      hardSkills: ["Test Automation", "API Testing", "Regression Testing", "UAT"],
+      softSkills: ["Acceptance Criteria", "Client Demos", "Cross-functional Collaboration"]
     },
     {
-      role: "Data Scientist — Applied AI & Analytics",
+      role: "Data Scientist",
       company: "Aru Technologies",
       duration: "Aug 2023 – Jan 2024",
-      summary: "ML-driven analytics for financial risk and executive reporting.",
+      summary: "Credit risk scoring and BI that leadership tracked every week.",
       bullets: [
-        "Reduced loan default rates by 20% using a ML-based credit scoring system.",
-        "Built an executive dashboard tracking 5 company-wide KPIs.",
-        "Enabled weekly data-driven decision-making across leadership."
+        "Built and deployed a credit risk scoring engine (XGBoost, Random Forest) into production lending decisions, reducing borrower default rates 20%.",
+        "Designed automated ETL pipelines consolidating KYC, financial history and repayment data from multiple sources.",
+        "Built Power BI dashboards for credit trends, customer segmentation and portfolio performance, used in weekly leadership reviews.",
+        "Wrote monitoring for model accuracy, feature importance and data drift over time.",
+        "Delivered a fleet sustainability dashboard combining telematics from multiple vendors to track efficiency and emissions."
       ],
-      techStack: ["Python", "TensorFlow", "SQL", "Power BI", "Excel"],
-      hardSkills: ["Predictive Modeling", "Feature Engineering", "EDA", "Statistical Analysis"],
-      softSkills: ["Data Storytelling", "Business Analysis", "Executive Presentation"]
+      techStack: ["Python", "XGBoost", "scikit-learn", "SQL", "MySQL", "Power BI"],
+      hardSkills: ["Predictive Modeling", "ETL Pipelines", "Model Monitoring", "Dashboarding"],
+      softSkills: ["Data Storytelling", "Business Analysis", "Executive Reporting"]
     },
     {
-      role: "Cloud Developer Intern",
+      role: "Cloud SDE Intern",
       company: "Celebal Technologies",
       duration: "May 2023 – Jul 2023",
-      summary: "Full-stack cloud infrastructure and microservices development.",
+      summary: "A MERN inventory system with microservices and real-time sync.",
       bullets: [
-        "Built a MERN + Azure microservices system end-to-end.",
-        "Improved backend API performance by 22% through optimization.",
-        "Resolved critical integration blockers ahead of production deadline."
+        "Built a MERN-stack inventory management system (MongoDB, React, Node.js) with microservices and real-time sync, improving backend performance 22%.",
+        "Designed modular REST APIs alongside senior developers.",
+        "Worked with CI/CD pipelines, Git workflows and Docker in production."
       ],
-      techStack: ["Node.js", "React", "Azure", "Docker", "MERN"],
-      hardSkills: ["API Design", "Microservices", "Cloud Migration", "Backend CI/CD"],
-      softSkills: ["Agile Development", "Technical Problem Solving", "System Architecture"]
+      techStack: ["MongoDB", "React", "Node.js", "Docker", "REST APIs"],
+      hardSkills: ["API Design", "Microservices", "Containerization"],
+      softSkills: ["Agile Development", "Technical Problem Solving"]
     },
     {
-      role: "Azure Cloud Intern",
-      company: "Microsoft (Remote)",
+      role: "Azure Developer Intern",
+      company: "Microsoft",
       duration: "May 2022 – Aug 2022",
-      summary: "Cloud infrastructure and DevOps pipeline optimization.",
+      summary: "CI/CD, monitoring and cost control on Azure.",
       bullets: [
-        "Reduced deployment time by 15% through CI/CD pipeline redesign.",
-        "Authored incident retrospectives adopted as team-wide standard."
+        "Cut deployment time 15% by optimizing CI/CD pipelines with GitHub Actions.",
+        "Tuned application performance with Azure Monitor and Application Insights.",
+        "Built and deployed a web app on Azure App Services and Storage Accounts.",
+        "Learned SLA compliance and cost optimization through real-time performance tracking."
       ],
-      techStack: ["Azure DevOps", "GitHub Actions", "Azure Functions"],
-      hardSkills: ["Pipeline Optimization", "Cloud Computing Foundations", "DevOps Automation"],
-      softSkills: ["Technical Research", "Standardization", "Collaborative Problem Solving"]
+      techStack: ["Azure App Services", "Azure Monitor", "Application Insights", "GitHub Actions"],
+      hardSkills: ["CI/CD", "Cloud Monitoring", "Azure Deployment"],
+      softSkills: ["Technical Research", "Cost Awareness"]
+    },
+    {
+      role: "Software Development Intern",
+      company: "STPI (Software Technology Parks of India)",
+      duration: "Oct 2021",
+      summary: "Systems programming in C++.",
+      bullets: [
+        "Wrote a C++ file-handling program (create, read, write, append) that processed large datasets 70% faster through better data structures.",
+        "Built a CLI for the file operations, with error handling and fault tolerance."
+      ],
+      techStack: ["C++", "Linux", "Git"],
+      hardSkills: ["Data Structures", "File I/O", "Debugging"],
+      softSkills: ["Documentation", "Version Control"]
     }
   ],
 
