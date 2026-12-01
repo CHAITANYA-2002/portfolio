@@ -14,6 +14,7 @@ import Home from './pages/Home';
 // Secondary pages load on demand so the home page ships less JavaScript.
 const Contact = lazy(() => import('./pages/Contact'));
 const Experiments = lazy(() => import('./pages/Experiments'));
+const Work = lazy(() => import('./pages/Work'));
 
 import './styles/globals.css';
 import './styles/apple.css';
@@ -56,6 +57,7 @@ function App() {
                 <Route path="/" element={<Home />} />
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/experiments" element={<Experiments />} />
+                <Route path="/work/:id" element={<Work />} />
               </Routes>
             </Suspense>
           </main>

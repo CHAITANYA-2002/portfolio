@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { portfolioData } from '../../data/portfolio';
@@ -56,6 +57,9 @@ const WorkTile = ({ item, index }) => {
       <p className="a-lede mx-auto mt-4 max-w-[30ch]">{item.headline}</p>
 
       <div className="mt-7 flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
+        <Link to={`/work/${project.id}`} className="a-link">
+          Case study <span aria-hidden="true">›</span>
+        </Link>
         {project.liveUrl && (
           <a href={project.liveUrl} target="_blank" rel="noreferrer" className="a-link">
             Open live <span aria-hidden="true">↗</span>

@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import BrowserFrame from './BrowserFrame';
 
 const stagger = (index) => ({
@@ -8,7 +9,7 @@ const stagger = (index) => ({
 });
 
 // Stand-in visual for projects without a public screen: the outcome as a poster.
-const Poster = ({ project, accent }) => (
+export const Poster = ({ project, accent }) => (
   <div
     className="relative flex aspect-[16/10] flex-col justify-between overflow-hidden rounded-[14px] border border-white/10 p-7 md:p-9"
     style={{ background: `radial-gradient(120% 90% at 85% 0%, ${accent}38, transparent 55%), radial-gradient(90% 80% at 0% 100%, ${accent}1f, transparent 60%), #0c0c0e` }}
@@ -59,13 +60,16 @@ const ProjectPanel = ({ project, meta, index }) => (
         {project.title}
       </h3>
       <div className="flex flex-wrap gap-2">
+        <Link to={`/work/${project.id}`} className="a-btn min-h-[38px] px-4 text-[15px]">
+          Full case study <span aria-hidden="true">→</span>
+        </Link>
         {project.liveUrl && (
-          <a href={project.liveUrl} target="_blank" rel="noreferrer" className="a-btn min-h-[38px] px-4 text-[15px]">
+          <a href={project.liveUrl} target="_blank" rel="noreferrer" className="a-btn a-btn-ghost min-h-[38px] px-4 text-[15px]">
             Open live <span aria-hidden="true">↗</span>
           </a>
         )}
         {project.tourUrl && (
-          <a href={project.tourUrl} target="_blank" rel="noreferrer" className="a-btn min-h-[38px] px-4 text-[15px]">
+          <a href={project.tourUrl} target="_blank" rel="noreferrer" className="a-btn a-btn-ghost min-h-[38px] px-4 text-[15px]">
             Product tour <span aria-hidden="true">↗</span>
           </a>
         )}
