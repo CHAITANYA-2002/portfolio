@@ -84,6 +84,8 @@ const ProjectPanel = ({ project, meta, index }) => (
       </div>
     </motion.div>
 
+    {project.liveNote && <p className="mt-3 text-[13px] text-[var(--a-muted)]">{project.liveNote}</p>}
+
     <motion.div {...stagger(2)} className="mt-8">
       {meta.image ? (
         <BrowserFrame src={meta.image} alt={`${project.title} live screen`} url={meta.urlLabel} />
