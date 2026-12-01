@@ -356,16 +356,16 @@ export const portfolioData = {
       results: [
         { value: "30 packages", label: "Curated itineraries, plus a travel blog" },
         { value: "238 pages", label: "Pre-rendered so each one can rank" },
-        { value: "281 tests", label: "Run against a real Postgres" }
+        { value: "368 tests", label: "Run against a real Postgres" }
       ],
       highlights: [
         "Public site with 30 curated holiday packages, group departures with live seat counts, travel themes and a blog.",
         "AI trip planner (Gemini) that drafts a day-by-day itinerary in about two minutes, to edit, share or download.",
         "Booking with verified customer accounts; Razorpay checkout is built in and switches on with the client's payment account, until then checkout sends a booking request.",
         "Sales workspace and admin console with roles, so every enquiry has an owner.",
-        "Hardened through a full QA and security audit: 281 tests on real Postgres, a strict content security policy and a 288-page crawl with no errors."
+        "Hardened through a full QA and security audit: 368 tests on real Postgres, a strict content security policy and a 288-page crawl with no errors; it now runs on Cloudflare Workers."
       ],
-      techStack: ["React 19", "TypeScript", "Tailwind CSS", "Hono", "Drizzle", "PostgreSQL (Neon)", "Gemini", "Vercel"],
+      techStack: ["React 19", "TypeScript", "Tailwind CSS", "Hono", "Drizzle", "PostgreSQL (Neon)", "Gemini", "Cloudflare Workers"],
       hardSkills: ["Full-Stack Development", "AI Product Design", "SEO Architecture", "Payments"],
       softSkills: ["Product Strategy", "Travel Domain", "Sales Workflow Design"],
       liveUrl: "https://superfox-roam.superfoxroam.workers.dev"
