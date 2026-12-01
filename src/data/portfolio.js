@@ -368,7 +368,7 @@ export const portfolioData = {
       techStack: ["React 19", "TypeScript", "Tailwind CSS", "Hono", "Drizzle", "PostgreSQL (Neon)", "Gemini", "Vercel"],
       hardSkills: ["Full-Stack Development", "AI Product Design", "SEO Architecture", "Payments"],
       softSkills: ["Product Strategy", "Travel Domain", "Sales Workflow Design"],
-      liveUrl: "https://on-trip-holidays.vercel.app"
+      liveUrl: "https://superfox-roam.superfoxroam.workers.dev"
     },
     {
       id: "interviewly",
@@ -393,7 +393,8 @@ export const portfolioData = {
       techStack: ["Next.js 16", "TypeScript", "Gemini", "Whisper", "FastAPI", "Render"],
       hardSkills: ["LLM Orchestration", "Evaluation Design", "Voice Interfaces", "Prompt Engineering"],
       softSkills: ["Hiring Domain", "Responsible AI", "Cross-team Integration"],
-      liveUrl: "https://interviewly-ow35.onrender.com"
+      liveUrl: "https://interviewly-ow35.onrender.com",
+      liveNote: "Runs on free hosting, so the first visit can take about 30 seconds to wake up."
     },
     {
       id: "alsisar-haveli",
