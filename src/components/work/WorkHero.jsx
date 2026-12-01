@@ -67,6 +67,7 @@ const WorkHero = ({ project, meta, index }) => {
             {meta.tags.map((tag) => (
               <span key={tag} className="a-chip px-2.5 py-0.5 text-[12px]">{tag}</span>
             ))}
+            {project.confidential && <span className="a-chip px-2.5 py-0.5 text-[12px] text-white">🔒 Under NDA</span>}
           </motion.div>
           <motion.p {...motionProps(0.05)} className="a-eyebrow mt-6">
             {name}

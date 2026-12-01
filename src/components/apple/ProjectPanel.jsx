@@ -19,7 +19,9 @@ export const Poster = ({ project, accent }) => (
       className="absolute inset-0 opacity-[0.18]"
       style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px)', backgroundSize: '36px 36px' }}
     />
-    <p className="a-mono relative" style={{ color: accent }}>{project.hardSkills.slice(0, 3).join(' · ')}</p>
+    <p className="a-mono relative" style={{ color: accent }}>
+      {project.confidential ? 'Client work · Under NDA' : project.hardSkills.slice(0, 3).join(' · ')}
+    </p>
     <div className="relative">
       <p className="text-[34px] font-bold leading-[1.02] tracking-[-0.04em] text-white md:text-[52px]">{project.outcome}</p>
       <p className="mt-3 max-w-[44ch] text-[15px] text-white/60">{project.problem}</p>
@@ -53,6 +55,7 @@ const ProjectPanel = ({ project, meta, index }) => (
       {meta.tags.map((tag) => (
         <span key={tag} className="a-chip px-2.5 py-0.5 text-[12px]">{tag}</span>
       ))}
+      {project.confidential && <span className="a-chip px-2.5 py-0.5 text-[12px] text-white">🔒 Under NDA</span>}
     </motion.div>
 
     <motion.div {...stagger(1)} className="mt-4 flex flex-wrap items-end justify-between gap-4">

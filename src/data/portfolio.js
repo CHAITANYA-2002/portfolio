@@ -18,23 +18,23 @@ export const portfolioData = {
   projects: [
     {
       id: "stripe-crm-dashboard",
-      title: "Stripe Analytics + CRM Dashboard",
+      title: "Helix — Stripe Analytics + CRM Dashboard",
       outcome: "Revenue Health in One View",
-      problem: "A SaaS team had no real-time view of revenue health — MRR, churn and trial conversion lived in spreadsheets updated by hand.",
-      impact: "Built a subscription-analytics + CRM front end that turns Stripe-style data into MRR, churn and at-risk accounts. The public demo runs on a mock dataset.",
-      approach: "Modeled raw Stripe data into MRR/ARR/churn/LTV/trial-conversion metrics, layered a multi-pipeline CRM, and automated a customer-health signal engine.",
+      problem: "Subscription businesses rebuild MRR, churn and trial conversion by hand in spreadsheets, so a failed payment or a cancellation is noticed days after someone could have acted on it.",
+      impact: "Built Helix, a subscription-analytics and CRM front end that turns Stripe-shaped data into MRR, churn and at-risk accounts, then opens a case for whoever should act. The public demo runs on an in-memory mock dataset, with no Stripe account or backend.",
+      approach: "Modelled Stripe objects (subscriptions, invoices, charges, refunds) into MRR, ARR, churn, LTV and trial conversion, put a four-pipeline CRM on top, and turned billing and sales events into cases with an owner, a severity and a set of resolutions.",
       challenge: "Revenue truth is scattered across Stripe objects (subscriptions, invoices, charges, refunds) with currency pools and billing intervals that never reconcile cleanly. The system had to compute defensible MRR and churn while flagging at-risk accounts before a human noticed them.",
       results: [
-        { value: "8 signals", label: "Auto customer-health flags" },
-        { value: "USD + INR", label: "Multi-currency revenue pools" },
-        { value: "Mock data", label: "Demo runs with no backend" }
+        { value: "8 case types", label: "From payment overdue to demo booked" },
+        { value: "4 pipelines", label: "Sales inquiry, signup, trial, win-back" },
+        { value: "USD ↔ INR", label: "Every metric re-pools on one toggle" }
       ],
       highlights: [
-        "Computed MRR, ARR, churn, LTV, ARPU and trial-conversion from Stripe-shaped entities with currency-pool and billing-interval normalization.",
-        "Built an automated customer-health system detecting 8 risk signals (failed payments, trial expiries, cancellations) and auto-creating prioritized sales cases.",
-        "Shipped a multi-pipeline CRM (signup, trial, win-back) with case journeys, activity timelines and AI next-step suggestions.",
-        "Delivered a React + Vite + Tailwind front end with light/dark theming, deployed as a self-contained demo that runs entirely on mock data.",
-        "Wrote typed API clients for a real back end; the demo swaps in an in-memory mock layer, so every page runs unchanged on sample data."
+        "Computed MRR, ARR, churn, LTV, ARPU and trial conversion from Stripe-shaped data, normalising currencies and billing intervals.",
+        "Turned billing and sales events into 8 case types (payment overdue, trialing, cancelling, cancelled, missed chat, signup pending, let's talk, demo booked), each with a severity and its own resolutions.",
+        "Built four CRM pipelines (sales inquiry, signup, trial, win-back) with founder and sales views, quality scoring, activity timelines and an AI next-step suggestion.",
+        "Showed MRR movement month by month (new, lost and net) and exactly which customers upgraded, downgraded or left.",
+        "Wrote typed API clients for a real backend; in the demo an in-memory mock store answers every call, so every page runs unchanged and edits persist for the session."
       ],
       techStack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Axios", "Stripe data model"],
       hardSkills: ["Revenue Analytics", "CRM Systems", "Data Modeling", "Dashboarding"],
@@ -44,24 +44,26 @@ export const portfolioData = {
     },
     {
       id: "llm-email-agent",
-      title: "LLM Lifecycle Email Agent",
-      outcome: "Signup → Trial → Win-back",
-      problem: "Lifecycle emails were manual and inconsistent — and letting an LLM write them risked hallucinated offers or unreviewed sends.",
-      impact: "Designed a lifecycle email agent for a lender — drafts behind truth-only guardrails and one-click human approval — and built it as an interactive client demo on sample borrower data.",
-      approach: "Designed stage-specific reusable prompt templates, a grounding/guardrail layer, and a human-in-the-loop review step before any send.",
-      challenge: "An autonomous email agent is one hallucinated promise away from a compliance incident. The hard part was letting the model write freely while a deterministic gate guaranteed every claim was grounded and a human approved each send.",
+      title: "Northwind — Lending Lifecycle Email Agent",
+      outcome: "Inquiry to Win-back, Compliant by Design",
+      problem: "A lender's borrower emails, from the first inquiry through collections to win-back, were written by hand and inconsistently. Letting an AI write them instead risks a wrong figure, a missing disclosure or a message nobody approved.",
+      impact: "Designed a lifecycle email agent for a lender and built it as an interactive client demo: it reads each borrower's loan data, decides whether a message is warranted, drafts it with real numbers and disclosures, runs a 10-check compliance gate and waits for one-click human approval.",
+      approach: "One pipeline: read live loan data, derive the borrower's lifecycle state, draft, self-check, compliance gate, then a human approval outbox. The agent reads the lender's existing origination, servicing and CRM tables and owns only four small ones: consent, suppression, idempotency and escalations.",
+      challenge: "In lending, one invented number or missing disclosure is a compliance incident. The demo had to show personal, well-written emails while a deterministic gate checks every figure against the borrower's data and a person approves every send.",
       results: [
-        { value: "3 stages", label: "Signup, trial, win-back" },
-        { value: "Human-gated", label: "Review before every send" },
-        { value: "1 HTML file", label: "Demo with no backend" }
+        { value: "47 scenarios", label: "Across 24 sample borrowers" },
+        { value: "10 checks", label: "Compliance gate before approval" },
+        { value: "7 stages", label: "Inquiry to win-back" }
       ],
       highlights: [
-        "Mapped signup → trial → win-back flows, with stage-specific, reusable prompt templates.",
-        "Designed grounding rules and hallucination guardrails so drafts only reference real account data, with one-click human review before send.",
-        "Packaged it as a single-file client demo with compliance and deliverability checks, plus a Node script that audits the demo's data for consistency, deployed to GitHub Pages."
+        "Covered seven lifecycle stages (inquiry, apply and KYC, decision, repayment, collections, engagement, win-back) plus borrower replies.",
+        "Built a situation command centre: pick any borrower state and event, then watch the agent read the data, decide, run the policy gate and draft the message.",
+        "Put a 10-check compliance gate and a human approval outbox in front of every send.",
+        "Showed the client exactly which existing tables the agent reads and the four small tables it owns, plus a four-week pilot plan with an agreed scorecard.",
+        "Wrote a Node audit script that fails if any of the 47 scenarios is inconsistent: each must map to a real borrower with at least three source facts and three guardrails."
       ],
       techStack: ["HTML", "JavaScript", "Node.js", "Prompt Engineering"],
-      hardSkills: ["LLM Orchestration", "Prompt Engineering", "Guardrail Design", "Agent Design"],
+      hardSkills: ["Agent Design", "Guardrail Design", "Compliance Workflows", "Prompt Engineering"],
       softSkills: ["Lifecycle Marketing", "Compliance Awareness", "Human-in-the-loop Design"],
       liveUrl: "https://chaitanya-2002.github.io/client-work/finance-email-agent-demo/client-demo.html",
       featured: true
@@ -70,23 +72,24 @@ export const portfolioData = {
       id: "rag-knowledge-base",
       title: "RAG Knowledge-Base & Semantic Search",
       outcome: "Source-Grounded Answers",
-      problem: "Product LLM features returned generic, ungrounded answers and couldn't cite where the information came from.",
-      impact: "Architected a retrieval-augmented generation layer that grounds answers in source documents and cites where each answer came from.",
+      problem: "A product's AI features gave generic answers and couldn't say where the information came from, so users had no reason to trust them.",
+      impact: "Built the retrieval layer behind the product's AI answers: documents are split, embedded and searched by meaning, and every answer is grounded in the passages it came from and names its source.",
       approach: "Designed document ingestion, chunking and vector embeddings, then a prompt-construction and grounding layer over the retriever.",
       challenge: "Naive RAG retrieves plausible-but-wrong chunks and the LLM confidently runs with them. Source-grounded answers meant tuning chunking, embeddings and the grounding prompt so retrieval precision actually mapped to answer quality.",
       results: [
-        { value: "Source-cited", label: "Grounded answers" },
-        { value: "Eval set", label: "Retrieval tuned against it" },
-        { value: "FAISS", label: "Vector search" }
+        { value: "Cited", label: "Every answer names its source" },
+        { value: "FAISS", label: "Vector search by meaning" },
+        { value: "Tuned", label: "Chunking and top-k tested on real questions" }
       ],
       highlights: [
         "Built a document ingestion → chunking → vector embedding pipeline for semantic search over a product knowledge base.",
-        "Designed the prompt-construction and grounding layer that cut hallucinations and returned source-grounded answers across the product's LLM features.",
-        "Tuned retrieval (chunk size, top-k, similarity) against an eval set so retrieval precision carried through to answer quality."
+        "Designed the prompt-construction and grounding layer so answers stick to the retrieved passages and cite the document they came from.",
+        "Tuned retrieval (chunk size, top-k, similarity) against a set of test questions so retrieval precision carried through to answer quality."
       ],
       techStack: ["Python", "LangChain", "Embeddings", "Vector Search", "FAISS"],
       hardSkills: ["RAG Pipelines", "Semantic Search", "Embeddings", "LLM Evaluation"],
-      softSkills: ["Technical Discovery", "Quality Benchmarking", "Iterative Tuning"]
+      softSkills: ["Technical Discovery", "Quality Benchmarking", "Iterative Tuning"],
+      confidential: true
     },
     {
       id: "aria-frontdesk",
@@ -116,25 +119,26 @@ export const portfolioData = {
     },
     {
       id: "hum-ai-interior",
-      title: "HUM.AI — AI Interior Design App",
+      title: "Humorah — AI Room Redesign",
       outcome: "Photo → Redesign + Shoppable Products",
-      problem: "Redesigning a room is intimidating — people can't visualize the options and don't know what to buy or whether it fits their budget.",
-      impact: "Built a full-stack AI interior-design app that turns a bedroom photo into multiple redesigns and matches real, in-budget furniture products with direct purchase links.",
-      approach: "Designed an upload → theme → budget flow, a product-selection engine that picks items by theme and budget tier, and a Replicate-powered generation step that renders the redesigned room using those products as context.",
-      challenge: "Generic AI room renders look pretty but aren't actionable — you can't buy what's in the picture. The hard part was grounding generation in a real product catalog so the output is both visually convincing and shoppable within the user's budget.",
+      problem: "Redesigning a room is intimidating: people can't picture the options, and AI room images show furniture nobody can actually buy or afford.",
+      impact: "Built Humorah for Humorah Ventures: upload a photo of a room, pick a style and a budget, and get the room redesigned with real products you can buy, shown before and after with a shopping list.",
+      approach: "Claude Vision reads the room's architecture, windows and fixed features; a selector picks real catalogue products for the chosen style and budget; gpt-image-1 empties the room and refurnishes it with exactly those products.",
+      challenge: "A pretty render is useless if the furniture in it isn't for sale. The image had to contain only items from the shopping list, so a final check rejects any render with furniture that isn't on it, while a daily spend limit and a queue keep a rush of users from running up the image bill.",
       results: [
-        { value: "Before / after", label: "Tabbed redesign comparison" },
-        { value: "Budget-matched", label: "Real products with buy links" },
-        { value: "Replicate AI", label: "adirik/interior-design model" }
+        { value: "Real products", label: "Every item in the render is on the list" },
+        { value: "Before / after", label: "With a shoppable product list" },
+        { value: "Razorpay", label: "Credit packs after a free first design" }
       ],
       highlights: [
-        "Built the full stack: React + Vite front end, FastAPI (Python 3.11) back end, and Supabase (PostgreSQL + Storage) for products, jobs and generated results.",
-        "Designed a product-selection engine that filters a furniture catalog by theme and budget tier, then feeds those items as context into the Replicate adirik/interior-design model so the render reflects buyable products.",
-        "Delivered a before/after experience with tabbed design variants and product recommendation cards carrying direct purchase links.",
-        "Deployed as a live product — front end on Vercel, FastAPI back end on Render with auto-generated API docs — wired to auto-deploy from GitHub."
+        "Sign in, upload one or two photos of a room, then choose the room type, a style and a budget.",
+        "Claude Vision analyses the room; gpt-image-1 empties it, then refurnishes it with the products picked for that style and budget.",
+        "A check that rejects renders containing furniture that is not on the shopping list.",
+        "Before/after result with a shoppable product list and a downloadable image.",
+        "First design free, then credit packs through Razorpay; a daily spend kill-switch, and a queue that tells customers they are waiting so they don't resubmit."
       ],
-      techStack: ["React", "Vite", "FastAPI", "Python", "Supabase", "Replicate"],
-      hardSkills: ["Full-Stack Development", "Generative AI", "API Design", "Data Modeling"],
+      techStack: ["React", "Vite", "FastAPI", "Supabase", "Claude Vision", "gpt-image-1", "Razorpay"],
+      hardSkills: ["Full-Stack Development", "Generative AI", "API Design", "Payments"],
       softSkills: ["Product Strategy", "UX Design", "AI Product Thinking"],
       liveUrl: "https://bedroom-ai.vercel.app",
       featured: true
@@ -143,51 +147,52 @@ export const portfolioData = {
       id: "loan-app",
       title: "CreditLens — ML Credit Scoring & Loan App",
       outcome: "Credit Decisioning, End to End",
-      problem: "Loan evaluation needed a clearer application flow and smarter risk signals before approval decisions.",
+      problem: "Rule-based loan approval misses non-linear risk: high debt hurts self-employed borrowers far more, and risk jumps once credit utilisation passes 70%. Lenders end up approving bad loans or rejecting safe ones.",
       impact: "Built a loan-decisioning app with ML credit scoring, a four-stage eligibility funnel and fairness reporting. All data is synthetic; in a simulated comparison the model's approved pool defaulted 53.7% less than rule-based decisioning.",
-      approach: "Designed borrower intake, eligibility checks, scoring logic, and dashboards for decision visibility.",
-      challenge: "Traditional rule-based credit models failed to capture non-linear risk patterns in borrower data. The system needed to flag high-risk applicants without over-rejecting borderline-safe profiles — a precision-recall balancing act with real financial consequences.",
+      approach: "Generated 20,000 synthetic borrowers with known non-linear risk, trained a gradient-boosted model with SMOTE on the training fold only, set the decision threshold under a precision target, and wrapped it in a four-stage funnel with officer review, audit logs and fairness reports.",
+      challenge: "Held to the same precision, a logistic regression caught 59% of defaulters and the gradient-boosted model caught 81%. The work was proving that honestly: a held-out test set, a documented rule-based baseline, and precision and recall checked by income band.",
       results: [
         { value: "0.886", label: "Test-set precision on risk flags" },
         { value: "53.7%", label: "Fewer defaults, simulated" },
-        { value: "100%", label: "Synthetic data" }
+        { value: "81% vs 59%", label: "Defaulters caught, GBM vs logistic" }
       ],
       highlights: [
         "Trained a gradient-boosted classifier on 18 borrower features (income, tenure, debt ratio, repayment history) with SMOTE oversampling on the training fold to handle class imbalance.",
         "Designed a four-stage eligibility funnel ending in officer review, where every stage transition writes one append-only audit row.",
-        "Built Flask endpoints for real-time scoring that return probability, risk band and the top five reasons, shown on a loan-officer dashboard (vanilla JS + Chart.js).",
+        "Built Flask endpoints for real-time scoring (about 9 ms median) that return probability, risk band and the top five reasons, shown on a loan-officer dashboard (vanilla JS + Chart.js).",
         "Reported precision and recall by income band, a band used only for fairness analysis and never as a model feature.",
         "Rate-limited the scoring API with per-field validation errors, and made the synthetic dataset and model retrain reproducible from a seed."
       ],
       techStack: ["Python", "scikit-learn", "imbalanced-learn", "Flask", "SQLite", "Pandas", "Chart.js"],
-      hardSkills: ["Predictive Modeling", "Risk Scoring", "Data Engineering", "Dashboarding"],
+      hardSkills: ["Predictive Modeling", "Risk Scoring", "Model Validation", "Dashboarding"],
       softSkills: ["Product Strategy", "Fintech Domain Knowledge", "User Experience Design"],
       repoUrl: "https://github.com/CHAITANYA-2002/credit-decision-engine",
       featured: true
     },
     {
       id: "raspberry-pi-chatbot",
-      title: "Edge AI Chatbot on Raspberry Pi 5",
-      outcome: "On-device AI Assistant",
-      problem: "Teams needed a compact local assistant that could respond quickly without relying on cloud infrastructure.",
-      impact: "Prototyped a fully offline Raspberry Pi 5 chatbot for lightweight on-device interaction and automation.",
-      approach: "Combined Python services, prompt flows, and hardware-constrained deployment with a local LLM backend.",
+      title: "Offline RAG Chatbot on Raspberry Pi 5",
+      outcome: "AI That Works Without the Internet",
+      problem: "Healthcare teams in low-connectivity areas can't depend on a cloud chatbot: when the network drops, so does the answer.",
+      impact: "Built a fully offline chatbot on a Raspberry Pi 5 that answers from local documents using retrieval (LangChain and FAISS) and a quantised local model, improving semantic response accuracy by 40%.",
+      approach: "Ran a 4-bit quantised model through Ollama, retrieved the relevant passages from a local FAISS index with LangChain, and served it through a small Flask API that starts with the device.",
       challenge: "Running a capable LLM on a Raspberry Pi 5's 8GB RAM with acceptable latency required aggressive model selection, 4-bit quantization, and a lean orchestration layer — with no GPU and no cloud fallback.",
       results: [
-        { value: "Pi 5", label: "8 GB RAM, no GPU" },
-        { value: "4-bit", label: "Quantization for RAM fit" },
-        { value: "100%", label: "Offline — zero cloud calls" }
+        { value: "100% offline", label: "Zero cloud calls" },
+        { value: "40%", label: "Better semantic response accuracy" },
+        { value: "Pi 5", label: "8 GB RAM, no GPU" }
       ],
       highlights: [
+        "Built retrieval over local documents with LangChain and a FAISS index, so answers come from the material stored on the device.",
         "Compared several 4-bit quantized models through Ollama on the Pi 5 and picked the one that balanced speed and coherent multi-turn answers on that hardware.",
-        "Built a LangChain orchestration layer with a conversation memory buffer — handles context windowing to stay within the 4096 token limit without truncating critical history.",
-        "Exposed the assistant via a lightweight Flask API with a local React UI; packaged as a systemd service so it auto-starts on boot and recovers from crashes without manual intervention.",
-        "Implemented a custom prompt template that enforces persona, response length limits, and fallback behavior — preventing the model from hallucinating capabilities or looping on ambiguous queries.",
-        "Stress-tested the system with concurrent sessions using a Python load harness; identified memory ceiling at 2 parallel conversations and added request queuing to handle overflow gracefully."
+        "Added a conversation memory buffer that keeps the most important history inside the model's 4,096-token context window.",
+        "Exposed the assistant through a lightweight Flask API with a local web UI, packaged as a systemd service that starts on boot and restarts after a crash.",
+        "Load-tested concurrent sessions, found the device's memory ceiling, and added request queuing so extra users wait instead of crashing it."
       ],
-      techStack: ["Python", "Raspberry Pi 5", "Ollama", "LangChain", "Flask", "Linux", "Shell Scripting"],
-      hardSkills: ["RAG Pipelines", "LLM Deployment", "Hardware-Software Integration", "Prompt Engineering"],
-      softSkills: ["Rapid Prototyping", "Technical Feasibility Study", "Resource Optimization"]
+      techStack: ["Python", "Raspberry Pi 5", "Ollama", "LangChain", "FAISS", "Flask", "Linux"],
+      hardSkills: ["RAG Pipelines", "Edge LLM Deployment", "Hardware-Software Integration", "Prompt Engineering"],
+      softSkills: ["Rapid Prototyping", "Technical Feasibility Study", "Resource Optimization"],
+      confidential: true
     },
     {
       id: "healthcare-bi-admin",
@@ -219,45 +224,47 @@ export const portfolioData = {
       title: "Healthcare Firm Website",
       outcome: "Trust-first Web Presence",
       problem: "The firm needed a credible website making services, trust signals, and contact paths easy to understand.",
-      impact: "Delivered a clean healthcare website focused on clarity, conversion, and professional brand presence.",
+      impact: "Designed and built a healthcare firm's website around trust: credentials first, services explained plainly, and a short path from the first visit to booking a consultation.",
       approach: "Structured service pages, responsive layouts, contact flows, and calm visual hierarchy.",
       challenge: "Healthcare sites fail when they feel clinical and cold, but also fail when they feel too marketing-heavy. The design challenge was balancing warmth and authority — making a first-time visitor feel safe enough to book a consultation within one scroll.",
       results: [
         { value: "90+", label: "Lighthouse performance score" },
-        { value: "1 scroll", label: "Conversion path to contact" },
-        { value: "100%", label: "Responsive across breakpoints" }
+        { value: "JSON-LD", label: "Medical schema for rich search results" },
+        { value: "Mobile-first", label: "Figma design system, handed over" }
       ],
       highlights: [
-        "Structured a trust-first content hierarchy — hero credibility statement → service proof → patient testimonials → CTA — designed to reduce cognitive load and guide anxious users toward action.",
-        "Implemented JSON-LD schema markup for MedicalOrganization and LocalBusiness types; this structured data is read by Google to generate rich results, directly cutting time-to-index.",
-        "Achieved Lighthouse 90+ by lazy-loading below-fold images, deferring non-critical JS, and serving WebP assets — all without a CDN, using Vite's built-in optimization pipeline.",
-        "Built a mobile-first Figma design system with a defined 4-color palette, two typefaces, and reusable component tokens — handed off to the client alongside a style guide for future updates.",
-        "Implemented Framer Motion page transitions and scroll-triggered reveals to create a calm, reassuring feel — animation timing was deliberately slowed to 0.7s ease to match healthcare's need for composure over energy."
+        "Structured a trust-first content hierarchy — credibility statement, then services, then patient testimonials, then a call to action — so an anxious visitor always knows the next step.",
+        "Added JSON-LD markup for the MedicalOrganization and LocalBusiness types, so search engines understand the business and can show it as a rich result.",
+        "Reached a Lighthouse performance score above 90 by lazy-loading below-the-fold images, deferring non-critical JavaScript and serving WebP.",
+        "Built a mobile-first Figma design system (a four-colour palette, two typefaces, reusable components) and handed it over with a style guide.",
+        "Kept motion slow and calm with Framer Motion page transitions and scroll reveals, to suit a healthcare brand."
       ],
       techStack: ["React", "Tailwind CSS", "Figma", "Vite", "Framer Motion", "SEO"],
       hardSkills: ["Web Architecture", "SEO Optimization", "Responsive UI", "Performance Tuning"],
-      softSkills: ["Brand Positioning", "UX Strategy", "Content Architecture"]
+      softSkills: ["Brand Positioning", "UX Strategy", "Content Architecture"],
+      confidential: true
     },
     {
       id: "mani-doro-jewellery",
       title: "Mani D'Oro — Gold Jewellery Storefront",
       outcome: "Luxury E-commerce Showcase",
       problem: "Handcrafted jewellery sells on emotion and detail, but most small-brand storefronts feel generic and fail to convey craftsmanship or heritage.",
-      impact: "Designed and built a premium gold-jewellery e-commerce showcase with a luxury 'Obsidian & Gold' editorial aesthetic and a full cart & reservation experience.",
-      approach: "Built a full-stack TypeScript storefront — React front end, Express server, Drizzle ORM — with a mobile-first gallery, lightbox, and global cart state.",
+      impact: "Designed and built the storefront for the Mani D'Oro gold-jewellery brand, live on its own domain: a luxury 'Obsidian & Gold' editorial look, a cart, and one-tap WhatsApp enquiries that arrive with the product already filled in.",
+      approach: "Built a full-stack TypeScript storefront — React front end, Express server, Drizzle ORM on PostgreSQL — with a mobile-first gallery, lightbox and global cart state, and an in-memory fallback so the shop still runs without a database connection.",
       challenge: "Luxury retail lives or dies on feel. The challenge was engineering interactions — a spring-animated cart drawer, tap-to-zoom lightbox, touch-swipe galleries — that read as 'high-end boutique' rather than 'template store' on any device.",
       results: [
-        { value: "Obsidian & Gold", label: "Curated luxury palette" },
+        { value: "WhatsApp", label: "One-tap enquiry with the product filled in" },
         { value: "Cart + reserve", label: "Context state, live subtotal" },
         { value: "Mobile-first", label: "Swipe gallery + zoom lightbox" }
       ],
       highlights: [
         "Built a global cart & reservation system with React Context — a spring-animated slide-in drawer with quantity/size controls, live subtotal, and an animated nav badge that updates instantly.",
         "Crafted a premium dynamic gallery: touch-responsive swiping, a full-screen tap-to-zoom lightbox, overlaid prev/next navigation, synced dot indicators and a thumbnail grid.",
-        "Designed a fully responsive, mobile-first 'Obsidian & Gold' UI on a curated palette (Obsidian #1d1c12, Cream #fef9e9, Artisanal Gold #795900) for a rich, immersive feel.",
-        "Shipped on a modern full-stack TypeScript architecture (React + Vite front end, Express + Drizzle ORM back end), deployed live to Netlify."
+        "Added a WhatsApp enquiry button that pre-fills the product's name, price, size and page link, and a bespoke-commission form for custom sizing and stones.",
+        "Designed a fully responsive, mobile-first 'Obsidian & Gold' UI on a curated palette (Obsidian #1d1c12, Cream #fef9e9, Artisanal Gold #795900) with Noto Serif and Manrope.",
+        "Shipped on full-stack TypeScript (React 18 + Vite, Express 5 + Drizzle ORM on PostgreSQL), live at manidoroofficial.com."
       ],
-      techStack: ["React", "TypeScript", "Vite", "Express", "Drizzle ORM", "Tailwind CSS", "Framer Motion"],
+      techStack: ["React", "TypeScript", "Vite", "Express", "Drizzle ORM", "PostgreSQL", "Tailwind CSS", "Framer Motion"],
       hardSkills: ["Web Architecture", "E-commerce UX", "Responsive UI", "State Management"],
       softSkills: ["Brand Positioning", "Luxury UX Strategy", "Visual Design"],
       liveUrl: "https://manidoroofficial.com",
@@ -268,22 +275,22 @@ export const portfolioData = {
       title: "FinSight 360 — Financial Operating System",
       outcome: "Connected Personal & Business Finance",
       problem: "Managing multiple fragmented financial tools — separate apps for invoicing, expense tracking, investments, and loan planning — leads to broken workflows, high manual effort, and zero unified analytics.",
-      impact: "Architected and built a self-contained financial operating system (FinSight 360) that integrates expense intelligence, invoice workflows, investment risk metrics, and loan calculators under a single domain event graph.",
-      approach: "Designed a modular FastAPI + React/TS architecture, modeled decimal-accurate operations, built a rule-based + keyword-ML classification engine for bank statement imports, and calculated portfolio risk metrics using live market feeds.",
-      challenge: "Fintech integration fails when domain states are siloed. The core engineering challenge was designing a robust domain event bus that ensures mutations (like invoice payment records, CSV imports, or investment rebalancing) correctly trigger downstream updates — recalculating the 8-pillar financial health score and refreshing the AI recommendation engine with zero race conditions.",
+      impact: "Built FinSight 360, one financial operating system for individuals, freelancers and small businesses: expenses, invoices, loans, investments and savings goals connected through one domain event bus, with a health score and insights that explain why every number moved.",
+      approach: "Every module publishes domain events, and the handlers run inside the same database session. Record one invoice payment and the health score, insights, notifications and audit log are all up to date before the response returns. Money is Decimal end to end.",
+      challenge: "Connected modules break when one update leaves the others stale. Handlers run synchronously so the dashboard is never behind, a failing subscriber can never block the payment itself, and the bus can move to Redis or a queue without changing any publisher.",
       results: [
-        { value: "One Connected OS", label: "Unified executive workspace" },
-        { value: "92%", label: "ML classification accuracy" },
-        { value: "Decimal", label: "Safe financial math end-to-end" }
+        { value: "8 pillars", label: "Explainable 0–100 health score" },
+        { value: "121 tests", label: "73 backend, 48 frontend" },
+        { value: "Decimal", label: "Money math end to end" }
       ],
       highlights: [
-        "Built a connected finance workspace containing 5 modules: Expense Intelligence (CSV parsing + ML categorization), Invoices & Receivables (GST-aware mutable lifecycle), Loan Center (refinancing + FOIR calculators), Savings, and Investment Risk.",
-        "Engineered a dual-pass categorization engine using HDFC/ICICI/SBI normalization rules and a TF-IDF classifier (trained on 2,000 labeled entries) achieving 92% categorization accuracy.",
-        "Computed key portfolio risk metrics (annualized Sharpe ratio, portfolio beta relative to market, and historical 95% Value-at-Risk) from live market data cached via Redis.",
-        "Implemented a deterministic 0-100 financial health engine scoring across 8 weighted pillars, triggered reactively by domain events like invoice closures or budget alerts.",
-        "Built with strict tenant isolation, JWT auth, SQLAlchemy 2.0 (with NUMERIC 14,2 representation), and custom rate-limiting middleware, tested with 60+ unit/integration tests."
+        "Five connected modules: Expense Intelligence (bank CSV import for HDFC, ICICI, SBI and Axis), Invoices & Receivables, Loan & Credit Center, Investment Center and Savings Goals.",
+        "Health score from eight weighted pillars, recomputed on every change and stored as history, each with a plain-English reason; eight deterministic insight analyzers alongside it.",
+        "Invoices as a real state machine: illegal transitions and overpayments are rejected, paid invoices can't be edited, and receivables age automatically.",
+        "Loan EMI and amortisation in Decimal, FOIR checks and refinancing; investment Sharpe ratio, beta, 1-day 95% VaR and a diversification score from price history.",
+        "Expense categoriser (Naive Bayes) exported as reviewable JSON instead of a pickle, with a confidence threshold and keyword-rule fallback; trained on 1,200 synthetic narrations, so the write-up treats its near-perfect score as a ceiling, not a promise."
       ],
-      techStack: ["React", "TypeScript", "FastAPI", "SQLAlchemy", "PostgreSQL", "Redis", "Tailwind CSS", "Scikit-Learn"],
+      techStack: ["React", "TypeScript", "FastAPI", "SQLAlchemy", "PostgreSQL", "scikit-learn", "Docker"],
       hardSkills: ["Financial Architecture", "Event-Driven Systems", "Data Modeling", "Risk Math"],
       softSkills: ["Product Strategy", "Fintech Literacy", "System Security"],
       repoUrl: "https://github.com/CHAITANYA-2002/Finsight360"
@@ -342,23 +349,23 @@ export const portfolioData = {
       id: "superfox-roam",
       title: "Superfox Roam — Travel Platform",
       outcome: "A Travel Business, Fully Online",
-      problem: "A travel company needed one platform that sells holidays online and gives its sales team a place to work every enquiry.",
-      impact: "Built a complete travel business online: searchable holiday packages, an AI trip planner, bookings and payments, and the back office that runs it.",
-      approach: "Paired a public storefront with an operations side: package search and SEO pre-rendering for discovery, an AI planner for intent, and a sales workspace and admin console with roles for follow-through.",
+      problem: "A Jaipur travel company needed one platform that sells holidays online and gives its sales team a place to work every enquiry.",
+      impact: "Built the agency's whole business online: 30 holiday packages, an AI trip planner, booking with customer accounts, and the sales and admin back office that runs it.",
+      approach: "Paired a public storefront with an operations side: pre-rendered package pages for search, an AI planner for intent, and a sales workspace and admin console with roles for follow-through. A React front end talks to one Hono API with Drizzle on Postgres.",
       challenge: "A travel site lives or dies on two things at once: being found on search, and turning a vague \"somewhere in Kerala\" into a bookable plan before the visitor leaves. The platform had to rank every package page and still feel like talking to a planner.",
       results: [
-        { value: "30 packages", label: "Searchable, with a travel blog" },
-        { value: "~2 minutes", label: "AI day-by-day itinerary" },
-        { value: "Book + pay", label: "Online, with customer accounts" }
+        { value: "30 packages", label: "Curated itineraries, plus a travel blog" },
+        { value: "238 pages", label: "Pre-rendered so each one can rank" },
+        { value: "281 tests", label: "Run against a real Postgres" }
       ],
       highlights: [
-        "Public website with 30 searchable holiday packages and a travel blog.",
-        "AI trip planner that drafts a day-by-day itinerary in about two minutes.",
-        "Online booking, payments and a customer account.",
+        "Public site with 30 curated holiday packages, group departures with live seat counts, travel themes and a blog.",
+        "AI trip planner (Gemini) that drafts a day-by-day itinerary in about two minutes, to edit, share or download.",
+        "Booking with verified customer accounts; Razorpay checkout is built in and switches on with the client's payment account, until then checkout sends a booking request.",
         "Sales workspace and admin console with roles, so every enquiry has an owner.",
-        "SEO pre-rendering so every package page can rank."
+        "Hardened through a full QA and security audit: 281 tests on real Postgres, a strict content security policy and a 288-page crawl with no errors."
       ],
-      techStack: ["React", "TypeScript", "Node API", "PostgreSQL", "Vercel"],
+      techStack: ["React 19", "TypeScript", "Tailwind CSS", "Hono", "Drizzle", "PostgreSQL (Neon)", "Gemini", "Vercel"],
       hardSkills: ["Full-Stack Development", "AI Product Design", "SEO Architecture", "Payments"],
       softSkills: ["Product Strategy", "Travel Domain", "Sales Workflow Design"],
       liveUrl: "https://on-trip-holidays.vercel.app"
@@ -398,15 +405,15 @@ export const portfolioData = {
       challenge: "Heritage hotels lose margin to booking sites because their own site gives guests no reason to book direct. The concept had to beat the OTAs on price and on experience without losing the haveli's character.",
       results: [
         { value: "Direct rate", label: "Always below the booking sites" },
-        { value: "9 roles", label: "Staff console with live boards" },
+        { value: "9 roles", label: "The guest plus eight staff roles" },
         { value: "My Stay", label: "Guest portal for food, rooms, bills" }
       ],
       highlights: [
         "Story-led website that walks through the haveli room by room.",
-        "Direct booking with a rate always below the booking sites.",
+        "Direct booking with a rate the system never lets rise above the booking sites.",
         "Guest \"My Stay\" portal: order food, housekeeping and maintenance requests, bill and pre-check-in.",
-        "Staff console with nine roles, live boards, room board, rates and menu.",
-        "Munshi ji, a rule-based guest assistant."
+        "Sign-in for eight staff roles (owner, manager, front desk, kitchen, housekeeping, maintenance, concierge, accounts) with live boards, a room board, rates and the menu; the owner sees occupancy, ADR, RevPAR and commission saved.",
+        "Munshi ji, a rule-based guest assistant that answers in Hinglish and that staff can teach new answers."
       ],
       techStack: ["Next.js 15", "TypeScript", "Tailwind CSS", "Neon Postgres", "Vercel"],
       hardSkills: ["Hospitality Systems", "Booking Flows", "Role-based Access", "Web Architecture"],
@@ -418,20 +425,20 @@ export const portfolioData = {
       title: "FlowOps — AI Sales Outreach Agent",
       outcome: "Researches, Writes & Follows Up",
       problem: "Founders know outbound works but cannot spend hours a day researching prospects, writing emails and following up.",
-      impact: "Built an AI sales development rep that researches prospects, writes personal outreach, follows up and books meetings for a human to close.",
-      approach: "Combined prospect research and fit scoring with personalised multi-step sequences, reply classification and a gate of deliverability and compliance checks before anything sends.",
+      impact: "Built a working client demo of an AI sales development rep that researches prospects, writes personal outreach, follows up and books meetings for a human to close. The prospects are fictional and no email is ever really sent.",
+      approach: "Combined prospect research and fit scoring with personalised five-touch sequences, reply classification and a gate of 11 deliverability and compliance checks before anything sends.",
       challenge: "Outbound at scale usually means spam. The agent had to write like a person who had done the research, know when to stop, and never send anything that would burn the sender's domain.",
       results: [
         { value: "11 checks", label: "Deliverability and compliance per send" },
         { value: "4 reply types", label: "Interested, objection, not now, referral" },
-        { value: "Multi-step", label: "Personalised sequences" }
+        { value: "5 touches", label: "Personalised sequence per prospect" }
       ],
       highlights: [
         "Prospect research and fit scoring before any email is written.",
-        "Personalised multi-step email sequences.",
+        "Personalised five-touch email sequences, from a trigger-based intro to a polite break-up.",
         "Reply classification: interested, objection, not now and referral.",
-        "11 deliverability and compliance checks before every send.",
-        "Live console: run two weeks of outbound, approve drafts, reply as a prospect, test any prospect in the Gate lab."
+        "11 deliverability and compliance checks before every send, with domain warm-up, daily caps and an automatic pause on a bounce spike.",
+        "Live console: run two weeks of outbound, approve drafts, reply as a prospect, and test any prospect in the Gate lab."
       ],
       techStack: ["JavaScript (ES modules)", "Rules Engine", "Node test runner"],
       hardSkills: ["Agent Design", "Simulation", "Email Deliverability", "Classification"],
@@ -474,7 +481,7 @@ export const portfolioData = {
       results: [
         { value: "Human + vet", label: "Blood-test reports for both" },
         { value: "5 roles", label: "Hospital, employee, lab, admin, owner" },
-        { value: "Live", label: "Website, patient and hospital portals" }
+        { value: "1 platform", label: "Website, software and patient portal" }
       ],
       highlights: [
         "Results flow from the lab's blood-testing machines into the software, ready for reporting.",
@@ -486,7 +493,7 @@ export const portfolioData = {
       techStack: ["Django", "Python", "Role-based Portals"],
       hardSkills: ["Lab Systems", "Instrument Data", "Role-based Access", "Healthcare Web"],
       softSkills: ["Client Delivery", "Operational Design", "Stakeholder Management"],
-      liveUrl: "https://www.abharsh.com"
+      privateNote: "The live site is temporarily offline. I can walk you through the platform on a call."
     }
   ],
 
@@ -498,7 +505,7 @@ export const portfolioData = {
       summary: "All 19 projects on this site, built for clients and as working demos: AI agents, fintech, healthcare, data platforms and websites, from concept to deployment.",
       bullets: [
         "AI agents: Aria, a clinic front desk that books and phones patients in English, Hindi and Hinglish; FlowOps, a sales outreach agent; a lifecycle email agent for lenders; and Interviewly, an AI interviewer that plans, runs and scores interviews.",
-        "Private and generative AI: Briefcase, legal review on a local model that never leaves the lawyer's laptop; HUM.AI, which turns a room photo into a shoppable redesign; and an offline RAG chatbot on a Raspberry Pi 5 (LangChain, FAISS) for low-connectivity healthcare, improving semantic response accuracy 40%.",
+        "Private and generative AI: Briefcase, legal review on a local model that never leaves the lawyer's laptop; Humorah, which turns a room photo into a shoppable redesign; and an offline RAG chatbot on a Raspberry Pi 5 (LangChain, FAISS) for low-connectivity healthcare, improving semantic response accuracy 40%.",
         "Revenue operations: led product strategy, PRDs and architecture for an AI RevOps platform, with a RAG knowledge base (BM25, chunking, metadata tagging), support, risk and response-quality agents, and a Stripe analytics + CRM dashboard for MRR, ARR, churn, LTV and customer health.",
         "Fintech: product manager and lead engineer on a P2P lending platform with XGBoost credit scoring, cutting loan defaults 20% and approval cycles 35%; plus CreditLens credit decisioning, the FinSight 360 finance OS, and AML Sentinel, which ranks the riskiest 500 payments a day.",
         "Healthcare: ABHARSH, a live lab website and software that turns blood-testing machine results into human and vet reports; VitalView, an equipment ops and BI platform with four portals; a healthcare employee and lab data system in Flask (scalability up 40%, manual HR work down 35%); and a healthcare firm website.",
