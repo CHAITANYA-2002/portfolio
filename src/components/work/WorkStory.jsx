@@ -3,15 +3,6 @@ import MaskedText from '../apple/motion/MaskedText';
 import ScrollWords from '../apple/motion/ScrollWords';
 import ScrollScene from '../apple/motion/ScrollScene';
 
-// Words in the impact line that should pick up the gradient once lit.
-const HIGHLIGHT_LIMIT = 3;
-const pickHighlights = (text) =>
-  text
-    .split(' ')
-    .map((word) => word.replace(/[^\w’'-]/g, ''))
-    .filter((word) => word.length > 7)
-    .slice(0, HIGHLIGHT_LIMIT);
-
 export const Results = ({ results }) => (
   <section className="a-section pb-0" aria-label="Results">
     <div className="a-shell">
@@ -33,8 +24,7 @@ export const Impact = ({ text }) => (
       <p className="a-eyebrow mb-8 text-center">What it does</p>
       <ScrollWords
         text={text}
-        highlight={pickHighlights(text)}
-        className="mx-auto max-w-[30ch] text-center text-[clamp(28px,3.6vw,46px)] font-bold leading-[1.16] tracking-[-0.03em] text-[#f5f5f7]"
+                className="mx-auto max-w-[30ch] text-center text-[clamp(28px,3.6vw,46px)] font-bold leading-[1.16] tracking-[-0.03em] text-[#f5f5f7]"
       />
     </div>
   </section>
@@ -77,7 +67,7 @@ export const Built = ({ highlights, accent }) => (
     <div className="a-shell">
       <Reveal className="mb-14 text-center">
         <p className="a-eyebrow">What I built</p>
-        <MaskedText className="a-headline mx-auto mt-3 max-w-[16ch]" parts={[{ text: 'Every piece,' }, { text: 'end to end.', className: 'text-[var(--a-muted)]' }]} />
+        <MaskedText className="a-headline mx-auto mt-3 max-w-[20ch]" parts={[{ text: 'Every piece,' }, { text: 'end to end.', className: 'text-[var(--a-muted)]' }]} />
       </Reveal>
       <ol className="mx-auto grid max-w-[860px] gap-3 p-0">
         {highlights.map((line, index) => (

@@ -67,7 +67,7 @@ export const capabilities = [
   },
   {
     title: 'Fintech & risk ML',
-    proof: 'Credit scoring with a four-stage funnel and fairness reports. Sharpe, beta and VaR from live market data.',
+    proof: 'Credit scoring with a four-stage funnel and fairness reports. Sharpe, beta and VaR from price history.',
     tags: ['scikit-learn', 'Flask'],
     accent: '#30d158',
   },
