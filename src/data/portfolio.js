@@ -368,7 +368,7 @@ export const portfolioData = {
       techStack: ["React 19", "TypeScript", "Tailwind CSS", "Hono", "Drizzle", "PostgreSQL (Neon)", "Gemini", "Cloudflare Workers"],
       hardSkills: ["Full-Stack Development", "AI Product Design", "SEO Architecture", "Payments"],
       softSkills: ["Product Strategy", "Travel Domain", "Sales Workflow Design"],
-      liveUrl: "https://superfox-roam.superfoxroam.workers.dev"
+      liveUrl: "https://superfox-roam-demo.superfoxroam.workers.dev"
     },
     {
       id: "interviewly",
