@@ -46,6 +46,11 @@ export const galleries = {
     { src: work('flowops-sdr', 2), title: 'Deliverability', caption: 'Sending reputation spent like a budget: daily caps, warm-up, and an automatic pause on a bounce spike.' },
     { src: work('flowops-sdr', 3), title: 'Gate lab', caption: 'Make up any prospect and try to get a bad email past the 11 checks.' },
   ],
+  'ipo-predictor': [
+    { src: work('ipo-predictor', 1), title: 'Does following it pay?', caption: 'Forward test on 78 new IPOs: applying to every issue, only to 30x+ books, or following the desk, one lot each.' },
+    { src: work('ipo-predictor', 2), title: 'Every call on the record', caption: 'Calls locked before listing and chained by fingerprint, so no past call can be edited or quietly dropped.' },
+    { src: work('ipo-predictor', 3), title: 'How hot is the market', caption: 'A market-heat gauge from the last 90 days of listings, next to every IPO since 2010.' },
+  ],
   briefcase: [
     { src: '/briefcase/shots/findings.jpg', title: 'Every point tied to the words', caption: 'Risks and Indian-law flags on the left, the agreement with the quoted clause highlighted on the right.' },
     { src: '/briefcase/shots/finding-detail.jpg', title: 'One finding, opened', caption: 'The risk, the quote marked as verified, the law it rests on and a suggested redraft.' },
