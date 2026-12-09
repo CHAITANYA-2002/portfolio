@@ -346,6 +346,31 @@ export const portfolioData = {
       repoUrl: "https://github.com/CHAITANYA-2002/imarticus/tree/main/imarticus%20projects/capstone%20-powerbi/blog"
     },
     {
+      id: "ipo-predictor",
+      title: "Primary Desk — IPO Listing-Day Predictor",
+      outcome: "Subscribe or Avoid, Before Day One",
+      problem: "A retail investor applying for an Indian IPO sees the final-day subscription book and has to decide before listing day. A long queue usually means a jump, but subscription numbers have inflated so much over the years that yesterday's \"100x is safe\" rule no longer holds.",
+      impact: "Built a model that predicts an Indian mainboard IPO's listing-day gain the moment subscription closes, with a calibrated 80% range, a Subscribe or Avoid call and the reasons behind it. Following its calls earned more than applying to every IPO, in a backtest and in a one-time forward test.",
+      approach: "Joined 652 IPOs from Kaggle to NSE symbols and Yahoo Finance listing prices, cleaned them to 634 (Jan 2010 to May 2026), and built 18 features known before listing. Tuned a Random Forest with year-fold time-series cross-validation, kept 2024–26 as a hidden final exam, and retrained it every quarter (walk-forward).",
+      challenge: "A model trained once and frozen lost to a simple subscription lookup on 2024–26, because subscription had inflated. Retraining every quarter fixed the ranking, but the lookup still matched the model on exact-gain error, so the project says so openly and judges the model on what it is good at: ranking IPOs and the apply-or-skip call, measured in rupees with the allotment lottery priced in.",
+      results: [
+        { value: "0.71", label: "Spearman ranking on unseen 2024–26 IPOs" },
+        { value: "₹30,588", label: "Following its calls, vs ₹24,506 applying to all" },
+        { value: "78 new IPOs", label: "One-time forward test, Jun–Nov 2026" }
+      ],
+      highlights: [
+        "Cross-checked listing prices against the NSE open from Yahoo Finance after fixing its split adjustment: 95% of the 499 checkable prices agreed.",
+        "Validated with year folds and a 7-day gap instead of a shuffled KFold, so every score is on a year the model had never seen.",
+        "Added conformal calibration so the 80% range really holds about 80% of outcomes (79% on 2024–26, 87% in the forward test), and SHAP reasons for every call.",
+        "Backtested the way a retail investor applies: one lot per IPO with the allotment lottery, plus a bootstrap showing the edge over applying to everything is real (95% interval ₹1,241 to ₹11,978).",
+        "Shipped Primary Desk, a Streamlit app with a research note per issue, a planner to compare open issues, a market-heat monitor and a hash-chained ledger of calls locked before listing."
+      ],
+      techStack: ["Python", "pandas", "scikit-learn", "SHAP", "Streamlit", "yfinance"],
+      hardSkills: ["Time-series Validation", "Walk-forward Retraining", "Conformal Prediction", "Backtesting"],
+      softSkills: ["Honest Reporting", "Investor Domain Knowledge", "Data Storytelling"],
+      repoUrl: "https://github.com/CHAITANYA-2002/imarticus/tree/main/imarticus%20projects/ML/ipo-listing-predictor"
+    },
+    {
       id: "superfox-roam",
       title: "Superfox Roam — Travel Platform",
       outcome: "A Travel Business, Fully Online",
@@ -503,12 +528,12 @@ export const portfolioData = {
       role: "AI Developer & Technical Product Manager",
       company: "Self-Employed (Freelance)",
       duration: "Jul 2024 – Present",
-      summary: "All 19 projects on this site, built for clients and as working demos: AI agents, fintech, healthcare, data platforms and websites, from concept to deployment.",
+      summary: "All 20 projects on this site, built for clients and as working demos: AI agents, fintech, healthcare, data platforms and websites, from concept to deployment.",
       bullets: [
         "AI agents: Aria, a clinic front desk that books and phones patients in English, Hindi and Hinglish; FlowOps, a sales outreach agent; a lifecycle email agent for lenders; and Interviewly, an AI interviewer that plans, runs and scores interviews.",
         "Private and generative AI: Briefcase, legal review on a local model that never leaves the lawyer's laptop; Humorah, which turns a room photo into a shoppable redesign; and an offline RAG chatbot on a Raspberry Pi 5 (LangChain, FAISS) for low-connectivity healthcare, improving semantic response accuracy 40%.",
         "Revenue operations: led product strategy, PRDs and architecture for an AI RevOps platform, with a RAG knowledge base (BM25, chunking, metadata tagging), support, risk and response-quality agents, and a Stripe analytics + CRM dashboard for MRR, ARR, churn, LTV and customer health.",
-        "Fintech: product manager and lead engineer on a P2P lending platform with XGBoost credit scoring, cutting loan defaults 20% and approval cycles 35%; plus CreditLens credit decisioning, the FinSight 360 finance OS, and AML Sentinel, which ranks the riskiest 500 payments a day.",
+        "Fintech: product manager and lead engineer on a P2P lending platform with XGBoost credit scoring, cutting loan defaults 20% and approval cycles 35%; plus CreditLens credit decisioning, the FinSight 360 finance OS, and AML Sentinel, which ranks the riskiest 500 payments a day; and an IPO listing-day predictor whose calls beat applying to every IPO.",
         "Healthcare: ABHARSH, a live lab website and software that turns blood-testing machine results into human and vet reports; VitalView, an equipment ops and BI platform with four portals; a healthcare employee and lab data system in Flask (scalability up 40%, manual HR work down 35%); and a healthcare firm website.",
         "Web and data: the Superfox Roam travel platform, the Alsisar Haveli hotel website and OS, the Mani D'Oro jewellery storefront, Slopewatch landslide early warning, and reusable NLP pipelines with BERT and LSTM."
       ],
