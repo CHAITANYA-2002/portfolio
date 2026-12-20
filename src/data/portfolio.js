@@ -17,6 +17,30 @@ export const portfolioData = {
 
   projects: [
     {
+      id: "packgrid",
+      title: "Packgrid — Returnable Packaging Website Demo",
+      outcome: "A clearer case for returnable packaging",
+      problem: "Automotive buyers need to see how reusable crates protect parts, what the service covers, and how each crate gets back to the supplier.",
+      impact: "Built a public website demo for Packgrid that explains reusable polypropylene packaging and its per-trip service for automotive supply chains in India.",
+      approach: "Organized the site around three buyer questions: why switch to returnables, which packaging fits the part, and how does the return loop work?",
+      challenge: "The material science, packaging options, and logistics model had to make sense to purchasing teams and plant operators browsing the same site.",
+      results: [
+        { value: "4 stops", label: "In the illustrated crate loop" },
+        { value: "1 trip rate", label: "Pricing model explained on the site" },
+        { value: "11 pages", label: "In the public demo sitemap" }
+      ],
+      highlights: [
+        "Material comparison covering compression, moisture, vibration and abrasion.",
+        "Packaging catalog showing reusable formats for different automotive parts.",
+        "Step-by-step walkthrough of the crate loop and a route enquiry page.",
+        "Prerendered public pages with page metadata and a sitemap."
+      ],
+      techStack: ["React", "Vercel"],
+      hardSkills: ["Frontend Development", "Information Architecture", "Technical SEO"],
+      softSkills: ["B2B Product Storytelling", "Domain Research"],
+      liveUrl: "https://packgrid-demo.vercel.app/"
+    },
+    {
       id: "stripe-crm-dashboard",
       title: "Helix — Stripe Analytics + CRM Dashboard",
       outcome: "Revenue Health in One View",
@@ -528,7 +552,7 @@ export const portfolioData = {
       role: "AI Developer & Technical Product Manager",
       company: "Self-Employed (Freelance)",
       duration: "Jul 2024 – Present",
-      summary: "All 20 projects on this site, built for clients and as working demos: AI agents, fintech, healthcare, data platforms and websites, from concept to deployment.",
+      summary: "Projects on this site, built for clients and as working demos: AI agents, fintech, healthcare, data platforms and websites, from concept to deployment.",
       bullets: [
         "AI agents: Aria, a clinic front desk that books and phones patients in English, Hindi and Hinglish; FlowOps, a sales outreach agent; a lifecycle email agent for lenders; and Interviewly, an AI interviewer that plans, runs and scores interviews.",
         "Private and generative AI: Briefcase, legal review on a local model that never leaves the lawyer's laptop; Humorah, which turns a room photo into a shoppable redesign; and an offline RAG chatbot on a Raspberry Pi 5 (LangChain, FAISS) for low-connectivity healthcare, improving semantic response accuracy 40%.",

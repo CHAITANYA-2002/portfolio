@@ -5,7 +5,7 @@ import { portfolioData } from '../data/portfolio';
 const pageMeta = {
   '/': {
     title: 'Chaitanya Khurana | Technical Product Manager & AI Builder',
-    description: 'Chaitanya Khurana designs, builds and ships AI products: voice agents, fintech models, data platforms and the apps around them. 20 projects, 7 certifications, one published patent.',
+    description: 'Chaitanya Khurana designs, builds and ships AI products: voice agents, fintech models, data platforms and the apps around them. Explore selected projects, certifications and published research.',
   },
   '/contact': {
     title: 'Contact — Chaitanya Khurana',

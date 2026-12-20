@@ -30,6 +30,7 @@ export const projectFilters = ['All', 'AI', 'Fintech', 'Healthcare', 'Data', 'We
 // Per-project framing for the explorer: which filters it belongs to, its accent,
 // and a live screenshot where one exists.
 export const projectMeta = {
+  packgrid: { tags: ['Web'], accent: '#30d158', image: '/shots/packgrid.jpg', urlLabel: 'packgrid-demo.vercel.app' },
   'aria-frontdesk': { tags: ['AI', 'Healthcare'], accent: '#bf5af2', image: '/shots/aria-frontdesk.jpg', urlLabel: 'aria-frontdesk.vercel.app' },
   'hum-ai-interior': { tags: ['AI', 'Web'], accent: '#ff9f0a', image: '/shots/hum-ai-interior.jpg', urlLabel: 'bedroom-ai.vercel.app' },
   'stripe-crm-dashboard': { tags: ['Data', 'Web'], accent: '#5e5ce6', image: '/shots/stripe-crm-dashboard.jpg', urlLabel: 'helix · revenue dashboard' },

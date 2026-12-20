@@ -3,6 +3,11 @@
 const work = (id, n) => `/shots/work/${id}-${n}.jpg`;
 
 export const galleries = {
+  packgrid: [
+    { src: work('packgrid', 1), title: 'Packaging by part type', caption: 'The catalog introduces reusable containers and the logistics services available with them.' },
+    { src: work('packgrid', 2), title: 'One crate through four stops', caption: 'The route walkthrough starts at the supplier and shows how a crate returns for reuse.' },
+    { src: work('packgrid', 3), title: 'Why polypropylene', caption: 'The science page explains the stresses that packaging must handle in transit.' },
+  ],
   'stripe-crm-dashboard': [
     { src: work('stripe-crm-dashboard', 1), title: 'The state of every payment', caption: 'Payment and invoice status side by side, with the customers who spend the most.' },
     { src: work('stripe-crm-dashboard', 2), title: 'Where MRR moved', caption: 'New, lost and net MRR for the period, bridged month by month.' },
