@@ -1,198 +1,188 @@
-import { useState } from 'react';
-import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
+import { CONTACT_LIMITS } from '../../../shared/contactRules';
 import { portfolioData } from '../../data/portfolio';
+import FormField from './FormField';
+import FormSuccess from './FormSuccess';
+import IntentPicker from './IntentPicker';
+import useContactForm from './useContactForm';
 
-// Enquiries go to the CubicTech API, so both sites share one inbox in Cubic OS.
-const FORM_ENDPOINT = `${portfolioData.studioUrl}/api/contact`;
-const STUDIO_URL = portfolioData.studioUrl;
-const MIN_MESSAGE = 10;
+const STUDIO_CONTACT_URL = `${portfolioData.studioUrl}/contact`;
+const WHATSAPP_URL = 'https://wa.me/917976989699';
 
-const intents = [
-  { id: 'role', label: 'Hiring for a role', placeholder: 'Tell me about the team, the role and what success looks like in the first 90 days.' },
-  { id: 'ai', label: 'Building an AI product', placeholder: 'What are you building, who is it for, and where are you stuck?' },
-  { id: 'site', label: 'Need a website or app', placeholder: 'What does the business do, and what should the site or app help customers do?' },
-  { id: 'hello', label: 'Just saying hi', placeholder: 'Say hello. I read everything.' },
-];
+const PLACEHOLDERS = {
+  '': 'What are you working on, and how can I help?',
+  role: 'Tell me about the team, the role and what success looks like in the first 90 days.',
+  ai: 'What are you building, who is it for, and where are you stuck?',
+  site: 'What does the business do, and what should the site or app help customers do?',
+  hello: 'Say hello. I read everything.',
+};
 
-const isEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
+const Spinner = () => (
+  <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <circle cx="12" cy="12" r="9" stroke="currentColor" strokeOpacity="0.3" strokeWidth="3" />
+    <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+  </svg>
+);
 
-const Field = ({ label, error, children }) => (
-  <label className="flex flex-col gap-2">
-    <span className="flex items-baseline justify-between text-[13px] font-medium text-[var(--a-soft)]">
-      {label}
-      {error && <span className="text-[12px] text-[#ff6482]">{error}</span>}
+const Counter = ({ length }) => {
+  const near = length > CONTACT_LIMITS.messageMax * 0.9;
+  return (
+    <span className={`text-[12px] tabular-nums ${near ? 'text-[#ff9f0a]' : 'text-[#6e6e73]'}`} aria-hidden="true">
+      {length.toLocaleString('en-IN')} / {CONTACT_LIMITS.messageMax.toLocaleString('en-IN')}
     </span>
-    {children}
-  </label>
+  );
+};
+
+const StudioNote = () => (
+  <motion.p
+    initial={{ opacity: 0, height: 0 }}
+    animate={{ opacity: 1, height: 'auto' }}
+    exit={{ opacity: 0, height: 0 }}
+    className="overflow-hidden text-[13px] leading-relaxed text-[var(--a-muted)]"
+  >
+    <span className="mt-3 block">
+      Business websites and apps run through my studio. You can{' '}
+      <a href={STUDIO_CONTACT_URL} target="_blank" rel="noreferrer" className="text-[var(--a-blue)] underline-offset-2 hover:underline">
+        hire CubicTech directly ↗
+      </a>
+      , or write here and I’ll take it from there.
+    </span>
+  </motion.p>
 );
 
-const inputClass = (hasError) =>
-  `w-full rounded-2xl border bg-white/[0.04] px-4 py-3.5 text-[16px] text-white outline-none transition placeholder:text-[#6e6e73] focus:bg-white/[0.07] ${
-    hasError ? 'border-[#ff6482]/70' : 'border-white/10 focus:border-[#2997ff]/70'
-  }`;
+const StatusLine = ({ status, serverError, errorCount, fallbackEmail }) => {
+  if (status === 'error') {
+    return (
+      <p className="text-[13px] leading-relaxed text-[#ff6482]">
+        {serverError} Try again, or email{' '}
+        <a href={`mailto:${fallbackEmail}`} className="underline underline-offset-2">
+          {fallbackEmail}
+        </a>{' '}
+        or{' '}
+        <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="underline underline-offset-2">
+          WhatsApp me
+        </a>
+        .
+      </p>
+    );
+  }
+  if (status === 'invalid' && errorCount > 0) {
+    return (
+      <p className="text-[13px] text-[#ff6482]">
+        {errorCount === 1 ? 'One field needs a fix.' : `${errorCount} fields need a fix.`}
+      </p>
+    );
+  }
+  if (status === 'sending') return <p className="text-[13px] text-[var(--a-soft)]">Sending…</p>;
+  return <p className="text-[12px] text-[#6e6e73]">Goes straight to my inbox. No newsletter, ever.</p>;
+};
 
-const Success = ({ name, onReset }) => (
-  <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="py-10 text-center">
-    <motion.svg viewBox="0 0 52 52" className="mx-auto h-16 w-16" aria-hidden="true">
-      <circle cx="26" cy="26" r="24" fill="none" stroke="#30d158" strokeWidth="2.5" opacity="0.35" />
-      <motion.path
-        d="M15 27l7 7 15-16"
-        fill="none"
-        stroke="#30d158"
-        strokeWidth="3.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        initial={{ pathLength: 0 }}
-        animate={{ pathLength: 1 }}
-        transition={{ duration: 0.6, delay: 0.15, ease: 'easeOut' }}
-      />
-    </motion.svg>
-    <p className="mt-6 text-[26px] font-bold tracking-[-0.03em] text-white">Message sent{name ? `, ${name.split(' ')[0]}` : ''}.</p>
-    <p className="a-body mt-2 text-[15px]">It’s in my inbox. I’ll get back to you personally.</p>
-    <button type="button" onClick={onReset} className="a-link mt-6 cursor-pointer border-0 bg-transparent">
-      Send another <span aria-hidden="true">›</span>
-    </button>
-  </motion.div>
-);
-
-// Sends to Formspree in the background so the visitor never leaves the page.
-const ContactForm = ({ fallbackEmail }) => {
-  const [intent, setIntent] = useState(intents[0].id);
-  const [values, setValues] = useState({ name: '', email: '', message: '', company: '' });
-  const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState('idle');
-  const [serverError, setServerError] = useState('');
-
-  const activeIntent = intents.find((item) => item.id === intent);
-  const update = (field) => (event) => {
-    setValues((current) => ({ ...current, [field]: event.target.value }));
-    if (errors[field]) setErrors((current) => ({ ...current, [field]: undefined }));
-  };
-
-  const validate = () => {
-    const next = {};
-    if (values.name.trim().length < 2) next.name = 'Add your name';
-    if (!isEmail(values.email)) next.email = 'Check the email';
-    if (values.message.trim().length < MIN_MESSAGE) next.message = `At least ${MIN_MESSAGE} characters`;
-    setErrors(next);
-    return Object.keys(next).length === 0;
-  };
-
-  const submit = async (event) => {
-    event.preventDefault();
-    if (!validate()) return;
-    setStatus('sending');
-    try {
-      const response = await fetch(FORM_ENDPOINT, {
-        method: 'POST',
-        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: values.name.trim(),
-          email: values.email.trim(),
-          message: values.message.trim(),
-          service: activeIntent.label,
-          page: 'chaitanyakhurana.com/contact',
-          botcheck: values.company,
-        }),
-      });
-      if (!response.ok) {
-        const body = await response.json().catch(() => ({}));
-        setServerError(response.status === 400 || response.status === 429 ? body.message ?? '' : '');
-        throw new Error(`Inbox returned ${response.status}`);
-      }
-      setStatus('sent');
-    } catch {
-      setStatus('error');
-    }
-  };
-
-  const reset = () => {
-    setValues({ name: '', email: '', message: '', company: '' });
-    setStatus('idle');
-  };
+// The contact form used on the home page (#contact) and on /contact.
+const ContactForm = ({ fallbackEmail = portfolioData.email, idPrefix = 'contact' }) => {
+  const form = useContactForm();
+  const { values, errors, status } = form;
+  const sending = status === 'sending';
 
   return (
-    <div className="a-tile p-7 md:p-9">
+    <div className="a-tile p-6 sm:p-7 md:p-9">
       <AnimatePresence mode="wait" initial={false}>
         {status === 'sent' ? (
-          <Success key="sent" name={values.name} onReset={reset} />
+          <FormSuccess key="sent" name={values.name} onReset={form.reset} />
         ) : (
-          <motion.form key="form" onSubmit={submit} noValidate exit={{ opacity: 0 }} className="flex flex-col gap-6">
+          <motion.form
+            key="form"
+            onSubmit={form.submit}
+            noValidate
+            aria-busy={sending}
+            aria-describedby={`${idPrefix}-status`}
+            exit={{ opacity: 0, y: -8 }}
+            className="flex flex-col gap-6"
+          >
             <div>
-              <p className="text-[13px] font-medium text-[var(--a-soft)]">What brings you here?</p>
-              <LayoutGroup id="intent">
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {intents.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      aria-pressed={intent === item.id}
-                      onClick={() => setIntent(item.id)}
-                      className={`relative cursor-pointer rounded-full border px-4 py-2 text-[14px] transition ${
-                        intent === item.id ? 'border-transparent text-black' : 'border-white/10 bg-transparent text-[var(--a-soft)] hover:text-white'
-                      }`}
-                    >
-                      {intent === item.id && (
-                        <motion.span layoutId="intent-pill" className="absolute inset-0 rounded-full bg-white" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />
-                      )}
-                      <span className="relative">{item.label}</span>
-                    </button>
-                  ))}
-                </div>
-              </LayoutGroup>
-              <AnimatePresence>
-                {intent === 'site' && (
-                  <motion.p
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    exit={{ opacity: 0, height: 0 }}
-                    className="overflow-hidden text-[13px] text-[var(--a-muted)]"
-                  >
-                    <span className="mt-3 block">
-                      Websites and apps for businesses go through my studio,{' '}
-                      <a href={STUDIO_URL} target="_blank" rel="noreferrer" className="text-[var(--a-blue)]">CubicTech ↗</a>. Writing here works too.
-                    </span>
-                  </motion.p>
-                )}
-              </AnimatePresence>
+              <IntentPicker name={`${idPrefix}-intent`} value={values.intent} onChange={(id) => form.setField('intent', id)} />
+              <AnimatePresence>{values.intent === 'site' && <StudioNote />}</AnimatePresence>
             </div>
 
             <div className="grid gap-5 sm:grid-cols-2">
-              <Field label="Name" error={errors.name}>
-                <input value={values.name} onChange={update('name')} autoComplete="name" placeholder="Your name" className={inputClass(errors.name)} />
-              </Field>
-              <Field label="Email" error={errors.email}>
-                <input type="email" value={values.email} onChange={update('email')} autoComplete="email" placeholder="you@company.com" className={inputClass(errors.email)} />
-              </Field>
+              <FormField label="Name" error={errors.name}>
+                <input
+                  {...form.registerField('name')}
+                  name="name"
+                  autoComplete="name"
+                  autoCapitalize="words"
+                  enterKeyHint="next"
+                  placeholder="Your name"
+                  maxLength={CONTACT_LIMITS.nameMax}
+                  required
+                />
+              </FormField>
+              <FormField label="Email" error={errors.email}>
+                <input
+                  {...form.registerField('email')}
+                  type="email"
+                  name="email"
+                  inputMode="email"
+                  autoComplete="email"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  enterKeyHint="next"
+                  placeholder="you@company.com"
+                  maxLength={CONTACT_LIMITS.emailMax}
+                  required
+                />
+              </FormField>
             </div>
 
-            <Field label="Message" error={errors.message}>
+            <FormField
+              label="Message"
+              error={errors.message}
+              hint={`At least ${CONTACT_LIMITS.messageMin} characters.`}
+              aside={<Counter length={values.message.length} />}
+            >
               <textarea
+                {...form.registerField('message')}
+                name="message"
                 rows={6}
-                value={values.message}
-                onChange={update('message')}
-                placeholder={activeIntent.placeholder}
-                className={`${inputClass(errors.message)} resize-none`}
-                maxLength={4000}
+                placeholder={PLACEHOLDERS[values.intent] ?? PLACEHOLDERS['']}
+                maxLength={CONTACT_LIMITS.messageMax}
+                className="min-h-[160px] resize-y"
+                required
               />
-              <span className="self-end text-[12px] tabular-nums text-[#6e6e73]">{values.message.length} / 4000</span>
-            </Field>
+            </FormField>
 
-            {/* Honeypot: real people never see or fill this. */}
-            <input type="text" name="company" tabIndex={-1} autoComplete="off" value={values.company} onChange={update('company')} className="hidden" aria-hidden="true" />
+            {/* Honeypot: hidden from people and screen readers; bots that fill it are ignored. */}
+            <div aria-hidden="true" className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden">
+              <label htmlFor={`${idPrefix}-website`}>Website (leave blank)</label>
+              <input
+                id={`${idPrefix}-website`}
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                value={values.website}
+                onChange={(event) => form.setField('website', event.target.value)}
+              />
+            </div>
 
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <button type="submit" disabled={status === 'sending'} className="a-btn min-w-[170px] cursor-pointer border-0 disabled:opacity-60">
-                {status === 'sending' ? 'Sending…' : 'Send message'}
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <button
+                type="submit"
+                disabled={sending}
+                className="a-btn w-full cursor-pointer border-0 disabled:cursor-wait disabled:opacity-70 sm:w-auto sm:min-w-[180px]"
+              >
+                {sending ? (
+                  <>
+                    <Spinner /> Sending…
+                  </>
+                ) : (
+                  <>
+                    Send message <span aria-hidden="true">→</span>
+                  </>
+                )}
               </button>
-              {status === 'error' ? (
-                <p className="text-[13px] text-[#ff6482]">
-                  {serverError ? `${serverError}. ` : 'Couldn’t send just now. '}
-                  Or email me at <a href={`mailto:${fallbackEmail}`} className="underline">{fallbackEmail}</a>.
-                </p>
-              ) : (
-                <p className="text-[12px] text-[#6e6e73]">Goes straight to my inbox. No newsletter, ever.</p>
-              )}
+              <div id={`${idPrefix}-status`} aria-live="polite" className="sm:max-w-[34ch] sm:text-right">
+                <StatusLine status={status} serverError={form.serverError} errorCount={form.errorCount} fallbackEmail={fallbackEmail} />
+              </div>
             </div>
           </motion.form>
         )}

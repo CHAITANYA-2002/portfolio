@@ -1,0 +1,3 @@
+# Copy to .dev.vars for `npm run dev:worker`. .dev.vars is git-ignored.
+# Point the contact relay at a local test endpoint so local submissions never reach the real inbox.
+CONTACT_FORWARD_URL=http://127.0.0.1:8799/api/contact

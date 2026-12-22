@@ -115,8 +115,8 @@ const Hero = ({ ready = true }) => {
           <motion.div variants={intro} custom={0.52} className="mt-10 flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
             <a href="#work" className="a-btn">See the work</a>
             <a href="#projects" className="a-btn a-btn-ghost">All {portfolioData.projects.length} projects</a>
-            <a href="#studio" className="a-link">
-              Hire me <span aria-hidden="true">›</span>
+            <a href="#contact" className="a-link">
+              Get in touch <span aria-hidden="true">›</span>
             </a>
           </motion.div>
           <motion.a

@@ -15,11 +15,9 @@ const WhatsAppIcon = (props) => (
   </svg>
 );
 
-const CopyButton = ({ text }) => {
+const CopyButton = ({ text, label }) => {
   const [copied, setCopied] = useState(false);
-  const copy = async (event) => {
-    event.preventDefault();
-    event.stopPropagation();
+  const copy = async () => {
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
@@ -32,40 +30,50 @@ const CopyButton = ({ text }) => {
     <button
       type="button"
       onClick={copy}
-      className={`relative z-10 cursor-pointer rounded-full border px-3 py-1 text-[12px] font-medium transition ${
+      aria-label={copied ? `${label} copied` : `Copy ${label}`}
+      className={`relative z-10 min-h-11 shrink-0 cursor-pointer rounded-full border px-4 text-[13px] font-medium transition active:scale-95 ${
         copied ? 'border-[#30d158]/40 bg-[#30d158]/10 text-[#30d158]' : 'border-white/15 bg-white/[0.05] text-[var(--a-soft)] hover:text-white'
       }`}
     >
-      {copied ? 'Copied ✓' : 'Copy'}
+      <span aria-hidden="true">{copied ? 'Copied ✓' : 'Copy'}</span>
     </button>
   );
 };
 
+// The icon and text form one link that fills the tile; the optional action (Copy) sits
+// beside it as its own button, so no button is nested inside a link.
 const Method = ({ href, Icon, color, label, value, note, action }) => (
-  <a
-    href={href}
-    target={href.startsWith('http') ? '_blank' : undefined}
-    rel={href.startsWith('http') ? 'noreferrer' : undefined}
-    className="a-tile a-spot group flex items-center gap-4 p-5 no-underline transition hover:-translate-y-0.5"
+  <div
+    className="a-tile a-spot group flex items-stretch gap-3 pr-4 transition hover:-translate-y-0.5 sm:pr-5"
     style={{ '--spot': `${color}26`, '--edge': color }}
   >
-    <span
-      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] border border-white/10 transition group-hover:scale-105"
-      style={{ background: `${color}1f`, color }}
+    <a
+      href={href}
+      target={href.startsWith('http') ? '_blank' : undefined}
+      rel={href.startsWith('http') ? 'noreferrer' : undefined}
+      className="flex min-w-0 flex-1 items-center gap-4 py-4 pl-4 no-underline sm:py-5 sm:pl-5"
     >
-      <Icon className="h-5 w-5" />
+      <span
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] border border-white/10 transition group-hover:scale-105"
+        style={{ background: `${color}1f`, color }}
+        aria-hidden="true"
+      >
+        <Icon className="h-5 w-5" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-[13px] text-[var(--a-muted)]">{label} · {note}</span>
+        <span className="block text-[16px] font-semibold tracking-[-0.015em] text-white [overflow-wrap:anywhere]">{value}</span>
+      </span>
+    </a>
+    <span className="flex items-center">
+      {action ?? <span className="text-[var(--a-muted)] transition group-hover:translate-x-0.5 group-hover:text-white" aria-hidden="true">›</span>}
     </span>
-    <span className="min-w-0 flex-1">
-      <span className="block text-[13px] text-[var(--a-muted)]">{label} · {note}</span>
-      <span className="block truncate text-[16px] font-semibold tracking-[-0.015em] text-white">{value}</span>
-    </span>
-    {action ?? <span className="text-[var(--a-muted)] transition group-hover:translate-x-0.5 group-hover:text-white" aria-hidden="true">›</span>}
-  </a>
+  </div>
 );
 
 const ContactMethods = ({ email }) => (
   <div className="grid gap-3">
-    <Method href={`mailto:${email}`} Icon={MailIcon} color="#2997ff" label="Email" note="best for detail" value={email} action={<CopyButton text={email} />} />
+    <Method href={`mailto:${email}`} Icon={MailIcon} color="#2997ff" label="Email" note="best for detail" value={email} action={<CopyButton text={email} label="email address" />} />
     <Method href="https://wa.me/917976989699" Icon={WhatsAppIcon} color="#30d158" label="WhatsApp" note="quickest" value="+91 79769 89699" />
     <Method href={portfolioData.linkedin} Icon={LinkedInIcon} color="#0a84ff" label="LinkedIn" note="professional" value="in/chaitanya-khurana10" />
     <Method href="https://github.com/CHAITANYA-2002" Icon={GitHubIcon} color="#f5f5f7" label="GitHub" note="the code" value="CHAITANYA-2002" />

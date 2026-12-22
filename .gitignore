@@ -25,3 +25,9 @@ dist-ssr
 
 # Cloudflare Wrangler local state
 .wrangler
+
+# Local Worker variables (copy .dev.vars.example)
+.dev.vars
+
+# Local launch configs
+.claude/
