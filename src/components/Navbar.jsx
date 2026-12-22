@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import MobileMenu from './nav/MobileMenu';
+import { releasePageLock } from './nav/pageLock';
 import useActiveSection from './nav/useActiveSection';
 
 const navLinks = [
@@ -74,6 +75,7 @@ const Navbar = () => {
   }, []);
 
   const closeMenu = useCallback(({ restoreFocus } = {}) => {
+    releasePageLock();
     setIsMobileOpen(false);
     if (restoreFocus) toggleRef.current?.focus();
   }, []);

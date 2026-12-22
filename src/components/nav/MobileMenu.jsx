@@ -2,25 +2,15 @@ import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { portfolioData } from '../../data/portfolio';
-import { lenisRef } from '../smoothScrollState';
+import { lockPage, releasePageLock } from './pageLock';
 
 const WHATSAPP_URL = 'https://wa.me/917976989699';
 const EASE = [0.16, 1, 0.3, 1];
 
-// While the menu is open the page behind it stops scrolling and leaves the tab order.
 const usePageLock = () => {
   useEffect(() => {
-    const root = document.documentElement;
-    const previousOverflow = root.style.overflow;
-    const behind = [document.querySelector('main'), document.querySelector('footer')].filter(Boolean);
-    root.style.overflow = 'hidden';
-    lenisRef.current?.stop();
-    behind.forEach((node) => node.setAttribute('inert', ''));
-    return () => {
-      root.style.overflow = previousOverflow;
-      lenisRef.current?.start();
-      behind.forEach((node) => node.removeAttribute('inert'));
-    };
+    lockPage();
+    return releasePageLock;
   }, []);
 };
 
