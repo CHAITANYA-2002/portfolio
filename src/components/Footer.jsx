@@ -18,14 +18,14 @@ const Footer = () => {
         <p>
           Copyright © {year} {portfolioData.name}. Designed and built by hand.
         </p>
-        <nav className="flex flex-wrap gap-x-5 gap-y-2">
+        <nav aria-label="Footer" className="-mx-2 flex flex-wrap gap-x-1 md:mx-0 md:gap-x-5 md:gap-y-2">
           {links.map(([label, to]) =>
             to.startsWith('http') ? (
-              <a key={to} href={to} target="_blank" rel="noreferrer" className="text-[#86868b] no-underline hover:text-white">
+              <a key={to} href={to} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center px-2 text-[#86868b] no-underline hover:text-white md:min-h-0 md:px-0">
                 {label}
               </a>
             ) : (
-              <Link key={to} to={to} className="text-[#86868b] no-underline hover:text-white">
+              <Link key={to} to={to} className="inline-flex min-h-11 items-center px-2 text-[#86868b] no-underline hover:text-white md:min-h-0 md:px-0">
                 {label}
               </Link>
             ),

@@ -418,6 +418,42 @@
   display: none;
 }
 
+/* ---------- Touch: comfortable targets and pressed states ---------- */
+
+.a-btn:active {
+  transform: scale(0.97);
+}
+
+.a-btn:focus-visible,
+.a-link:focus-visible,
+.a-segment button:focus-visible {
+  outline: 2px solid var(--a-blue, #2997ff);
+  outline-offset: 3px;
+}
+
+/* Anchor jumps without smooth scrolling still land below the fixed navbar. */
+.apple section[id] {
+  scroll-margin-top: 56px;
+}
+
+/* Phones and touch screens: every standalone link and control is at least 44px tall. */
+@media (max-width: 767px), (pointer: coarse) {
+  .a-link {
+    min-height: 44px;
+  }
+
+  .a-segment button {
+    min-height: 44px;
+    padding: 0 16px;
+  }
+
+  .a-tap {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
 /* ---------- Motion: keynote-style scroll story ---------- */
 
 /* Words slide up through a mask. Padding keeps ascenders and descenders inside the clip. */

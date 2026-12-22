@@ -58,7 +58,7 @@ const WorkHero = ({ project, meta, index }) => {
       <motion.div style={reduceMotion ? undefined : { opacity: copyOpacity, y: copyY }} className="a-gpu relative">
         <div className="a-shell text-center">
           <motion.div {...motionProps(0)} className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
-            <Link to="/#projects" className="a-mono no-underline transition hover:text-white">
+            <Link to="/#projects" className="a-mono a-tap no-underline transition hover:text-white">
               ‹ All projects
             </Link>
             <span className="a-mono" style={{ color: meta.accent }}>

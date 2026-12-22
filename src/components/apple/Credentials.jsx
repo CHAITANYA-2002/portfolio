@@ -12,7 +12,7 @@ const { patents, publications, certifications, education } = portfolioData;
 const glow = (color) => ({ '--spot': `${color}26`, '--edge': color });
 
 const ResearchCard = ({ vendor, kicker, status, title, lines, href, linkLabel, color }) => (
-  <Reveal className="a-tile a-spot flex flex-col justify-between p-9 md:p-11" style={glow(color)}>
+  <Reveal className="a-tile a-spot flex flex-col justify-between p-7 sm:p-9 md:p-11" style={glow(color)}>
     <div>
       <div className="flex items-center justify-between gap-4">
         <p className="a-mono" style={{ color }}>{kicker}</p>
@@ -21,18 +21,18 @@ const ResearchCard = ({ vendor, kicker, status, title, lines, href, linkLabel, c
       <h3 className="mt-5 text-[26px] font-bold leading-[1.1] tracking-[-0.03em] text-white md:text-[32px]">{title}</h3>
       <dl className="mt-6 space-y-2">
         {lines.map(([label, value]) => (
-          <div key={label} className="grid grid-cols-[96px_1fr] gap-3 text-[14px]">
+          <div key={label} className="grid grid-cols-[80px_1fr] gap-3 text-[14px] sm:grid-cols-[96px_1fr]">
             <dt className="a-mono pt-[3px]">{label}</dt>
             <dd className="text-[var(--a-soft)]">{value}</dd>
           </div>
         ))}
       </dl>
     </div>
-    <div className="mt-8 flex items-center justify-between gap-4">
+    <div className="mt-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
       <span className="inline-flex items-center gap-2 text-[13px] text-[#30d158]">
         <span className="h-1.5 w-1.5 rounded-full bg-[#30d158]" aria-hidden="true" /> {status}
       </span>
-      <a href={href} target="_blank" rel="noreferrer" className="a-link text-[15px]">
+      <a href={href} target="_blank" rel="noreferrer" className="a-link whitespace-nowrap text-[15px]">
         {linkLabel} <span aria-hidden="true">↗</span>
       </a>
     </div>

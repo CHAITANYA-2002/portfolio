@@ -63,21 +63,21 @@ const ProjectPanel = ({ project, meta, index }) => (
         {project.title}
       </h3>
       <div className="flex flex-wrap gap-2">
-        <Link to={`/work/${project.id}`} className="a-btn min-h-[38px] px-4 text-[15px]">
+        <Link to={`/work/${project.id}`} className="a-btn min-h-[44px] md:min-h-[38px] px-4 text-[15px]">
           Full case study <span aria-hidden="true">→</span>
         </Link>
         {project.liveUrl && (
-          <a href={project.liveUrl} target="_blank" rel="noreferrer" className="a-btn a-btn-ghost min-h-[38px] px-4 text-[15px]">
+          <a href={project.liveUrl} target="_blank" rel="noreferrer" className="a-btn a-btn-ghost min-h-[44px] md:min-h-[38px] px-4 text-[15px]">
             Open live <span aria-hidden="true">↗</span>
           </a>
         )}
         {project.tourUrl && (
-          <a href={project.tourUrl} target="_blank" rel="noreferrer" className="a-btn a-btn-ghost min-h-[38px] px-4 text-[15px]">
+          <a href={project.tourUrl} target="_blank" rel="noreferrer" className="a-btn a-btn-ghost min-h-[44px] md:min-h-[38px] px-4 text-[15px]">
             Product tour <span aria-hidden="true">↗</span>
           </a>
         )}
         {project.repoUrl && (
-          <a href={project.repoUrl} target="_blank" rel="noreferrer" className="a-btn a-btn-ghost min-h-[38px] px-4 text-[15px]">
+          <a href={project.repoUrl} target="_blank" rel="noreferrer" className="a-btn a-btn-ghost min-h-[44px] md:min-h-[38px] px-4 text-[15px]">
             Code &amp; write-up <span aria-hidden="true">↗</span>
           </a>
         )}

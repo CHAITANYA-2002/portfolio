@@ -3,6 +3,7 @@ import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
 import { portfolioData } from '../../data/portfolio';
 import { projectFilters, projectMeta } from '../../data/showcase';
 import ProjectPanel from './ProjectPanel';
+import ProjectSearch from './ProjectSearch';
 import Reveal from './Reveal';
 import MaskedText from './motion/MaskedText';
 
@@ -13,6 +14,14 @@ const projects = portfolioData.projects.map((project, index) => ({
   index,
   meta: projectMeta[project.id] ?? { tags: [], accent: '#2997ff' },
 }));
+
+const haystack = ({ project, meta }) =>
+  [project.title, project.outcome, project.problem, ...(project.techStack ?? []), ...(project.hardSkills ?? []), ...meta.tags]
+    .join(' ')
+    .toLowerCase();
+const searchIndex = new Map(projects.map((entry) => [entry.project.id, haystack(entry)]));
+const matchesQuery = (entry, query) =>
+  query.split(/\s+/).filter(Boolean).every((word) => searchIndex.get(entry.project.id).includes(word));
 
 const countFor = (filter) =>
   filter === 'All' ? projects.length : projects.filter(({ meta }) => meta.tags.includes(filter)).length;
@@ -74,10 +83,15 @@ const RailItem = ({ entry, active, onSelect }) => (
 const ProjectExplorer = () => {
   const [filter, setFilter] = useState('All');
   const [activeId, setActiveId] = useState(projects[0].project.id);
+  const [query, setQuery] = useState('');
+  const normalized = query.trim().toLowerCase();
 
   const visible = useMemo(
-    () => (filter === 'All' ? projects : projects.filter(({ meta }) => meta.tags.includes(filter))),
-    [filter],
+    () =>
+      projects.filter(
+        (entry) => (filter === 'All' || entry.meta.tags.includes(filter)) && (!normalized || matchesQuery(entry, normalized)),
+      ),
+    [filter, normalized],
   );
   const active = visible.find(({ project }) => project.id === activeId) ?? visible[0];
 
@@ -100,11 +114,23 @@ const ProjectExplorer = () => {
             <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#30d158] align-middle" /> Green means you
             can open it live right now.
           </p>
-          <div className="mt-9 flex justify-center">
+          <div className="mt-9 flex flex-col items-center gap-4">
+            <ProjectSearch value={query} onChange={setQuery} />
             <FilterBar active={filter} onChange={changeFilter} />
+            <p id="project-search-count" aria-live="polite" className="text-[13px] text-[var(--a-muted)]">
+              {normalized ? `${visible.length} of ${projects.length} projects match “${query.trim()}”` : ''}
+            </p>
           </div>
         </Reveal>
 
+        {!active ? (
+          <div className="a-tile p-10 text-center">
+            <p className="text-[17px] text-white">No project matches “{query.trim()}”.</p>
+            <button type="button" onClick={() => { setQuery(''); setFilter('All'); }} className="a-link mt-3 cursor-pointer border-0 bg-transparent">
+              Clear search and filters ›
+            </button>
+          </div>
+        ) : (
         <Reveal className="a-tile grid overflow-visible lg:grid-cols-[320px_1fr]">
           <LayoutGroup id="project-rail">
             <nav
@@ -127,6 +153,7 @@ const ProjectExplorer = () => {
             </AnimatePresence>
           </div>
         </Reveal>
+        )}
       </div>
     </section>
   );
