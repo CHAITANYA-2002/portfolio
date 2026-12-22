@@ -7,10 +7,26 @@
     { "pattern": "chaitanyakhurana.com", "custom_domain": true },
     { "pattern": "www.chaitanyakhurana.com", "custom_domain": true }
   ],
+  // Every real route is prerendered to its own .html file (scripts/prerender.mjs), so unknown
+  // addresses can answer with dist/404.html and a 404 status instead of a soft 200.
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "not_found_handling": "single-page-application",
+    "not_found_handling": "404-page",
     "run_worker_first": true
-  }
+  },
+  // Where /api/contact relays enquiries: the CubicTech inbox, shared with the studio site.
+  // Override locally in .dev.vars (see .dev.vars.example) so tests never reach the real inbox.
+  "vars": {
+    "CONTACT_FORWARD_URL": "https://cubictech.chaitanyakhurana.com/api/contact"
+  },
+  // Per-IP limit for the contact form: 3 messages a minute. namespace_id is any number
+  // unique to this Cloudflare account; Cloudflare creates the limiter on deploy.
+  "ratelimits": [
+    {
+      "name": "CONTACT_LIMITER",
+      "namespace_id": "4190",
+      "simple": { "limit": 3, "period": 60 }
+    }
+  ]
 }

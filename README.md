@@ -55,10 +55,34 @@ Open the local Vite URL shown in the terminal, usually `http://localhost:5173`.
 
 | Command | Purpose |
 |---|---|
-| `npm run dev` | Start the local development server. |
-| `npm run build` | Create a production build. |
+| `npm run dev` | Start the local development server (proxies `/api` to the Worker on port 8787). |
+| `npm run dev:worker` | Run the Cloudflare Worker locally (serves `dist/` and `/api/contact`). |
+| `npm run build` | Production build, then `scripts/prerender.mjs` writes one HTML file per route, `404.html` and `sitemap.xml`. |
+| `npm run deploy` | Build and deploy the Worker with Wrangler. |
 | `npm run preview` | Preview the production build locally. |
 | `npm run lint` | Run ESLint checks. |
+
+## Contact form
+
+The form (home page `#contact` and `/contact`) posts to `POST /api/contact` in the Worker
+(`worker/contact.js`). The Worker checks the origin, validates the fields with the same rules as
+the browser (`shared/contactRules.js`), drops honeypot submissions, limits each IP to 3 messages a
+minute, then relays the message to the CubicTech inbox (Cubic OS), so both sites share one lead list.
+
+| Setting | Where | Purpose |
+|---|---|---|
+| `CONTACT_FORWARD_URL` | `wrangler.jsonc` → `vars` | Inbox endpoint. Defaults to `https://cubictech.chaitanyakhurana.com/api/contact`. |
+| `CONTACT_LIMITER` | `wrangler.jsonc` → `ratelimits` | Per-IP rate limit (3 per 60 s). Created by Cloudflare on deploy. |
+
+No secrets are needed. For local testing, copy `.dev.vars.example` to `.dev.vars` so submissions go
+to a local endpoint instead of the real inbox.
+
+## SEO
+
+Route titles, descriptions, canonical URLs, share cards and JSON-LD live in `src/seo/routeMeta.js`.
+The app renders them at runtime (`src/components/SEO.jsx`) and the build writes the same tags, plus a
+plain-text snapshot of each page, into static HTML for crawlers that don't run JavaScript. Unknown
+addresses return `404.html` with a real 404 status.
 
 ## Portfolio Focus
 

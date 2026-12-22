@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.mjs",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "dev:worker": "npx wrangler dev --port 8787 --ip 127.0.0.1",
+    "deploy": "vite build && npx wrangler deploy"
   },
   "dependencies": {
     "clsx": "^2.1.1",

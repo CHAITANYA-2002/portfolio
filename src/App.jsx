@@ -15,6 +15,7 @@ import Home from './pages/Home';
 const Contact = lazy(() => import('./pages/Contact'));
 const Experiments = lazy(() => import('./pages/Experiments'));
 const Work = lazy(() => import('./pages/Work'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
 import './styles/globals.css';
 import './styles/apple.css';
@@ -58,6 +59,7 @@ function App() {
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/experiments" element={<Experiments />} />
                 <Route path="/work/:id" element={<Work />} />
+                <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>
           </main>

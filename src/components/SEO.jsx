@@ -1,91 +1,36 @@
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
-import { portfolioData } from '../data/portfolio';
+import { SITE_NAME, canonicalFor, getRouteMeta } from '../seo/routeMeta';
 
-const pageMeta = {
-  '/': {
-    title: 'Chaitanya Khurana | Technical Product Manager & AI Builder',
-    description: 'Chaitanya Khurana designs, builds and ships AI products: voice agents, fintech models, data platforms and the apps around them. Explore selected projects, certifications and published research.',
-  },
-  '/contact': {
-    title: 'Contact — Chaitanya Khurana',
-    description: 'Get in touch with Chaitanya Khurana for PM engagements, AI product partnerships, or consulting.',
-  },
-  '/experiments': {
-    title: 'Experiments & Technical Lab — Chaitanya Khurana',
-    description: 'A real-time showcase of GitHub repositories, technical experiments, and continuous learning by Chaitanya Khurana.',
-  },
-};
-
+// Title, description, canonical, share cards and structured data for the current route.
+// The same data is written into the static HTML at build time (scripts/prerender.mjs).
 const SEO = () => {
-  const location = useLocation();
-  const meta = pageMeta[location.pathname] || pageMeta['/'];
-  const baseUrl = 'https://chaitanyakhurana.com';
-  const canonicalUrl = `${baseUrl}${location.pathname === '/' ? '' : location.pathname}`;
-  const keywords = [
-    'Chaitanya Khurana',
-    'Technical Product Manager',
-    'AI Product Manager',
-    'FinTech Product Manager',
-    'RAG AI Developer',
-    'Healthcare BI Dashboard',
-    'Product Portfolio',
-    'Data Scientist',
-    'React Portfolio',
-  ].join(', ');
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: portfolioData.name,
-    email: portfolioData.email,
-    telephone: portfolioData.phone,
-    address: portfolioData.location,
-    jobTitle: 'Technical Product Manager',
-    description: meta.description,
-    url: baseUrl,
-    sameAs: [
-      portfolioData.linkedin,
-      portfolioData.github,
-    ],
-    knowsAbout: [
-      'Artificial Intelligence',
-      'FinTech',
-      'Healthcare Business Intelligence',
-      'Product Management',
-      'Data Science',
-      'Cloud Engineering',
-    ],
-    hasPart: portfolioData.projects.map((project) => ({
-      '@type': 'CreativeWork',
-      name: project.title,
-      description: project.impact,
-      keywords: [...(project.techStack || []), ...(project.hardSkills || [])].join(', '),
-    })),
-  };
+  const { pathname } = useLocation();
+  const meta = getRouteMeta(pathname);
+  const canonical = canonicalFor(meta);
 
   return (
     <Helmet>
       <title>{meta.title}</title>
       <meta name="description" content={meta.description} />
-      <meta name="keywords" content={keywords} />
-      <meta name="author" content={portfolioData.name} />
-      <meta name="robots" content="index, follow, max-image-preview:large" />
-      <link rel="canonical" href={canonicalUrl} />
-      <meta property="og:type" content="website" />
-      <meta property="og:site_name" content="Chaitanya Khurana Portfolio" />
+      <meta name="robots" content={meta.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+      <link rel="canonical" href={canonical} />
+      <meta property="og:type" content={meta.type} />
+      <meta property="og:site_name" content={SITE_NAME} />
+      <meta property="og:locale" content="en_IN" />
+      <meta property="og:url" content={canonical} />
       <meta property="og:title" content={meta.title} />
       <meta property="og:description" content={meta.description} />
-      <meta property="og:url" content={canonicalUrl} />
-      <meta property="og:locale" content="en_IN" />
-      <meta property="og:image" content={`${baseUrl}/og-card.jpg`} />
-      <meta property="og:image:alt" content="Chaitanya Khurana portfolio: Idea to launch. Every layer." />
+      <meta property="og:image" content={meta.image.url} />
+      <meta property="og:image:alt" content={meta.image.alt} />
+      {meta.image.width && <meta property="og:image:width" content={String(meta.image.width)} />}
+      {meta.image.height && <meta property="og:image:height" content={String(meta.image.height)} />}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={meta.title} />
       <meta name="twitter:description" content={meta.description} />
-      <meta name="twitter:image" content={`${baseUrl}/og-card.jpg`} />
-      <script type="application/ld+json">
-        {JSON.stringify(structuredData)}
-      </script>
+      <meta name="twitter:image" content={meta.image.url} />
+      <meta name="twitter:image:alt" content={meta.image.alt} />
+      <script type="application/ld+json">{JSON.stringify(meta.jsonLd)}</script>
     </Helmet>
   );
 };
