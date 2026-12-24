@@ -481,14 +481,14 @@ export const portfolioData = {
       results: [
         { value: "11 checks", label: "Run at drafting, approval and sending" },
         { value: "0 autopilot", label: "A person approves every email" },
-        { value: "179 tests", label: "Including real SMTP and IMAP servers" }
+        { value: "189 tests", label: "Including real SMTP and IMAP servers" }
       ],
       highlights: [
         "Drafts written by Claude or a built-in writer, from facts with their sources.",
         "An approval desk that shows the facts and the 11 checks next to each draft.",
         "Sends over SMTP and reads replies over IMAP, with warm-up limits and a stop button.",
         "Replies sorted into ten kinds, with an answer drafted. Opt-outs are kept for good.",
-        "Test mode, three user roles, full history and spreadsheet exports."
+        "Team alerts, a CRM connection, daily backups, three user roles and a full history."
       ],
       techStack: ["Next.js", "TypeScript", "PostgreSQL", "Claude API", "SMTP / IMAP"],
       hardSkills: ["Agent Design", "LLM Guardrails", "Email Deliverability", "Concurrency"],
