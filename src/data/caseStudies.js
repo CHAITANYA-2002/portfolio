@@ -47,9 +47,9 @@ export const galleries = {
     { src: work('interviewly', 1), title: 'The workspace', caption: 'Three steps to the next interview: bring your experience, have the conversation, reflect and improve.' },
   ],
   'flowops-sdr': [
-    { src: work('flowops-sdr', 1), title: 'Agent console', caption: 'Every prospect researched, every check run and every draft waiting for a human, live.' },
-    { src: work('flowops-sdr', 2), title: 'Deliverability', caption: 'Sending reputation spent like a budget: daily caps, warm-up, and an automatic pause on a bounce spike.' },
-    { src: work('flowops-sdr', 3), title: 'Gate lab', caption: 'Make up any prospect and try to get a bad email past the 11 checks.' },
+    { src: work('flowops-sdr', 4), title: 'Approval desk', caption: 'Each draft waits here with the facts it uses and the 11 checks beside it.' },
+    { src: work('flowops-sdr', 5), title: 'Stopped', caption: 'Someone added a number nobody can back up, so this email cannot be approved.' },
+    { src: work('flowops-sdr', 6), title: 'Replies', caption: 'The words that decided the label are marked, and an answer is ready to edit.' },
   ],
   'ipo-predictor': [
     { src: work('ipo-predictor', 1), title: 'Does following it pay?', caption: 'Forward test on 78 new IPOs: applying to every issue, only to 30x+ books, or following the desk, one lot each.' },

@@ -473,27 +473,27 @@ export const portfolioData = {
     {
       id: "flowops-sdr",
       title: "FlowOps — AI Sales Outreach Agent",
-      outcome: "Researches, Writes & Follows Up",
-      problem: "Founders know outbound works but cannot spend hours a day researching prospects, writing emails and following up.",
-      impact: "Built a working client demo of an AI sales development rep that researches prospects, writes personal outreach, follows up and books meetings for a human to close. The prospects are fictional and no email is ever really sent.",
-      approach: "Combined prospect research and fit scoring with personalised five-touch sequences, reply classification and a gate of 11 deliverability and compliance checks before anything sends.",
-      challenge: "Outbound at scale usually means spam. The agent had to write like a person who had done the research, know when to stop, and never send anything that would burn the sender's domain.",
+      outcome: "Drafts, Waits for Approval & Follows Up",
+      problem: "Founders know outbound works, but one careless or made-up email can cost them a relationship.",
+      impact: "Built self-hosted outreach software: Claude drafts from checked facts, a person approves every email, and it sends from the company's own mailbox. The public sample uses invented people and sends nothing.",
+      approach: "Every draft is fact-checked in code, held for approval, and put through 11 checks that run again in the second before sending. Replies are read over IMAP and stop the sequence at once.",
+      challenge: "An outreach tool must never send twice, never miss an opt-out and never invent a claim. Emails are claimed in the database before sending, a reply and its consequences are stored together, and any number without a source blocks the email.",
       results: [
-        { value: "11 checks", label: "Deliverability and compliance per send" },
-        { value: "4 reply types", label: "Interested, objection, not now, referral" },
-        { value: "5 touches", label: "Personalised sequence per prospect" }
+        { value: "11 checks", label: "Run at drafting, approval and sending" },
+        { value: "0 autopilot", label: "A person approves every email" },
+        { value: "179 tests", label: "Including real SMTP and IMAP servers" }
       ],
       highlights: [
-        "Prospect research and fit scoring before any email is written.",
-        "Personalised five-touch email sequences, from a trigger-based intro to a polite break-up.",
-        "Reply classification: interested, objection, not now and referral.",
-        "11 deliverability and compliance checks before every send, with domain warm-up, daily caps and an automatic pause on a bounce spike.",
-        "Live console: run two weeks of outbound, approve drafts, reply as a prospect, and test any prospect in the Gate lab."
+        "Drafts written by Claude or a built-in writer, from facts with their sources.",
+        "An approval desk that shows the facts and the 11 checks next to each draft.",
+        "Sends over SMTP and reads replies over IMAP, with warm-up limits and a stop button.",
+        "Replies sorted into ten kinds, with an answer drafted. Opt-outs are kept for good.",
+        "Test mode, three user roles, full history and spreadsheet exports."
       ],
-      techStack: ["JavaScript (ES modules)", "Rules Engine", "Node test runner"],
-      hardSkills: ["Agent Design", "Simulation", "Email Deliverability", "Classification"],
+      techStack: ["Next.js", "TypeScript", "PostgreSQL", "Claude API", "SMTP / IMAP"],
+      hardSkills: ["Agent Design", "LLM Guardrails", "Email Deliverability", "Concurrency"],
       softSkills: ["B2B Sales", "Compliance Awareness", "Go-to-market"],
-      liveUrl: "https://chaitanya-2002.github.io/client-work/sdr-email-agent-demo/sdr-client-demo.html"
+      liveUrl: "https://flowops-sample.vercel.app"
     },
     {
       id: "briefcase",

@@ -48,7 +48,7 @@ export const projectMeta = {
   'superfox-roam': { tags: ['AI', 'Web'], accent: '#5e5ce6', image: '/shots/superfox-roam.jpg', urlLabel: 'superfox roam · travel' },
   interviewly: { tags: ['AI', 'Web'], accent: '#bf5af2', image: '/shots/interviewly.jpg', urlLabel: 'interviewly · ai interviewer' },
   'alsisar-haveli': { tags: ['Web'], accent: '#d6a77a', image: '/shots/alsisar-haveli.jpg', urlLabel: 'alsisar-haveli-demo.vercel.app' },
-  'flowops-sdr': { tags: ['AI'], accent: '#30d158', image: '/shots/flowops-sdr.jpg', urlLabel: 'flowops · ai sales agent' },
+  'flowops-sdr': { tags: ['AI'], accent: '#30d158', image: '/shots/flowops-approvals.jpg', urlLabel: 'flowops · ai sales agent' },
   briefcase: { tags: ['AI'], accent: '#64d2ff', image: '/shots/briefcase.jpg', urlLabel: 'briefcase · runs on 127.0.0.1' },
   abharsh: { tags: ['Healthcare', 'Web'], accent: '#30d158', image: '/shots/abharsh.jpg', urlLabel: 'abharsh.com' },
 };
