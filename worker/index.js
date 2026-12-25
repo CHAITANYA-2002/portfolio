@@ -6,7 +6,10 @@ import { handleContact } from './contact.js';
 const CANONICAL_HOST = 'chaitanyakhurana.com'
 
 // Project pages that moved. Old links in chats and search results keep working.
-const MOVED = new Map([['/work/stripe-crm-dashboard', '/work/mahina']])
+const MOVED = new Map([
+  ['/work/stripe-crm-dashboard', '/work/revantis'],
+  ['/work/mahina', '/work/revantis'],
+])
 
 export default {
   async fetch(request, env) {
