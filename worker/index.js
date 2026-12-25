@@ -5,6 +5,9 @@ import { handleContact } from './contact.js';
 
 const CANONICAL_HOST = 'chaitanyakhurana.com'
 
+// Project pages that moved. Old links in chats and search results keep working.
+const MOVED = new Map([['/work/stripe-crm-dashboard', '/work/mahina']])
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
@@ -13,6 +16,9 @@ export default {
       const target = new URL(url.pathname + url.search, `https://${CANONICAL_HOST}`)
       return Response.redirect(target.toString(), 301)
     }
+
+    const moved = MOVED.get(url.pathname.replace(/\/$/, ''))
+    if (moved) return Response.redirect(new URL(moved, url).toString(), 301)
 
     if (url.pathname === '/api/contact') return handleContact(request, env)
 
