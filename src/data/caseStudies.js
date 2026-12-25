@@ -8,15 +8,15 @@ export const galleries = {
     { src: work('packgrid', 2), title: 'One crate through four stops', caption: 'The route walkthrough starts at the supplier and shows how a crate returns for reuse.' },
     { src: work('packgrid', 3), title: 'Why polypropylene', caption: 'The science page explains the stresses that packaging must handle in transit.' },
   ],
-  revantis: [
-    { src: work('revantis', 1), title: 'Who to call first', caption: 'Customers who renew in the next 60 days, each with the plain reason to worry.' },
-    { src: work('revantis', 2), title: 'Who stayed', caption: 'Customers grouped by when they joined, and how many still paid months later.' },
-    { src: work('revantis', 3), title: 'A year from now', caption: 'Three sliders change the pace; the table sets it beside carrying on as you are.' },
+  helix: [
+    { src: work('helix', 1), title: 'Who to call first', caption: 'Customers who renew in the next 60 days, each with the plain reason to worry.' },
+    { src: work('helix', 2), title: 'Who stayed', caption: 'Customers grouped by when they joined, and how many still paid months later.' },
+    { src: work('helix', 3), title: 'A year from now', caption: 'Three sliders change the pace; the table sets it beside carrying on as you are.' },
   ],
   'llm-email-agent': [
-    { src: work('larkfield-finance', 1), title: 'A guided walkthrough', caption: 'The five decisions behind every message, explained for the client in a few minutes.' },
-    { src: work('larkfield-finance', 2), title: 'The whole borrower lifecycle', caption: 'From enquiry to win-back, and the reason each message exists.' },
-    { src: work('larkfield-finance', 3), title: 'Guardrails first', caption: 'The compliance rules that decide what the agent is never allowed to send.' },
+    { src: work('northwind-finance', 1), title: 'A guided walkthrough', caption: 'The five decisions behind every message, explained for the client in a few minutes.' },
+    { src: work('northwind-finance', 2), title: 'The whole borrower lifecycle', caption: 'From enquiry to win-back, and the reason each message exists.' },
+    { src: work('northwind-finance', 3), title: 'Guardrails first', caption: 'The compliance rules that decide what the agent is never allowed to send.' },
   ],
   'aria-frontdesk': [
     { src: work('aria-frontdesk', 1), title: 'One ordinary Thursday', caption: 'Reminders, a refilled cancellation, a busy line, a medical question handed to a human, a booking at midnight.' },
