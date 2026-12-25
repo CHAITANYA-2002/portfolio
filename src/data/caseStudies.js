@@ -8,10 +8,10 @@ export const galleries = {
     { src: work('packgrid', 2), title: 'One crate through four stops', caption: 'The route walkthrough starts at the supplier and shows how a crate returns for reuse.' },
     { src: work('packgrid', 3), title: 'Why polypropylene', caption: 'The science page explains the stresses that packaging must handle in transit.' },
   ],
-  helix: [
-    { src: work('helix', 1), title: 'Who to call first', caption: 'Customers who renew in the next 60 days, each with the plain reason to worry.' },
-    { src: work('helix', 2), title: 'Who stayed', caption: 'Customers grouped by when they joined, and how many still paid months later.' },
-    { src: work('helix', 3), title: 'A year from now', caption: 'Three sliders change the pace; the table sets it beside carrying on as you are.' },
+  accrova: [
+    { src: work('accrova', 1), title: 'Drag a lead forward', caption: 'Four pipelines, with a score and the next step on every card.' },
+    { src: work('accrova', 2), title: 'Money in, money late', caption: 'What was collected, what is late, and every invoice behind it.' },
+    { src: work('accrova', 3), title: 'Every message in one place', caption: 'Read, reply and use ready answers beside the customer’s details.' },
   ],
   'llm-email-agent': [
     { src: work('northwind-finance', 1), title: 'A guided walkthrough', caption: 'The five decisions behind every message, explained for the client in a few minutes.' },

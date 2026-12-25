@@ -41,29 +41,29 @@ export const portfolioData = {
       liveUrl: "https://packgrid-demo.vercel.app/"
     },
     {
-      id: "helix",
-      title: "Helix — Revenue Analytics Dashboard",
+      id: "accrova",
+      title: "Accrova — Revenue & Customer Dashboard",
       outcome: "Every Rupee Traced to a Customer",
-      problem: "Most revenue dashboards show a line going up. They do not say why it moved, so the owner of a subscription business still has to work out which customers were behind it.",
-      impact: "Built Helix, a revenue dashboard for subscription businesses. One screen shows monthly revenue, what changed, plan mix, biggest customers and urgent renewals, and any figure can be followed to the customer behind it. The demo opens on made-up sample data and also reads your own CSV.",
-      approach: "Started from one plain file with a row for each change: date, customer, plan, monthly amount. Everything else is worked out from those rows: the key figures, the movement chart, who stayed, and where revenue goes next.",
-      challenge: "A dashboard is only useful if it can be trusted. Each month has to open where the last one closed, rates must use finished months only, every worry on the renewals page has to be a stated fact, and a private revenue file must never leave the browser.",
+      problem: "A subscription business keeps its revenue in one tool, its leads in another, and its invoices, email and chats somewhere else. When the total moves, nobody can say why, or who should call whom.",
+      impact: "Built Accrova, one desk for revenue and customers. It shows monthly revenue, what changed and who was behind it, then gives the team pipelines, invoices, an inbox, live chat, cases and tasks to act on it. The demo runs on made-up data in the browser and also reads your own CSV.",
+      approach: "Kept the money and the work apart. Revenue is worked out from one plain list of changes. Leads, invoices, messages and cases sit beside it, and every change to them goes through one tested set of actions.",
+      challenge: "Twenty screens have to agree with each other. Each month opens where the last one closed, invoices match what each customer pays, a rule opens a case only once, and every lead score shows the facts behind it instead of a guess.",
       results: [
-        { value: "7 screens", label: "From the overview to your own data" },
-        { value: "47 tests", label: "On the figures, search and CSV reader" },
+        { value: "20 screens", label: "From the overview to team and settings" },
+        { value: "78 tests", label: "On figures, rules, search and CSV" },
         { value: "0 uploads", label: "Your CSV stays in your browser" }
       ],
       highlights: [
-        "Put five key figures on one screen with a revenue chart and a movement chart that walks from the opening balance to today: joined, came back, paid more, paid less, left.",
-        "Added Ctrl+K search that jumps to any page or customer, light and dark mode, CSV export and confirmations, all without a UI or chart library.",
-        "Listed the customers who renew in the next 60 days, with the ones to call first at the top. A late payment, a 20% fall in usage or 45 quiet days counts as a worry.",
-        "Grouped customers by the quarter they joined and showed how many still paid 3, 6, 9 and 12 months later.",
-        "Rolled the pace of the last six finished months forward a year, with sliders to try a different pace beside it."
+        "Put five key figures on one screen with a revenue chart, month comparison and a movement chart that walks from the opening balance to today.",
+        "Built four sales pipelines (enquiries, sign-ups, trials, win-back) as a drag-and-drop board or a table, with a score and a next step for each lead.",
+        "Added invoices, subscriptions and plans, with bulk actions, late payments and money collected after refunds.",
+        "Gave the team an inbox with ready replies, live chat with waiting times and ratings, and rules that open a case when a customer needs attention.",
+        "Added Ctrl+K search, rupees or dollars, light and dark mode, column choice and CSV export, all without a UI or chart library."
       ],
       techStack: ["React", "TypeScript", "Vite", "Vitest", "SVG charts"],
-      hardSkills: ["Recurring Revenue", "Data Visualization", "Forecasting", "Interface Design"],
+      hardSkills: ["Recurring Revenue", "CRM Workflows", "Data Visualization", "Interface Design"],
       softSkills: ["Product Thinking", "Plain-language Writing", "Privacy by Design"],
-      liveUrl: "https://chaitanya-2002.github.io/client-work/helix/",
+      liveUrl: "https://chaitanya-2002.github.io/client-work/accrova/",
       featured: true
     },
     {
@@ -220,7 +220,7 @@ export const portfolioData = {
     },
     {
       id: "healthcare-bi-admin",
-      title: "VitalView — Healthcare Equipment Ops & BI",
+      title: "Medtrova — Healthcare Equipment Ops & BI",
       outcome: "Lead to Invoice, One Platform",
       problem: "Companies that sell and service lab and diagnostic equipment for hospitals run sales, installed machines, service tickets, AMC renewals and invoices in separate silos, so renewals are missed and SLA breaches go unseen.",
       impact: "Built an operating platform with four permission-scoped portals over one warehouse, covering the full equipment lifecycle from lead to payment. Every record in the demo is synthetic.",
@@ -556,9 +556,9 @@ export const portfolioData = {
       bullets: [
         "AI agents: Aria, a clinic front desk that books and phones patients in English, Hindi and Hinglish; FlowOps, a sales outreach agent; a lifecycle email agent for lenders; and Interviewly, an AI interviewer that plans, runs and scores interviews.",
         "Private and generative AI: Briefcase, legal review on a local model that never leaves the lawyer's laptop; Humorah, which turns a room photo into a shoppable redesign; and an offline RAG chatbot on a Raspberry Pi 5 (LangChain, FAISS) for low-connectivity healthcare, improving semantic response accuracy 40%.",
-        "Revenue operations: led product strategy, PRDs and architecture for an AI RevOps platform, with a RAG knowledge base (BM25, chunking, metadata tagging), support, risk and response-quality agents; and Helix, a revenue dashboard that shows what changed each month and which customer was behind it.",
+        "Revenue operations: led product strategy, PRDs and architecture for an AI RevOps platform, with a RAG knowledge base (BM25, chunking, metadata tagging), support, risk and response-quality agents; and Accrova, a revenue dashboard that shows what changed each month and which customer was behind it.",
         "Fintech: product manager and lead engineer on a P2P lending platform with XGBoost credit scoring, cutting loan defaults 20% and approval cycles 35%; plus CreditLens credit decisioning, the FinSight 360 finance OS, and AML Sentinel, which ranks the riskiest 500 payments a day; and an IPO listing-day predictor whose calls beat applying to every IPO.",
-        "Healthcare: ABHARSH, a live lab website and software that turns blood-testing machine results into human and vet reports; VitalView, an equipment ops and BI platform with four portals; a healthcare employee and lab data system in Flask (scalability up 40%, manual HR work down 35%); and a healthcare firm website.",
+        "Healthcare: ABHARSH, a live lab website and software that turns blood-testing machine results into human and vet reports; Medtrova, an equipment ops and BI platform with four portals; a healthcare employee and lab data system in Flask (scalability up 40%, manual HR work down 35%); and a healthcare firm website.",
         "Web and data: the Superfox Roam travel platform, the Alsisar Haveli hotel website and OS, the Mani D'Oro jewellery storefront, Slopewatch landslide early warning, and reusable NLP pipelines with BERT and LSTM."
       ],
       techStack: ["Python", "TypeScript", "React", "Next.js", "FastAPI", "Flask", "LangChain", "Ollama", "XGBoost", "PostgreSQL", "Power BI", "Raspberry Pi"],

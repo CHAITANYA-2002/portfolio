@@ -7,9 +7,10 @@ const CANONICAL_HOST = 'chaitanyakhurana.com'
 
 // Project pages that moved. Old links in chats and search results keep working.
 const MOVED = new Map([
-  ['/work/stripe-crm-dashboard', '/work/helix'],
-  ['/work/mahina', '/work/helix'],
-  ['/work/revantis', '/work/helix'],
+  ['/work/stripe-crm-dashboard', '/work/accrova'],
+  ['/work/mahina', '/work/accrova'],
+  ['/work/revantis', '/work/accrova'],
+  ['/work/helix', '/work/accrova'],
 ])
 
 export default {
