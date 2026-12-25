@@ -8,15 +8,15 @@ export const galleries = {
     { src: work('packgrid', 2), title: 'One crate through four stops', caption: 'The route walkthrough starts at the supplier and shows how a crate returns for reuse.' },
     { src: work('packgrid', 3), title: 'Why polypropylene', caption: 'The science page explains the stresses that packaging must handle in transit.' },
   ],
-  'stripe-crm-dashboard': [
-    { src: work('stripe-crm-dashboard', 1), title: 'The state of every payment', caption: 'Payment and invoice status side by side, with the customers who spend the most.' },
-    { src: work('stripe-crm-dashboard', 2), title: 'Where MRR moved', caption: 'New, lost and net MRR for the period, bridged month by month.' },
-    { src: work('stripe-crm-dashboard', 3), title: 'Who changed plans', caption: 'Upgrades and downgrades, and what each one did to recurring revenue.' },
+  mahina: [
+    { src: work('mahina', 1), title: 'Who to call first', caption: 'Customers who renew in the next 60 days, each with the plain reason to worry.' },
+    { src: work('mahina', 2), title: 'Who stayed', caption: 'Customers grouped by when they joined, and how many still paid months later.' },
+    { src: work('mahina', 3), title: 'A year from now', caption: 'Three sliders change the pace; the table sets it beside carrying on as you are.' },
   ],
   'llm-email-agent': [
-    { src: work('llm-email-agent', 1), title: 'A guided walkthrough', caption: 'The five decisions behind every message, explained for the client in a few minutes.' },
-    { src: work('llm-email-agent', 2), title: 'The whole borrower lifecycle', caption: 'From enquiry to win-back, and the reason each message exists.' },
-    { src: work('llm-email-agent', 3), title: 'Guardrails first', caption: 'The compliance rules that decide what the agent is never allowed to send.' },
+    { src: work('tamarind-row', 1), title: 'A guided walkthrough', caption: 'The five decisions behind every message, explained for the client in a few minutes.' },
+    { src: work('tamarind-row', 2), title: 'The whole borrower lifecycle', caption: 'From enquiry to win-back, and the reason each message exists.' },
+    { src: work('tamarind-row', 3), title: 'Guardrails first', caption: 'The compliance rules that decide what the agent is never allowed to send.' },
   ],
   'aria-frontdesk': [
     { src: work('aria-frontdesk', 1), title: 'One ordinary Thursday', caption: 'Reminders, a refilled cancellation, a busy line, a medical question handed to a human, a booking at midnight.' },

@@ -43,13 +43,13 @@ const HeroStack = ({ ready }) => {
           style={reduceMotion ? undefined : { x: sideShift }}
           className="a-gpu absolute -right-2 top-10 hidden w-[46%] opacity-70 md:block"
         >
-          <BrowserFrame src="/shots/healthcare-bi-admin.jpg" alt="VitalView enterprise platform" url="vitalview" still />
+          <BrowserFrame src="/shots/yantrabook.jpg" alt="Yantrabook equipment operations platform" url="yantrabook" still />
         </motion.div>
         <motion.div
           style={reduceMotion ? undefined : { x: sideShiftLeft }}
           className="a-gpu absolute -left-2 top-10 hidden w-[46%] opacity-70 md:block"
         >
-          <BrowserFrame src="/shots/stripe-crm-dashboard.jpg" alt="Helix revenue dashboard" url="helix" still />
+          <BrowserFrame src="/shots/mahina.jpg" alt="Mahina revenue passbook" url="mahina" still />
         </motion.div>
         <div className="relative mx-auto w-full md:w-[72%]">
           <BrowserFrame

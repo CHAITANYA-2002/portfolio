@@ -16,7 +16,7 @@ export const labNotes = {
   },
   'client-work': {
     category: 'Web & apps',
-    blurb: 'Client-facing demos that run on sample data: the Helix revenue dashboard, AI lifecycle email agents and the VitalView enterprise platform.',
+    blurb: 'Client-facing demos that run on sample data: the Mahina revenue passbook, AI lifecycle email agents and the Yantrabook equipment platform.',
     caseStudy: true,
   },
   jwellery: {

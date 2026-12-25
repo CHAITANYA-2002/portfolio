@@ -41,34 +41,34 @@ export const portfolioData = {
       liveUrl: "https://packgrid-demo.vercel.app/"
     },
     {
-      id: "stripe-crm-dashboard",
-      title: "Helix — Stripe Analytics + CRM Dashboard",
-      outcome: "Revenue Health in One View",
-      problem: "Subscription businesses rebuild MRR, churn and trial conversion by hand in spreadsheets, so a failed payment or a cancellation is noticed days after someone could have acted on it.",
-      impact: "Built Helix, a subscription-analytics and CRM front end that turns Stripe-shaped data into MRR, churn and at-risk accounts, then opens a case for whoever should act. The public demo runs on an in-memory mock dataset, with no Stripe account or backend.",
-      approach: "Modelled Stripe objects (subscriptions, invoices, charges, refunds) into MRR, ARR, churn, LTV and trial conversion, put a four-pipeline CRM on top, and turned billing and sales events into cases with an owner, a severity and a set of resolutions.",
-      challenge: "Revenue truth is scattered across Stripe objects (subscriptions, invoices, charges, refunds) with currency pools and billing intervals that never reconcile cleanly. The system had to compute defensible MRR and churn while flagging at-risk accounts before a human noticed them.",
+      id: "mahina",
+      title: "Mahina — Recurring Revenue Passbook",
+      outcome: "Every Rupee Traced to a Customer",
+      problem: "Most revenue dashboards show a line going up. They do not say why it moved, so the owner of a subscription business still has to work out which customers were behind it.",
+      impact: "Built Mahina (Hindi for “month”), which keeps recurring revenue like a bank passbook: an opening balance, each entry, a closing balance. Any figure can be followed to the customer behind it. The demo opens on a made-up sample book and also reads your own CSV.",
+      approach: "Started from one plain file with a row for each change: date, customer, plan, monthly amount. Everything else is worked out from those rows: the entries, the monthly pages, who stayed, and where the balance goes next.",
+      challenge: "A passbook is only useful if it can be trusted. Each month has to open where the last one closed, every worry on the renewals page has to be a stated fact, and a private revenue file must never leave the browser.",
       results: [
-        { value: "8 case types", label: "From payment overdue to demo booked" },
-        { value: "4 pipelines", label: "Sales inquiry, signup, trial, win-back" },
-        { value: "USD ↔ INR", label: "Every metric re-pools on one toggle" }
+        { value: "6 screens", label: "From this month’s entries to your own book" },
+        { value: "39 tests", label: "On the figures and the CSV reader" },
+        { value: "0 uploads", label: "Your CSV stays in your browser" }
       ],
       highlights: [
-        "Computed MRR, ARR, churn, LTV, ARPU and trial conversion from Stripe-shaped data, normalising currencies and billing intervals.",
-        "Turned billing and sales events into 8 case types (payment overdue, trialing, cancelling, cancelled, missed chat, signup pending, let's talk, demo booked), each with a severity and its own resolutions.",
-        "Built four CRM pipelines (sales inquiry, signup, trial, win-back) with founder and sales views, quality scoring, activity timelines and an AI next-step suggestion.",
-        "Showed MRR movement month by month (new, lost and net) and exactly which customers upgraded, downgraded or left.",
-        "Wrote typed API clients for a real backend; in the demo an in-memory mock store answers every call, so every page runs unchanged and edits persist for the session."
+        "Made each month a passbook page: who joined, came back, paid more, paid less or left, with a running balance and a CSV to save.",
+        "Listed the customers who renew in the next 60 days, with the ones to call first at the top. A late payment, a 20% fall in usage or 45 quiet days counts as a worry.",
+        "Grouped customers by the quarter they joined and showed how many still paid 3, 6, 9 and 12 months later.",
+        "Rolled the pace of the last six finished months forward a year, with sliders to try a different pace beside it.",
+        "Read a pasted or chosen CSV in the browser and kept it in that browser’s storage, with no backend."
       ],
-      techStack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Axios", "Stripe data model"],
-      hardSkills: ["Revenue Analytics", "CRM Systems", "Data Modeling", "Dashboarding"],
-      softSkills: ["Product Strategy", "Stakeholder Reporting", "SaaS Domain Knowledge"],
-      liveUrl: "https://chaitanya-2002.github.io/client-work/helix/",
+      techStack: ["React", "TypeScript", "Vite", "Vitest", "CSS"],
+      hardSkills: ["Recurring Revenue", "Data Modeling", "Forecasting", "Interface Design"],
+      softSkills: ["Product Thinking", "Plain-language Writing", "Privacy by Design"],
+      liveUrl: "https://chaitanya-2002.github.io/client-work/mahina/",
       featured: true
     },
     {
       id: "llm-email-agent",
-      title: "Northwind — Lending Lifecycle Email Agent",
+      title: "Tamarind Row — Lending Lifecycle Email Agent",
       outcome: "Inquiry to Win-back, Compliant by Design",
       problem: "A lender's borrower emails, from the first inquiry through collections to win-back, were written by hand and inconsistently. Letting an AI write them instead risks a wrong figure, a missing disclosure or a message nobody approved.",
       impact: "Designed a lifecycle email agent for a lender and built it as an interactive client demo: it reads each borrower's loan data, decides whether a message is warranted, drafts it with real numbers and disclosures, runs a 10-check compliance gate and waits for one-click human approval.",
@@ -220,7 +220,7 @@ export const portfolioData = {
     },
     {
       id: "healthcare-bi-admin",
-      title: "VitalView — Healthcare Equipment Ops & BI",
+      title: "Yantrabook — Healthcare Equipment Ops & BI",
       outcome: "Lead to Invoice, One Platform",
       problem: "Companies that sell and service lab and diagnostic equipment for hospitals run sales, installed machines, service tickets, AMC renewals and invoices in separate silos, so renewals are missed and SLA breaches go unseen.",
       impact: "Built an operating platform with four permission-scoped portals over one warehouse, covering the full equipment lifecycle from lead to payment. Every record in the demo is synthetic.",
@@ -556,9 +556,9 @@ export const portfolioData = {
       bullets: [
         "AI agents: Aria, a clinic front desk that books and phones patients in English, Hindi and Hinglish; FlowOps, a sales outreach agent; a lifecycle email agent for lenders; and Interviewly, an AI interviewer that plans, runs and scores interviews.",
         "Private and generative AI: Briefcase, legal review on a local model that never leaves the lawyer's laptop; Humorah, which turns a room photo into a shoppable redesign; and an offline RAG chatbot on a Raspberry Pi 5 (LangChain, FAISS) for low-connectivity healthcare, improving semantic response accuracy 40%.",
-        "Revenue operations: led product strategy, PRDs and architecture for an AI RevOps platform, with a RAG knowledge base (BM25, chunking, metadata tagging), support, risk and response-quality agents, and a Stripe analytics + CRM dashboard for MRR, ARR, churn, LTV and customer health.",
+        "Revenue operations: led product strategy, PRDs and architecture for an AI RevOps platform, with a RAG knowledge base (BM25, chunking, metadata tagging), support, risk and response-quality agents; and Mahina, a recurring-revenue passbook that shows what changed each month and which customer was behind it.",
         "Fintech: product manager and lead engineer on a P2P lending platform with XGBoost credit scoring, cutting loan defaults 20% and approval cycles 35%; plus CreditLens credit decisioning, the FinSight 360 finance OS, and AML Sentinel, which ranks the riskiest 500 payments a day; and an IPO listing-day predictor whose calls beat applying to every IPO.",
-        "Healthcare: ABHARSH, a live lab website and software that turns blood-testing machine results into human and vet reports; VitalView, an equipment ops and BI platform with four portals; a healthcare employee and lab data system in Flask (scalability up 40%, manual HR work down 35%); and a healthcare firm website.",
+        "Healthcare: ABHARSH, a live lab website and software that turns blood-testing machine results into human and vet reports; Yantrabook, an equipment ops and BI platform with four portals; a healthcare employee and lab data system in Flask (scalability up 40%, manual HR work down 35%); and a healthcare firm website.",
         "Web and data: the Superfox Roam travel platform, the Alsisar Haveli hotel website and OS, the Mani D'Oro jewellery storefront, Slopewatch landslide early warning, and reusable NLP pipelines with BERT and LSTM."
       ],
       techStack: ["Python", "TypeScript", "React", "Next.js", "FastAPI", "Flask", "LangChain", "Ollama", "XGBoost", "PostgreSQL", "Power BI", "Raspberry Pi"],
